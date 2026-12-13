@@ -88,7 +88,10 @@ void main() {
     await tester.pump();
 
     await tester.tap(find.byType(PostMedia).first);
-    await tester.pumpAndSettle();
+    // Not pumpAndSettle: the preview shows a loading spinner for the
+    // (blocked) test network image, which never settles.
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
 
     expect(find.byType(ImagePreviewScreen), findsOneWidget);
     expect(postOpened, isFalse);
@@ -109,9 +112,10 @@ void main() {
     );
     await tester.pump();
 
-    expect(find.textContaining('Image on example.com'), findsOneWidget);
-    await tester.tap(find.textContaining('Image on example.com'));
-    await tester.pumpAndSettle();
+    expect(find.textContaining('Image: cat'), findsOneWidget);
+    await tester.tap(find.textContaining('Image: cat'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
 
     expect(find.byType(ImagePreviewScreen), findsOneWidget);
   });
