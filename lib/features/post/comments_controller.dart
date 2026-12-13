@@ -2,6 +2,7 @@ import '../../core/api/api_exception.dart';
 import '../../core/state/base_controller.dart';
 import '../../data/models/comment.dart';
 import '../../data/models/enums.dart';
+import '../../data/models/responses.dart';
 import '../../data/repositories/lemmy_repository.dart';
 import '../shell/session_controller.dart';
 
@@ -78,42 +79,60 @@ class CommentsController extends BaseController {
     notifySafely();
   }
 
+  static const int _maxPages = 20;
+
+  int get _orphanCount {
+    final ids = _raw.map((v) => v.comment.id).toSet();
+    return _raw.where((v) {
+      final parent = v.comment.parentId;
+      return parent != null && !ids.contains(parent);
+    }).length;
+  }
+
+  Future<CommentPage> _fetchPage(int page) {
+    return _repository.getComments(
+      postId: postId,
+      sort: _sort,
+      page: page,
+      limit: _pageSize,
+      maxDepth: 20,
+    );
+  }
+
+  void _mergePage(List<CommentView> incoming) {
+    final seen = _raw.map((v) => v.comment.id).toSet();
+    _raw = <CommentView>[
+      ..._raw,
+      ...incoming.where((v) => seen.add(v.comment.id)),
+    ];
+  }
+
+  /// Fetches pages starting at [_page] until every loaded comment's parent
+  /// is also loaded (no orphan roots), an optional target comment appears,
+  /// at least [minPages] pages were fetched, or the server runs out.
+  Future<void> _fetchUntilResolved({int? targetId, int minPages = 1}) async {
+    var fetched = 0;
+    while (fetched < _maxPages) {
+      final page = await _fetchPage(_page);
+      _mergePage(page.comments);
+      fetched += 1;
+      _hasMore = page.comments.length >= _pageSize;
+      _page += 1;
+      final resolved = _orphanCount == 0 &&
+          (targetId == null || containsComment(targetId));
+      if (resolved && fetched >= minPages) break;
+      if (!_hasMore) break;
+    }
+  }
+
   Future<void> load() async {
     _loading = true;
     _error = null;
+    _raw = <CommentView>[];
+    _page = 1;
     notifySafely();
     try {
-      final page = await _repository.getComments(
-        postId: postId,
-        sort: _sort,
-        page: 1,
-        limit: _pageSize,
-        maxDepth: 20,
-      );
-      _raw = page.comments;
-      _page = 2;
-      _hasMore = page.comments.length >= _pageSize;
-
-      final target = targetCommentId;
-      if (target != null && !containsComment(target)) {
-        final seen = _raw.map((view) => view.comment.id).toSet();
-        while (_hasMore && _page <= 5 && !containsComment(target)) {
-          final next = await _repository.getComments(
-            postId: postId,
-            sort: _sort,
-            page: _page,
-            limit: _pageSize,
-            maxDepth: 20,
-          );
-          _raw = <CommentView>[
-            ..._raw,
-            ...next.comments.where((view) => seen.add(view.comment.id)),
-          ];
-          _page += 1;
-          _hasMore = next.comments.length >= _pageSize;
-        }
-      }
-
+      await _fetchUntilResolved(targetId: targetCommentId);
       _roots = _buildTree(_raw);
       _loading = false;
       notifySafely();
@@ -136,17 +155,11 @@ class CommentsController extends BaseController {
     _error = null;
     notifySafely();
     try {
-      final page = await _repository.getComments(
-        postId: postId,
-        sort: _sort,
-        page: 1,
-        limit: _pageSize,
-        maxDepth: 20,
-      );
-      _raw = page.comments;
+      final previousPages = (_page - 1).clamp(1, _maxPages);
+      _raw = <CommentView>[];
+      _page = 1;
+      await _fetchUntilResolved(minPages: previousPages);
       _roots = _buildTree(_raw);
-      _page = 2;
-      _hasMore = page.comments.length >= _pageSize;
       notifySafely();
     } on Object catch (error) {
       _error = error;
@@ -160,21 +173,8 @@ class CommentsController extends BaseController {
     _loadMoreError = null;
     notifySafely();
     try {
-      final page = await _repository.getComments(
-        postId: postId,
-        sort: _sort,
-        page: _page,
-        limit: _pageSize,
-        maxDepth: 20,
-      );
-      final ids = _raw.map((view) => view.comment.id).toSet();
-      _raw = <CommentView>[
-        ..._raw,
-        ...page.comments.where((view) => ids.add(view.comment.id)),
-      ];
+      await _fetchUntilResolved();
       _roots = _buildTree(_raw);
-      _page += 1;
-      _hasMore = page.comments.length >= _pageSize;
       _loadingMore = false;
       notifySafely();
     } on Object catch (error) {
@@ -279,6 +279,11 @@ class CommentsController extends BaseController {
         parentId: parentId,
       );
       await _loadQuietly();
+      if (!containsComment(created.comment.id)) {
+        _mergePage([created]);
+        _roots = _buildTree(_raw);
+        notifySafely();
+      }
       return created;
     } finally {
       _submitting = false;
