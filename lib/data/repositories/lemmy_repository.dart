@@ -169,13 +169,27 @@ class LemmyRepository {
   Future<CommunityPage> getSubscribedCommunities({
     int limit = 50,
     bool bypassCache = false,
-  }) {
-    return listCommunities(
-      listingType: PostListingType.subscribed,
-      sort: PostSortType.topAll,
-      limit: limit,
-      bypassCache: bypassCache,
-    );
+  }) async {
+    final all = <CommunityView>[];
+    final seen = <int>{};
+    var page = 1;
+    // Joining >50 communities is common; page until a short batch arrives
+    // (capped at 40 pages = 2000 communities as a sanity bound).
+    while (page <= 40) {
+      final result = await listCommunities(
+        listingType: PostListingType.subscribed,
+        sort: PostSortType.topAll,
+        page: page,
+        limit: limit,
+        bypassCache: bypassCache,
+      );
+      for (final community in result.communities) {
+        if (seen.add(community.community.id)) all.add(community);
+      }
+      if (result.communities.length < limit) break;
+      page++;
+    }
+    return CommunityPage(communities: all);
   }
 
   Future<SearchResults> search({
