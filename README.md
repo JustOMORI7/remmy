@@ -105,3 +105,7 @@ flutter build apk --release --no-pub
 
 > [!NOTE]
 > Release builds read `android/key.properties` when present and fall back to debug signing otherwise.
+
+## License
+
+remmy is free software distributed under the GNU General Public License v3.0 — see [LICENSE](LICENSE) for the full text.
