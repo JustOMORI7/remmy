@@ -59,8 +59,8 @@ class PostDetailScreen extends StatefulWidget {
   State<PostDetailScreen> createState() => _PostDetailScreenState();
 }
 
-class _CommentRowData {
-  const _CommentRowData({
+class CommentRowData {
+  const CommentRowData({
     required this.node,
     required this.depth,
     this.isExpander = false,
@@ -100,12 +100,12 @@ int _subtreeCount(CommentNode node) {
 /// [kMaxDisplayDepth], descendants are hidden behind an expander row until
 /// their boundary ancestor is in [expandedSegments], then they render with
 /// display depth re-based at the cap (with a continuation breadcrumb).
-List<_CommentRowData> buildCommentRows(
+List<CommentRowData> buildCommentRows(
   List<CommentNode> roots, {
   required bool Function(int id) isCollapsed,
   required Set<int> expandedSegments,
 }) {
-  final rows = <_CommentRowData>[];
+  final rows = <CommentRowData>[];
 
   void walk(
     List<CommentNode> nodes,
@@ -115,7 +115,7 @@ List<_CommentRowData> buildCommentRows(
   ) {
     for (final node in nodes) {
       rows.add(
-        _CommentRowData(
+        CommentRowData(
           node: node,
           depth: displayDepth,
           continuationOf: continuationOf,
@@ -127,7 +127,7 @@ List<_CommentRowData> buildCommentRows(
       if (displayDepth >= kMaxDisplayDepth &&
           !expandedSegments.contains(node.view.comment.id)) {
         rows.add(
-          _CommentRowData(
+          CommentRowData(
             node: node,
             depth: displayDepth,
             isExpander: true,
@@ -732,7 +732,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
     );
   }
 
-  List<_CommentRowData> _flattenComments() => buildCommentRows(
+  List<CommentRowData> _flattenComments() => buildCommentRows(
         _comments.roots,
         isCollapsed: _comments.isCollapsed,
         expandedSegments: _expandedSegments,
