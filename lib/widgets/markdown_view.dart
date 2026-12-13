@@ -7,6 +7,18 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../core/settings/settings_controller.dart';
 import '../core/theme/app_colors.dart';
+import 'post_media.dart';
+
+void _openImagePreview(BuildContext context, Uri uri, String? alt) {
+  Navigator.of(context).push<void>(
+    MaterialPageRoute(
+      builder: (_) => ImagePreviewScreen(
+        imageUrl: uri.toString(),
+        altText: alt,
+      ),
+    ),
+  );
+}
 
 class LinkHandler {
   const LinkHandler._();
@@ -82,6 +94,7 @@ class MarkdownView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     final base = Theme.of(context).textTheme;
     final bodyStyle = (compact ? base.bodySmall : base.bodyMedium)?.copyWith(
       color:
@@ -106,11 +119,7 @@ class MarkdownView extends StatelessWidget {
           return Padding(
             padding: const EdgeInsets.symmetric(vertical: 6),
             child: GestureDetector(
-              onTap: () => LinkHandler.open(
-                context,
-                uri.toString(),
-                instanceBase: instanceBase,
-              ),
+              onTap: () => _openImagePreview(context, uri, alt),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(10),
                 child: ConstrainedBox(
@@ -157,11 +166,7 @@ class MarkdownView extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: 6),
           child: InkWell(
             borderRadius: BorderRadius.circular(10),
-            onTap: () => LinkHandler.open(
-              context,
-              uri.toString(),
-              instanceBase: instanceBase,
-            ),
+            onTap: () => _openImagePreview(context, uri, alt),
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
               decoration: BoxDecoration(
@@ -181,8 +186,8 @@ class MarkdownView extends StatelessWidget {
                   Flexible(
                     child: Text(
                       alt == null || alt.isEmpty
-                          ? 'Image on $host'
-                          : 'Image: $alt',
+                          ? l.imageOnHost(host)
+                          : l.imageAlt(alt),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(

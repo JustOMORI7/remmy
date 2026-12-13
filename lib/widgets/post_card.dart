@@ -132,6 +132,17 @@ class PostCard extends StatelessWidget {
     );
   }
 
+  void _openMediaPreview(BuildContext context, String url) {
+    Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (_) => ImagePreviewScreen(
+          imageUrl: url,
+          altText: post.post.altText,
+        ),
+      ),
+    );
+  }
+
   Widget _withPlayBadge(Widget child) {
     if (!post.isVideoPost) return child;
     return Stack(
@@ -396,7 +407,7 @@ class PostCard extends StatelessWidget {
                               aspectRatio: 4 / 3,
                               altText: post.post.altText,
                               blurred: settings?.blurMedia ?? false,
-                              onTap: onOpen,
+                              onTap: () => _openMediaPreview(context, imageUrl),
                             )),
                           ),
                         ),
@@ -480,7 +491,7 @@ class PostCard extends StatelessWidget {
                   aspectRatio: imageAspect,
                   altText: post.post.altText,
                   blurred: settings?.blurMedia ?? false,
-                  onTap: onOpen,
+                  onTap: () => _openMediaPreview(context, imageUrl),
                 )),
               ),
             )
@@ -490,7 +501,7 @@ class PostCard extends StatelessWidget {
               aspectRatio: imageAspect,
               altText: post.post.altText,
               blurred: settings?.blurMedia ?? false,
-              onTap: onOpen,
+              onTap: () => _openMediaPreview(context, imageUrl),
             )),
         ] else if (post.isVideoPost && !compact) ...[
           const SizedBox(height: 10),
