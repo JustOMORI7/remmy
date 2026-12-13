@@ -645,5 +645,22 @@
       }
     }
   },
-  "showingDeeperReplies": "Affichage des réponses plus profondes · touchez pour revenir"
+  "showingDeeperReplies": "Affichage des réponses plus profondes · touchez pour revenir",
+  "viewProfilePhoto": "Voir la photo de profil",
+  "checkForUpdates": "Vérifier les mises à jour",
+  "checkUpdatesAuto": "Vérifier automatiquement",
+  "checkUpdatesAutoSubtitle": "Vérifier chaque jour au démarrage s'il y a une nouvelle version",
+  "youAreUpToDate": "Vous êtes à jour",
+  "updateAvailableTitle": "Version {version} disponible",
+  "updateAvailableBody": "Une nouvelle version de remmy est disponible. Touchez Télécharger pour l'obtenir depuis GitHub.",
+  "downloadAction": "Télécharger",
+  "laterAction": "Plus tard",
+  "checkingForUpdates": "Vérification des mises à jour…",
+  "@updateAvailableTitle": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  }
 }

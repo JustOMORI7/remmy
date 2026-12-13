@@ -19,6 +19,7 @@ import '../../widgets/avatars.dart';
 import '../../widgets/expandable_markdown.dart';
 import '../../widgets/deletion_label.dart';
 import '../../widgets/markdown_view.dart';
+import '../../widgets/post_media.dart';
 import '../../widgets/post_card.dart';
 import '../../widgets/state_views.dart';
 import '../auth/auth_gate.dart';
@@ -628,11 +629,27 @@ class _UserHeader extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              UserAvatar(
-                name: person.name,
-                imageUrl: person.avatar,
-                size: 64,
-                showBorder: true,
+              Semantics(
+                button: person.avatar != null,
+                label: person.avatar == null ? null : l.viewProfilePhoto,
+                child: GestureDetector(
+                  onTap: person.avatar == null
+                      ? null
+                      : () => Navigator.of(context).push<void>(
+                            MaterialPageRoute(
+                              builder: (_) => ImagePreviewScreen(
+                                imageUrl: person.avatar!,
+                                altText: person.displayNameOrName,
+                              ),
+                            ),
+                          ),
+                  child: UserAvatar(
+                    name: person.name,
+                    imageUrl: person.avatar,
+                    size: 64,
+                    showBorder: true,
+                  ),
+                ),
               ),
               const SizedBox(width: 14),
               Expanded(

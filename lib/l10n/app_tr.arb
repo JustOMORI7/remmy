@@ -645,5 +645,22 @@
       }
     }
   },
-  "showingDeeperReplies": "Daha derin yanıtlar gösteriliyor · geri dönmek için dokunun"
+  "showingDeeperReplies": "Daha derin yanıtlar gösteriliyor · geri dönmek için dokunun",
+  "viewProfilePhoto": "Profil fotoğrafını görüntüle",
+  "checkForUpdates": "Güncellemeleri kontrol et",
+  "checkUpdatesAuto": "Otomatik kontrol et",
+  "checkUpdatesAutoSubtitle": "Başlangıçta günde bir kez yeni sürüm kontrol et",
+  "youAreUpToDate": "Güncelsiniz",
+  "updateAvailableTitle": "{version} sürümü mevcut",
+  "updateAvailableBody": "remmy'nin yeni sürümü mevcut. İndirmek için İndir'e dokunun.",
+  "downloadAction": "İndir",
+  "laterAction": "Sonra",
+  "checkingForUpdates": "Güncellemeler kontrol ediliyor…",
+  "@updateAvailableTitle": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  }
 }

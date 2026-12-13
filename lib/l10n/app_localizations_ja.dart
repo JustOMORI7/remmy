@@ -1541,4 +1541,37 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get showingDeeperReplies => 'より深い返信を表示中 · 戻るにはタップ';
+
+  @override
+  String get viewProfilePhoto => 'プロフィール写真を表示';
+
+  @override
+  String get checkForUpdates => 'アップデートを確認';
+
+  @override
+  String get checkUpdatesAuto => '自動で確認';
+
+  @override
+  String get checkUpdatesAutoSubtitle => '起動時に1日1回新しいバージョンを確認';
+
+  @override
+  String get youAreUpToDate => '最新バージョンです';
+
+  @override
+  String updateAvailableTitle(String version) {
+    return 'バージョン$versionが利用可能です';
+  }
+
+  @override
+  String get updateAvailableBody =>
+      'remmyの新しいバージョンが利用可能です。ダウンロードをタップしてGitHubから取得してください。';
+
+  @override
+  String get downloadAction => 'ダウンロード';
+
+  @override
+  String get laterAction => '後で';
+
+  @override
+  String get checkingForUpdates => 'アップデートを確認中…';
 }

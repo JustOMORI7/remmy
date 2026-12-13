@@ -3052,6 +3052,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Showing deeper replies · tap to go back'**
   String get showingDeeperReplies;
+
+  /// No description provided for @viewProfilePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'View profile photo'**
+  String get viewProfilePhoto;
+
+  /// No description provided for @checkForUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for updates'**
+  String get checkForUpdates;
+
+  /// No description provided for @checkUpdatesAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Check automatically'**
+  String get checkUpdatesAuto;
+
+  /// No description provided for @checkUpdatesAutoSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for a new version once a day at startup'**
+  String get checkUpdatesAutoSubtitle;
+
+  /// No description provided for @youAreUpToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re up to date'**
+  String get youAreUpToDate;
+
+  /// No description provided for @updateAvailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version} available'**
+  String updateAvailableTitle(String version);
+
+  /// No description provided for @updateAvailableBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A new version of remmy is available. Tap Download to get it from GitHub.'**
+  String get updateAvailableBody;
+
+  /// No description provided for @downloadAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get downloadAction;
+
+  /// No description provided for @laterAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get laterAction;
+
+  /// No description provided for @checkingForUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking for updates…'**
+  String get checkingForUpdates;
 }
 
 class _AppLocalizationsDelegate

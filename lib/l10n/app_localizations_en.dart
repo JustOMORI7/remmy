@@ -1584,4 +1584,38 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get showingDeeperReplies => 'Showing deeper replies · tap to go back';
+
+  @override
+  String get viewProfilePhoto => 'View profile photo';
+
+  @override
+  String get checkForUpdates => 'Check for updates';
+
+  @override
+  String get checkUpdatesAuto => 'Check automatically';
+
+  @override
+  String get checkUpdatesAutoSubtitle =>
+      'Check for a new version once a day at startup';
+
+  @override
+  String get youAreUpToDate => 'You\'re up to date';
+
+  @override
+  String updateAvailableTitle(String version) {
+    return 'Version $version available';
+  }
+
+  @override
+  String get updateAvailableBody =>
+      'A new version of remmy is available. Tap Download to get it from GitHub.';
+
+  @override
+  String get downloadAction => 'Download';
+
+  @override
+  String get laterAction => 'Later';
+
+  @override
+  String get checkingForUpdates => 'Checking for updates…';
 }

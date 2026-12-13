@@ -1589,4 +1589,38 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get showingDeeperReplies =>
       'Daha derin yanıtlar gösteriliyor · geri dönmek için dokunun';
+
+  @override
+  String get viewProfilePhoto => 'Profil fotoğrafını görüntüle';
+
+  @override
+  String get checkForUpdates => 'Güncellemeleri kontrol et';
+
+  @override
+  String get checkUpdatesAuto => 'Otomatik kontrol et';
+
+  @override
+  String get checkUpdatesAutoSubtitle =>
+      'Başlangıçta günde bir kez yeni sürüm kontrol et';
+
+  @override
+  String get youAreUpToDate => 'Güncelsiniz';
+
+  @override
+  String updateAvailableTitle(String version) {
+    return '$version sürümü mevcut';
+  }
+
+  @override
+  String get updateAvailableBody =>
+      'remmy\'nin yeni sürümü mevcut. İndirmek için İndir\'e dokunun.';
+
+  @override
+  String get downloadAction => 'İndir';
+
+  @override
+  String get laterAction => 'Sonra';
+
+  @override
+  String get checkingForUpdates => 'Güncellemeler kontrol ediliyor…';
 }

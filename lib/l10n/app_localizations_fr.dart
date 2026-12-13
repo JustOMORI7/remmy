@@ -1609,4 +1609,38 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get showingDeeperReplies =>
       'Affichage des réponses plus profondes · touchez pour revenir';
+
+  @override
+  String get viewProfilePhoto => 'Voir la photo de profil';
+
+  @override
+  String get checkForUpdates => 'Vérifier les mises à jour';
+
+  @override
+  String get checkUpdatesAuto => 'Vérifier automatiquement';
+
+  @override
+  String get checkUpdatesAutoSubtitle =>
+      'Vérifier chaque jour au démarrage s\'il y a une nouvelle version';
+
+  @override
+  String get youAreUpToDate => 'Vous êtes à jour';
+
+  @override
+  String updateAvailableTitle(String version) {
+    return 'Version $version disponible';
+  }
+
+  @override
+  String get updateAvailableBody =>
+      'Une nouvelle version de remmy est disponible. Touchez Télécharger pour l\'obtenir depuis GitHub.';
+
+  @override
+  String get downloadAction => 'Télécharger';
+
+  @override
+  String get laterAction => 'Plus tard';
+
+  @override
+  String get checkingForUpdates => 'Vérification des mises à jour…';
 }

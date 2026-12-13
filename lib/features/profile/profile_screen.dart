@@ -8,6 +8,7 @@ import '../../core/utils/relative_time.dart';
 import '../../data/models/site.dart';
 import '../../widgets/avatars.dart';
 import '../../widgets/expandable_markdown.dart';
+import '../../widgets/post_media.dart';
 import '../auth/login_screen.dart';
 import '../saved/saved_posts_screen.dart';
 import 'user_profile_screen.dart';
@@ -231,11 +232,27 @@ class _ProfileCard extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              UserAvatar(
-                name: person.name,
-                imageUrl: person.avatar,
-                size: 58,
-                showBorder: true,
+              Semantics(
+                button: person.avatar != null,
+                label: person.avatar == null ? null : l.viewProfilePhoto,
+                child: GestureDetector(
+                  onTap: person.avatar == null
+                      ? null
+                      : () => Navigator.of(context).push<void>(
+                            MaterialPageRoute(
+                              builder: (_) => ImagePreviewScreen(
+                                imageUrl: person.avatar!,
+                                altText: person.displayNameOrName,
+                              ),
+                            ),
+                          ),
+                  child: UserAvatar(
+                    name: person.name,
+                    imageUrl: person.avatar,
+                    size: 58,
+                    showBorder: true,
+                  ),
+                ),
               ),
               SizedBox(width: 14),
               Expanded(
