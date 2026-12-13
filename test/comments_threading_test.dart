@@ -182,7 +182,7 @@ void main() {
     );
   });
 
-  test('display depth rebases beyond the cap with an expander row', () {
+  test('deep threads render as segments with re-based depths', () {
     CommentNode chain(int depth) {
       CommentNode? node;
       for (var i = depth; i >= 1; i--) {
@@ -196,29 +196,29 @@ void main() {
       return node!;
     }
 
-    final rows = buildCommentRows(
+    final collapsed = buildCommentDisplayItems(
       [chain(8)],
       isCollapsed: (_) => false,
       expandedSegments: const {},
     );
-    // Depths 0..4 visible, then one expander hiding 5..8 (3 replies).
-    expect(rows.map((r) => r.depth), [0, 1, 2, 3, 4, 4]);
-    expect(rows.last.isExpander, isTrue);
-    expect(rows.last.hiddenCount, 3);
+    expect(collapsed.length, 6);
+    final collapsedRows =
+        collapsed.whereType<CommentRowItem>().map((i) => i.row).toList();
+    expect(collapsedRows.map((r) => r.depth), [0, 1, 2, 3, 4, 4]);
+    expect(collapsedRows.last.isExpander, isTrue);
+    expect(collapsedRows.last.hiddenCount, 3);
 
-    final expanded = buildCommentRows(
+    final expanded = buildCommentDisplayItems(
       [chain(8)],
       isCollapsed: (_) => false,
       expandedSegments: {5},
     );
-    final rebased = expanded.where((r) => !r.isExpander).toList();
-    // Expanding the depth-4 boundary reveals its child at the cap depth;
-    // that child's own subtree waits behind the next expander.
-    expect(rebased.map((r) => r.depth), [0, 1, 2, 3, 4, 4]);
-    expect(expanded.last.isExpander, isTrue);
-    expect(expanded.last.hiddenCount, 2);
-    // First rebased child carries the boundary breadcrumb.
-    expect(rebased[5].continuationOf, isNotNull);
-    expect(rebased[5].continuationOfId, 5);
+    expect(expanded.length, 6);
+    final segment = expanded.last as CommentSegmentItem;
+    expect(segment.boundary.comment.id, 5);
+    final segmentRows =
+        segment.children.whereType<CommentRowItem>().map((i) => i.row).toList();
+    expect(segmentRows.map((r) => r.node.view.comment.id), [6, 7, 8]);
+    expect(segmentRows.map((r) => r.depth), [0, 1, 2]);
   });
 }

@@ -152,6 +152,80 @@ List<CommentRowData> buildCommentRows(
   return rows;
 }
 
+/// Display-tree item: either a single comment row or a segment container
+/// holding a re-based subtree under a boundary comment.
+abstract class CommentDisplayItem {
+  const CommentDisplayItem();
+}
+
+class CommentRowItem extends CommentDisplayItem {
+  const CommentRowItem(this.row);
+
+  final CommentRowData row;
+}
+
+class CommentSegmentItem extends CommentDisplayItem {
+  const CommentSegmentItem({
+    required this.boundary,
+    required this.children,
+  });
+
+  final CommentView boundary;
+  final List<CommentDisplayItem> children;
+}
+
+/// Builds display items with progressive disclosure. Depths beyond
+/// [kMaxDisplayDepth] are hidden behind an expander row until the boundary
+/// comment is in [expandedSegments]; expanded subtrees then render as a
+/// [CommentSegmentItem] whose children indent from zero again.
+List<CommentDisplayItem> buildCommentDisplayItems(
+  List<CommentNode> roots, {
+  required bool Function(int id) isCollapsed,
+  required Set<int> expandedSegments,
+}) {
+  List<CommentDisplayItem> buildLevel(
+    List<CommentNode> nodes,
+    int displayDepth,
+  ) {
+    final items = <CommentDisplayItem>[];
+    for (final node in nodes) {
+      items.add(
+        CommentRowItem(CommentRowData(node: node, depth: displayDepth)),
+      );
+      if (isCollapsed(node.view.comment.id)) continue;
+      if (node.children.isEmpty) continue;
+      final isBoundary = displayDepth >= kMaxDisplayDepth;
+      if (isBoundary && !expandedSegments.contains(node.view.comment.id)) {
+        items.add(
+          CommentRowItem(
+            CommentRowData(
+              node: node,
+              depth: displayDepth,
+              isExpander: true,
+              hiddenCount: _subtreeCount(node) - 1,
+            ),
+          ),
+        );
+        continue;
+      }
+      final children = buildLevel(
+        node.children,
+        isBoundary ? 0 : displayDepth + 1,
+      );
+      if (isBoundary) {
+        items.add(
+          CommentSegmentItem(boundary: node.view, children: children),
+        );
+      } else {
+        items.addAll(children);
+      }
+    }
+    return items;
+  }
+
+  return buildLevel(roots, 0);
+}
+
 class _PostDetailScreenState extends State<PostDetailScreen> {
   late final CommentsController _comments;
   late final ScrollController _scroll;
@@ -856,7 +930,11 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
       );
     }
 
-    final rows = _flattenComments();
+    final displayItems = buildCommentDisplayItems(
+      _comments.roots,
+      isCollapsed: _comments.isCollapsed,
+      expandedSegments: _expandedSegments,
+    );
     final content = RefreshIndicator(
       color: context.colors.accent,
       backgroundColor: context.colors.surface,
@@ -918,11 +996,11 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                   onReply: () => _startReply(null),
                 ),
               ),
-              if (_comments.loading && rows.isEmpty)
+              if (_comments.loading && displayItems.isEmpty)
                 SliverToBoxAdapter(
                   child: LoadingView(message: l.loadingComments),
                 )
-              else if (_comments.error != null && rows.isEmpty)
+              else if (_comments.error != null && displayItems.isEmpty)
                 SliverToBoxAdapter(
                   child: ErrorView(
                     compact: true,
@@ -931,7 +1009,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                     onRetry: _comments.load,
                   ),
                 )
-              else if (rows.isEmpty)
+              else if (displayItems.isEmpty)
                 SliverToBoxAdapter(
                   child: Padding(
                     padding: EdgeInsets.symmetric(vertical: 34),
@@ -943,21 +1021,12 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                   ),
                 )
               else
-                SliverList.builder(
-                  itemCount: rows.length,
-                  itemBuilder: (context, index) {
-                    final row = rows[index];
-                    if (row.isExpander) {
-                      return _CommentExpanderTile(
-                        count: row.hiddenCount,
-                        depth: row.depth,
-                        onTap: () => setState(
-                          () => _expandedSegments.add(
-                            row.node.view.comment.id,
-                          ),
-                        ),
-                      );
-                    }
+                _SegmentedCommentSliver(
+                  items: displayItems,
+                  onExpandSegment: (id) =>
+                      setState(() => _expandedSegments.add(id)),
+                  onJumpToBoundary: _scrollToComment,
+                  tileBuilder: (row) {
                     final isTarget =
                         row.node.view.comment.id == widget.targetCommentId;
                     return _CommentTile(
@@ -965,10 +1034,6 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                       node: row.node,
                       depth: row.depth,
                       highlighted: isTarget,
-                      continuationOf: row.continuationOf,
-                      onJumpToParent: row.continuationOfId == null
-                          ? null
-                          : () => _scrollToComment(row.continuationOfId!),
                       collapsed: _comments.isCollapsed(
                         row.node.view.comment.id,
                       ),
@@ -1001,7 +1066,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                     );
                   },
                 ),
-              if (rows.isNotEmpty)
+              if (displayItems.isNotEmpty)
                 SliverToBoxAdapter(
                   child: _CommentsFooter(controller: _comments),
                 ),
@@ -1011,7 +1076,8 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
         ),
       ),
     );
-    final hasRootComments = rows.any((r) => r.depth == 0);
+    final hasRootComments =
+        displayItems.whereType<CommentRowItem>().any((i) => i.row.depth == 0);
     Widget body = content;
     if (post.isNsfw && policy.blursSensitive) {
       body = SensitiveReveal(
@@ -1671,8 +1737,6 @@ class _CommentTile extends StatelessWidget {
     this.onEdit,
     this.onDelete,
     this.onReport,
-    this.continuationOf,
-    this.onJumpToParent,
     this.onViewThread,
   });
 
@@ -1691,8 +1755,6 @@ class _CommentTile extends StatelessWidget {
   final VoidCallback? onEdit;
   final VoidCallback? onDelete;
   final VoidCallback? onReport;
-  final String? continuationOf;
-  final VoidCallback? onJumpToParent;
   final VoidCallback? onViewThread;
 
   @override
@@ -1886,39 +1948,6 @@ class _CommentTile extends StatelessWidget {
                       ),
                     ],
                   ),
-                  if (continuationOf != null)
-                    Padding(
-                      padding: const EdgeInsets.only(left: 31, top: 2),
-                      child: InkWell(
-                        onTap: onJumpToParent,
-                        borderRadius: BorderRadius.circular(8),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 4,
-                            vertical: 2,
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(
-                                Icons.reply_rounded,
-                                size: 13,
-                                color: context.colors.accent,
-                              ),
-                              const SizedBox(width: 4),
-                              Text(
-                                '@$continuationOf',
-                                style: TextStyle(
-                                  color: context.colors.accent,
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
                   AnimatedSize(
                     duration: Duration(milliseconds: 220),
                     curve: Curves.easeInOutCubic,
@@ -2201,6 +2230,132 @@ class _CrossPostsBar extends StatelessWidget {
   }
 }
 
+/// Renders [CommentDisplayItem]s as a sliver (for the post thread).
+class _SegmentedCommentSliver extends StatelessWidget {
+  const _SegmentedCommentSliver({
+    required this.items,
+    required this.tileBuilder,
+    required this.onExpandSegment,
+    this.onJumpToBoundary,
+  });
+
+  final List<CommentDisplayItem> items;
+  final Widget Function(CommentRowData row) tileBuilder;
+  final ValueChanged<int> onExpandSegment;
+  final ValueChanged<int>? onJumpToBoundary;
+
+  @override
+  Widget build(BuildContext context) {
+    return SliverList.builder(
+      itemCount: items.length,
+      itemBuilder: (context, index) => _buildDisplayItem(
+        context,
+        items[index],
+        tileBuilder: tileBuilder,
+        onExpandSegment: onExpandSegment,
+        onJumpToBoundary: onJumpToBoundary,
+      ),
+    );
+  }
+}
+
+Widget _buildDisplayItem(
+  BuildContext context,
+  CommentDisplayItem item, {
+  required Widget Function(CommentRowData row) tileBuilder,
+  required ValueChanged<int> onExpandSegment,
+  required ValueChanged<int>? onJumpToBoundary,
+}) {
+  if (item is CommentRowItem) {
+    final row = item.row;
+    if (row.isExpander) {
+      return _CommentExpanderTile(
+        count: row.hiddenCount,
+        depth: row.depth,
+        onTap: () => onExpandSegment(row.node.view.comment.id),
+      );
+    }
+    return tileBuilder(row);
+  }
+  final segment = item as CommentSegmentItem;
+  final boundary = segment.boundary;
+  return Padding(
+    padding: EdgeInsets.fromLTRB(
+      16 + kMaxDisplayDepth * 14 - 6,
+      4,
+      12,
+      10,
+    ),
+    child: ClipRRect(
+      borderRadius: BorderRadius.circular(14),
+      child: Stack(
+        children: [
+          Container(
+            decoration: BoxDecoration(
+              color: context.colors.surfaceRaised,
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: context.colors.border),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                InkWell(
+                  onTap: onJumpToBoundary == null
+                      ? null
+                      : () => onJumpToBoundary(boundary.comment.id),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(12, 9, 12, 7),
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.subdirectory_arrow_right_rounded,
+                          size: 14,
+                          color: context.colors.accent,
+                        ),
+                        const SizedBox(width: 6),
+                        Text(
+                          '@${boundary.creator.name}',
+                          style: TextStyle(
+                            color: context.colors.accent,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                Divider(
+                  height: 1,
+                  indent: 12,
+                  endIndent: 12,
+                  color: context.colors.border,
+                ),
+                for (final child in segment.children)
+                  _buildDisplayItem(
+                    context,
+                    child,
+                    tileBuilder: tileBuilder,
+                    onExpandSegment: onExpandSegment,
+                    onJumpToBoundary: onJumpToBoundary,
+                  ),
+              ],
+            ),
+          ),
+          Positioned(
+            left: 0,
+            top: 0,
+            bottom: 0,
+            width: 3,
+            child: ColoredBox(color: context.colors.accent),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
 /// "Show N more replies" placeholder shown under a boundary comment whose
 /// subtree is hidden by progressive disclosure.
 class _CommentExpanderTile extends StatelessWidget {
@@ -2330,14 +2485,14 @@ class _ThreadViewScreenState extends State<ThreadViewScreen> {
                 message: 'This comment is no longer available.',
               );
             }
-            final rows = buildCommentRows(
+            final items = buildCommentDisplayItems(
               [node],
               isCollapsed: (_) => false,
               expandedSegments: _expandedSegments,
             );
             return ListView.builder(
               physics: const AlwaysScrollableScrollPhysics(),
-              itemCount: rows.length + (ancestors.isEmpty ? 0 : 1),
+              itemCount: items.length + (ancestors.isEmpty ? 0 : 1),
               itemBuilder: (context, index) {
                 if (ancestors.isNotEmpty && index == 0) {
                   return SingleChildScrollView(
@@ -2361,42 +2516,40 @@ class _ThreadViewScreenState extends State<ThreadViewScreen> {
                     ),
                   );
                 }
-                final row = rows[index - (ancestors.isEmpty ? 0 : 1)];
-                if (row.isExpander) {
-                  return _CommentExpanderTile(
-                    count: row.hiddenCount,
-                    depth: row.depth,
-                    onTap: () => setState(
-                      () => _expandedSegments.add(
-                        row.node.view.comment.id,
-                      ),
-                    ),
-                  );
-                }
-                final view = row.node.view;
-                return _CommentTile(
-                  node: row.node,
-                  depth: row.depth,
-                  collapsed: false,
-                  continuationOf: row.continuationOf,
-                  onJumpToParent: null,
-                  onToggle: () {},
-                  onVote: (direction) => widget.onVote(view, direction),
-                  onReply: () => widget.onReply(view),
-                  isOwn: widget.session.myUser?.person.id == view.creator.id,
-                  onEdit: () => widget.onEdit(view),
-                  onDelete: () => widget.onDelete(view),
-                  onReport: widget.onReport == null ||
-                          widget.session.myUser?.person.id == view.creator.id
-                      ? null
-                      : () => widget.onReport!(view),
-                  onViewThread: row.node.children.isNotEmpty
-                      ? () => _openSubThread(view.comment.id)
-                      : null,
-                  onSave: () => widget.onSave(view),
-                  onUser: () => widget.onUser(view.creator),
-                  instanceBase: widget.session.instanceUrl ?? '',
-                  isPostAuthor: view.creator.id == widget.isPostAuthorId,
+                final item = items[index - (ancestors.isEmpty ? 0 : 1)];
+                return _buildDisplayItem(
+                  context,
+                  item,
+                  tileBuilder: (row) {
+                    final view = row.node.view;
+                    return _CommentTile(
+                      node: row.node,
+                      depth: row.depth,
+                      collapsed: false,
+                      onToggle: () {},
+                      onVote: (direction) => widget.onVote(view, direction),
+                      onReply: () => widget.onReply(view),
+                      isOwn:
+                          widget.session.myUser?.person.id == view.creator.id,
+                      onEdit: () => widget.onEdit(view),
+                      onDelete: () => widget.onDelete(view),
+                      onReport: widget.onReport == null ||
+                              widget.session.myUser?.person.id ==
+                                  view.creator.id
+                          ? null
+                          : () => widget.onReport?.call(view),
+                      onViewThread: row.node.children.isNotEmpty
+                          ? () => _openSubThread(view.comment.id)
+                          : null,
+                      onSave: () => widget.onSave(view),
+                      onUser: () => widget.onUser(view.creator),
+                      instanceBase: widget.session.instanceUrl ?? '',
+                      isPostAuthor: view.creator.id == widget.isPostAuthorId,
+                    );
+                  },
+                  onExpandSegment: (id) =>
+                      setState(() => _expandedSegments.add(id)),
+                  onJumpToBoundary: null,
                 );
               },
             );
