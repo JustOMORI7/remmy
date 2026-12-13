@@ -2,6 +2,7 @@ import '../../core/api/api_exception.dart';
 import '../../core/state/base_controller.dart';
 import '../../data/models/enums.dart';
 import '../../data/models/post.dart';
+import '../../data/models/responses.dart';
 import '../../data/repositories/lemmy_repository.dart';
 import '../communities/communities_controller.dart';
 import '../shell/session_controller.dart';
@@ -34,6 +35,7 @@ class PostFeedController extends BaseController {
   PostSortType _sort;
   final List<PostView> _posts = <PostView>[];
   Set<int> _seenIds = <int>{};
+  final Set<int> _exhaustedCommunityIds = <int>{};
 
   bool _initialLoading = true;
   bool _loadingMore = false;
@@ -65,21 +67,35 @@ class PostFeedController extends BaseController {
 
   Future<({List<PostView> posts, String? nextCursor, bool hasMore})>
       _fetchLocalSubscribedPage(int page) async {
-    final ids = _communities?.joinedIds ?? const <int>[];
+    final ids = (_communities?.joinedIds ?? const <int>[])
+        .where((id) => !_exhaustedCommunityIds.contains(id))
+        .toList();
     if (ids.isEmpty) {
       return (posts: <PostView>[], nextCursor: null, hasMore: false);
     }
     final perCommunityLimit = (pageSize / ids.length).ceil().clamp(6, 20);
     final pages = await Future.wait(
-      ids.map(
-        (id) => _repository.getPosts(
-          listingType: PostListingType.all,
-          sort: _sort,
-          page: page,
-          limit: perCommunityLimit,
-          communityId: id,
-        ),
-      ),
+      ids.map((id) async {
+        try {
+          final result = await _repository.getPosts(
+            listingType: PostListingType.all,
+            sort: _sort,
+            page: page,
+            limit: perCommunityLimit,
+            communityId: id,
+          );
+          if (result.posts.length < perCommunityLimit) {
+            _exhaustedCommunityIds.add(id);
+          }
+          return result;
+        } on Object catch (error) {
+          // One exhausted/failing community must not sink the whole feed.
+          if (isEndOfListError(error)) {
+            _exhaustedCommunityIds.add(id);
+          }
+          return PostPage(posts: const []);
+        }
+      }),
     );
     final merged = _deduplicate(pages.expand((p) => p.posts).toList());
     merged.sort((a, b) {
@@ -189,7 +205,12 @@ class PostFeedController extends BaseController {
       notifySafely();
     } on Object catch (error) {
       _loadingMore = false;
-      _loadMoreError = error;
+      if (isEndOfListError(error)) {
+        _hasMore = false;
+        _loadMoreError = null;
+      } else {
+        _loadMoreError = error;
+      }
       notifySafely();
     }
   }
@@ -209,6 +230,7 @@ class PostFeedController extends BaseController {
   }
 
   void _resetPagination() {
+    _exhaustedCommunityIds.clear();
     _posts.clear();
     _seenIds = <int>{};
     _cursor = null;

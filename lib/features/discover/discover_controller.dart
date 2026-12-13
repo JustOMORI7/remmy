@@ -213,7 +213,12 @@ class DiscoverController extends BaseController {
       } on Object catch (error) {
         if (!_isCurrent(text)) return;
         _loadingMore = false;
-        _loadMoreError = error;
+        if (isEndOfListError(error)) {
+          _hasMoreSearch = false;
+          _loadMoreError = null;
+        } else {
+          _loadMoreError = error;
+        }
         notifySafely();
       }
       return;
@@ -240,7 +245,12 @@ class DiscoverController extends BaseController {
       notifySafely();
     } on Object catch (error) {
       _loadingMore = false;
-      _loadMoreError = error;
+      if (isEndOfListError(error)) {
+        _hasMoreBrowse = false;
+        _loadMoreError = null;
+      } else {
+        _loadMoreError = error;
+      }
       notifySafely();
     }
   }

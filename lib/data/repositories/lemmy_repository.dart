@@ -89,7 +89,7 @@ class LemmyRepository {
       query: <String, Object?>{
         'type_': listingType.apiValue,
         'sort': sort.apiValue,
-        'page': page,
+        if (pageCursor == null || pageCursor.isEmpty) 'page': page,
         'limit': limit,
         if (communityId != null) 'community_id': communityId,
         if (savedOnly) 'saved_only': true,

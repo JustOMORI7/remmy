@@ -166,7 +166,12 @@ class _CommunitySearchScreenState extends State<CommunitySearchScreen> {
       if (!_isCurrent(text) || !mounted) return;
       setState(() {
         _loadingMore = false;
-        _loadMoreError = error;
+        if (isEndOfListError(error)) {
+          _hasMore = false;
+          _loadMoreError = null;
+        } else {
+          _loadMoreError = error;
+        }
       });
     }
   }

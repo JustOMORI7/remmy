@@ -79,3 +79,10 @@ String friendlyLocalized(AppLocalizations l, Object error) {
   }
   return l.errGeneric;
 }
+
+/// True when the server rejected a too-deep pagination request with
+/// `couldnt_get_posts` (HTTP 400) instead of returning an empty page.
+/// Lemmy does this past the end of a feed/search/profile result set, so
+/// paginators should treat it as a clean end-of-list, not an error.
+bool isEndOfListError(Object error) =>
+    error is ApiException && error.message.contains('couldnt_get_posts');

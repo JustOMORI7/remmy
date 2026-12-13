@@ -116,7 +116,13 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
       if (!mounted) return;
       setState(() {
         _loadingMore = false;
-        _loadMoreError = error;
+        if (isEndOfListError(error)) {
+          _hasMorePosts = false;
+          _hasMoreComments = false;
+          _loadMoreError = null;
+        } else {
+          _loadMoreError = error;
+        }
       });
     }
   }

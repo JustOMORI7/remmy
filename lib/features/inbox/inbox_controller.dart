@@ -1,3 +1,5 @@
+import '../../core/api/api_exception.dart';
+
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/state/base_controller.dart';
@@ -171,7 +173,12 @@ class InboxController extends BaseController {
       notifySafely();
     } on Object catch (error) {
       _loadingMore = false;
-      _loadMoreError = error;
+      if (isEndOfListError(error)) {
+        _hasMore = false;
+        _loadMoreError = null;
+      } else {
+        _loadMoreError = error;
+      }
       notifySafely();
     }
   }
