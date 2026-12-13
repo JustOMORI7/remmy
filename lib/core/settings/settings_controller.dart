@@ -46,6 +46,7 @@ class SettingsController extends ChangeNotifier {
   static const _keyLocale = 'settings.localeCode';
   static const _keyVideoAutoplay = 'settings.videoAutoplay';
   static const _keyPostLayout = 'settings.postLayout';
+  static const _keyAutoCheckUpdates = 'settings.autoCheckUpdates';
   static const _keyCardRadius = 'settings.cardRadius';
   static const _keyCardSpacing = 'settings.cardSpacing';
   static const _keyShowAvatars = 'settings.showAvatars';
@@ -187,6 +188,7 @@ class SettingsController extends ChangeNotifier {
   String get localeCode => _settings.localeCode;
   bool get videoAutoplay => _settings.videoAutoplay;
   PostLayoutMode get postLayout => _settings.postLayout;
+  bool get autoCheckUpdates => _settings.autoCheckUpdates;
   double get cardRadius => _settings.cardRadius;
   double get cardSpacing => _settings.cardSpacing;
   bool get showAvatars => _settings.showAvatars;
@@ -303,6 +305,7 @@ class SettingsController extends ChangeNotifier {
         prefs.getString(_keyPostLayout),
         PostLayoutMode.wide,
       ),
+      autoCheckUpdates: prefs.getBool(_keyAutoCheckUpdates) ?? true,
       cardRadius: (prefs.getDouble(_keyCardRadius) ?? 16.0).clamp(0.0, 24.0),
       cardSpacing: (prefs.getDouble(_keyCardSpacing) ?? 5.0).clamp(0.0, 14.0),
       showAvatars: prefs.getBool(_keyShowAvatars) ?? true,
@@ -496,6 +499,12 @@ class SettingsController extends ChangeNotifier {
     return cleaned.length > 32 ? cleaned.substring(0, 32) : cleaned;
   }
 
+  Future<void> setAutoCheckUpdates(bool value) => _update(
+        _settings.copyWith(autoCheckUpdates: value),
+        _keyAutoCheckUpdates,
+        value,
+      );
+
   Future<void> setPostLayout(PostLayoutMode value) => _update(
         _settings.copyWith(postLayout: value),
         _keyPostLayout,
@@ -596,6 +605,7 @@ class SettingsController extends ChangeNotifier {
       _keyLocale,
       _keyVideoAutoplay,
       _keyPostLayout,
+      _keyAutoCheckUpdates,
       _keyPostLayout,
       _keyCardRadius,
       _keyCardSpacing,

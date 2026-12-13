@@ -6,7 +6,7 @@ import 'package:workmanager/workmanager.dart';
 
 import 'core/notifications/polling.dart';
 import 'core/settings/settings_controller.dart';
-import 'features/settings/settings_screen.dart' show loadAppVersion;
+import 'core/utils/app_version.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();

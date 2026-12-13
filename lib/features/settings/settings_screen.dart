@@ -1,6 +1,5 @@
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:package_info_plus/package_info_plus.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../l10n/enum_labels.dart';
@@ -13,6 +12,9 @@ import '../../core/settings/app_settings.dart';
 import '../../core/notifications/notification_controller.dart';
 import '../../core/settings/settings_controller.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/updates/update_checker.dart';
+import '../../core/updates/update_dialog.dart';
+import '../../core/utils/app_version.dart';
 import '../../core/utils/instance_url.dart';
 import '../../data/models/enums.dart';
 import '../../data/repositories/lemmy_repository.dart';
@@ -383,20 +385,10 @@ Future<void> _editDownloadFolder(
   if (result != null) await settings.setDownloadFolder(result);
 }
 
-Future<void> loadAppVersion() async {
-  try {
-    _cachedAppVersion = (await PackageInfo.fromPlatform()).version;
-  } on Object {
-    // Keep the fallback above.
-  }
-}
-
-String _appVersionOf(BuildContext context) => _cachedAppVersion;
+String _appVersionOf(BuildContext context) => currentAppVersion;
 
 String _appVersionLabel(BuildContext context) =>
     'remmy ${_appVersionOf(context)}';
-
-String _cachedAppVersion = '1.2.0';
 
 String _languageNameFor(String code) => switch (code) {
       'en' => 'English',
@@ -2142,7 +2134,7 @@ class _DataSettingsPage extends StatelessWidget {
   }
 }
 
-class _AboutSettingsPage extends StatelessWidget {
+class _AboutSettingsPage extends StatefulWidget {
   const _AboutSettingsPage(
       {required this.session, required this.onOpenProfile});
 
@@ -2150,13 +2142,37 @@ class _AboutSettingsPage extends StatelessWidget {
   final VoidCallback onOpenProfile;
 
   @override
+  State<_AboutSettingsPage> createState() => _AboutSettingsPageState();
+}
+
+class _AboutSettingsPageState extends State<_AboutSettingsPage> {
+  bool _checking = false;
+
+  Future<void> _checkNow() async {
+    if (_checking) return;
+    final l = AppLocalizations.of(context);
+    setState(() => _checking = true);
+    final info = await context.read<UpdateChecker>().checkLatest();
+    if (!mounted) return;
+    setState(() => _checking = false);
+    if (info == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l.youAreUpToDate)),
+      );
+      return;
+    }
+    await showUpdateDialog(context, info);
+  }
+
+  @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    final session = widget.session;
     return Scaffold(
       appBar: DetailAppBar(
         title: l.about,
         session: session,
-        onProfile: onOpenProfile,
+        onProfile: widget.onOpenProfile,
       ),
       body: SafeArea(
         top: false,
@@ -2166,6 +2182,39 @@ class _AboutSettingsPage extends StatelessWidget {
             child: ListView(
               padding: const EdgeInsets.fromLTRB(16, 18, 16, 32),
               children: [
+                _Card(
+                  children: [
+                    _SettingRow(
+                      icon: Icons.system_update_alt_rounded,
+                      title: l.checkForUpdates,
+                      subtitle: _checking
+                          ? l.checkingForUpdates
+                          : 'remmy ${_appVersionOf(context)}',
+                      trailing: _checking
+                          ? const SizedBox(
+                              width: 18,
+                              height: 18,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                              ),
+                            )
+                          : null,
+                      onTap: _checking ? null : _checkNow,
+                    ),
+                    Divider(height: 1),
+                    _SwitchRow(
+                      icon: Icons.autorenew_rounded,
+                      title: l.checkUpdatesAuto,
+                      subtitle: l.checkUpdatesAutoSubtitle,
+                      value:
+                          context.watch<SettingsController>().autoCheckUpdates,
+                      onChanged: (value) => context
+                          .read<SettingsController>()
+                          .setAutoCheckUpdates(value),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 18),
                 _Card(
                   children: [
                     _SettingRow(

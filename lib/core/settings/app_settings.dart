@@ -96,6 +96,7 @@ class AppSettings {
     this.localeCode = '',
     this.videoAutoplay = false,
     this.postLayout = PostLayoutMode.wide,
+    this.autoCheckUpdates = true,
     this.cardRadius = 16.0,
     this.cardSpacing = 5.0,
     this.showAvatars = true,
@@ -136,6 +137,7 @@ class AppSettings {
   final String localeCode;
   final bool videoAutoplay;
   final PostLayoutMode postLayout;
+  final bool autoCheckUpdates;
   final double cardRadius;
   final double cardSpacing;
   final bool showAvatars;
@@ -176,6 +178,7 @@ class AppSettings {
     String? localeCode,
     bool? videoAutoplay,
     PostLayoutMode? postLayout,
+    bool? autoCheckUpdates,
     double? cardRadius,
     double? cardSpacing,
     bool? showAvatars,
@@ -216,6 +219,7 @@ class AppSettings {
       localeCode: localeCode ?? this.localeCode,
       videoAutoplay: videoAutoplay ?? this.videoAutoplay,
       postLayout: postLayout ?? this.postLayout,
+      autoCheckUpdates: autoCheckUpdates ?? this.autoCheckUpdates,
       cardRadius: cardRadius ?? this.cardRadius,
       cardSpacing: cardSpacing ?? this.cardSpacing,
       showAvatars: showAvatars ?? this.showAvatars,

@@ -2,10 +2,13 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'dart:async';
 
 import '../../core/notifications/notification_service.dart';
+import '../../core/updates/update_checker.dart';
+import '../../core/updates/update_dialog.dart';
 import '../../core/settings/settings_controller.dart';
 import '../../core/theme/app_colors.dart';
 import '../auth/login_screen.dart';
@@ -44,6 +47,9 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
     _session.addListener(_onSessionChanged);
     _connectivity = context.read<ConnectivityController>();
     _connectivity.start();
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => _maybeAutoCheckUpdates(),
+    );
     _notificationTaps =
         NotificationService.instance.taps.listen(_onNotificationTap);
     final pending = NotificationService.instance.takePendingPayload();
@@ -52,6 +58,25 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
         (_) => _onNotificationTap(pending),
       );
     }
+  }
+
+  Future<void> _maybeAutoCheckUpdates() async {
+    final settings = context.read<SettingsController>();
+    if (!settings.autoCheckUpdates) return;
+    final prefs = await SharedPreferences.getInstance();
+    final last = prefs.getInt('updates.lastCheckAt') ?? 0;
+    final now = DateTime.now().millisecondsSinceEpoch;
+    if (now - last < const Duration(hours: 24).inMilliseconds) return;
+    await prefs.setInt('updates.lastCheckAt', now);
+    if (!mounted) return;
+    final info = await context.read<UpdateChecker>().checkLatest();
+    if (!mounted || info == null) return;
+    if (prefs.getString('updates.dismissedVersion') == info.version) return;
+    await showUpdateDialog(
+      context,
+      info,
+      onLater: () => prefs.setString('updates.dismissedVersion', info.version),
+    );
   }
 
   void _onNotificationTap(String payload) {

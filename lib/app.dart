@@ -10,6 +10,7 @@ import 'package:provider/provider.dart';
 
 import 'core/api/api_client.dart';
 import 'core/notifications/notification_controller.dart';
+import 'core/updates/update_checker.dart';
 import 'l10n/app_localizations.dart';
 import 'core/settings/settings_controller.dart';
 import 'core/storage/preferences_store.dart';
@@ -71,6 +72,10 @@ class RemmyApp extends StatelessWidget {
         ),
         ChangeNotifierProvider<ConnectivityController>(
           create: (_) => ConnectivityController(),
+        ),
+        Provider<UpdateChecker>(
+          create: (_) => UpdateChecker(),
+          dispose: (_, checker) => checker.close(),
         ),
         ChangeNotifierProvider<NotificationController>(
           create: (context) {
