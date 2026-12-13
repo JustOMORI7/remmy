@@ -409,24 +409,21 @@ String _languageNameFor(String code) => switch (code) {
 
 Future<void> _pickTheme(
     BuildContext context, SettingsController settings) async {
-  final selected = await showModalBottomSheet<RemmyThemeId>(
+  await showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
     backgroundColor: context.colors.surface,
-    builder: (context) =>
-        _ThemeSheet(current: settings.themeId, settings: settings),
+    builder: (context) => _ThemeSheet(settings: settings),
   );
-  if (selected != null) await settings.setTheme(selected);
 }
 
 Future<void> _pickAccent(
     BuildContext context, SettingsController settings) async {
-  final selected = await showModalBottomSheet<RemmyAccent>(
+  await showModalBottomSheet<void>(
     context: context,
     backgroundColor: context.colors.surface,
-    builder: (context) => _AccentSheet(current: settings.accent),
+    builder: (context) => _AccentSheet(settings: settings),
   );
-  if (selected != null) await settings.setAccent(selected);
 }
 
 Future<void> _pickNsfw(BuildContext context, SettingsController settings) {
@@ -1146,27 +1143,35 @@ class _ThemeSwatch extends StatelessWidget {
 }
 
 class _ThemeSheet extends StatelessWidget {
-  const _ThemeSheet({required this.current, required this.settings});
+  const _ThemeSheet({required this.settings});
 
-  final RemmyThemeId current;
   final SettingsController settings;
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    final current = context.watch<SettingsController>().themeId;
     return SafeArea(
       top: false,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(20, 8, 20, 10),
-            child: Align(
-              alignment: Alignment.centerLeft,
-              child: Text(
-                l.chooseTheme,
-                style: Theme.of(context).textTheme.titleSmall,
-              ),
+            padding: const EdgeInsets.fromLTRB(20, 8, 8, 10),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    l.chooseTheme,
+                    style: Theme.of(context).textTheme.titleSmall,
+                  ),
+                ),
+                IconButton(
+                  tooltip: l.close,
+                  onPressed: () => Navigator.pop(context),
+                  icon: const Icon(Icons.close_rounded, size: 20),
+                ),
+              ],
             ),
           ),
           Flexible(
@@ -1185,7 +1190,7 @@ class _ThemeSheet extends StatelessWidget {
                     theme: theme,
                     colors: settings.previewColors(theme),
                     selected: theme == current,
-                    onTap: () => Navigator.pop(context, theme),
+                    onTap: () => settings.setTheme(theme),
                   ),
                 _SheetGroupLabel(l.material3),
                 for (final theme in [
@@ -1197,7 +1202,7 @@ class _ThemeSheet extends StatelessWidget {
                     theme: theme,
                     colors: settings.previewColors(theme),
                     selected: theme == current,
-                    onTap: () => Navigator.pop(context, theme),
+                    onTap: () => settings.setTheme(theme),
                   ),
               ],
             ),
@@ -1344,13 +1349,14 @@ class _ThemeOption extends StatelessWidget {
 }
 
 class _AccentSheet extends StatelessWidget {
-  const _AccentSheet({required this.current});
+  const _AccentSheet({required this.settings});
 
-  final RemmyAccent current;
+  final SettingsController settings;
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    final current = context.watch<SettingsController>().accent;
     final palette = context.colors;
     return SafeArea(
       top: false,
@@ -1360,9 +1366,20 @@ class _AccentSheet extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              l.accentColor,
-              style: Theme.of(context).textTheme.titleSmall,
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    l.accentColor,
+                    style: Theme.of(context).textTheme.titleSmall,
+                  ),
+                ),
+                IconButton(
+                  tooltip: l.close,
+                  onPressed: () => Navigator.pop(context),
+                  icon: const Icon(Icons.close_rounded, size: 20),
+                ),
+              ],
             ),
             const SizedBox(height: 14),
             Wrap(
@@ -1371,7 +1388,7 @@ class _AccentSheet extends StatelessWidget {
               children: [
                 for (final accent in RemmyAccent.values)
                   InkWell(
-                    onTap: () => Navigator.pop(context, accent),
+                    onTap: () => settings.setAccent(accent),
                     borderRadius: BorderRadius.circular(12),
                     child: SizedBox(
                       width: 64,
