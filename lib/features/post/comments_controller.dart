@@ -95,7 +95,6 @@ class CommentsController extends BaseController {
       sort: _sort,
       page: page,
       limit: _pageSize,
-      maxDepth: 20,
     );
   }
 
@@ -303,8 +302,7 @@ class CommentsController extends BaseController {
     final roots = <CommentNode>[];
     for (final view in comments) {
       final node = nodes[view.comment.id]!;
-      final parentId = view.comment.parentId;
-      final parent = parentId == null ? null : nodes[parentId];
+      final parent = _nearestLoadedAncestor(view, nodes);
       if (parent != null) {
         parent.children.add(node);
       } else {
@@ -320,6 +318,21 @@ class CommentsController extends BaseController {
 
     sortNodes(roots);
     return roots;
+  }
+
+  /// The deepest ancestor of [view] (by its path) present in [nodes], or
+  /// null for roots. Falls back past a missing immediate parent (e.g. a
+  /// deleted parent the server omitted) so replies stay in their thread.
+  CommentNode? _nearestLoadedAncestor(
+    CommentView view,
+    Map<int, CommentNode> nodes,
+  ) {
+    final pathIds = view.comment.pathIds;
+    for (var i = pathIds.length - 2; i >= 0; i--) {
+      final ancestor = nodes[pathIds[i]];
+      if (ancestor != null) return ancestor;
+    }
+    return null;
   }
 
   int _compare(CommentNode a, CommentNode b) {

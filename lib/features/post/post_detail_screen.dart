@@ -1568,7 +1568,6 @@ class _CommentTile extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final view = node.view;
     final comment = view.comment;
-    final removed = comment.isRemoved;
     final deletionText = deletionNotice(
       l,
       removed: comment.isRemoved,
@@ -1779,9 +1778,13 @@ class _CommentTile extends StatelessWidget {
                               Padding(
                                 padding:
                                     const EdgeInsets.only(left: 31, top: 1),
-                                child: removed
+                                child: (deletionText ??
+                                            (comment.content.trim().isEmpty
+                                                ? l.deletedLabel
+                                                : null)) !=
+                                        null
                                     ? Text(
-                                        deletionText ?? '[removed]',
+                                        deletionText ?? l.deletedLabel,
                                         style: TextStyle(
                                           color: context.colors.textFaint,
                                           fontSize: 12,

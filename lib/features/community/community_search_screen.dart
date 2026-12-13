@@ -17,6 +17,7 @@ import '../../data/models/person.dart';
 import '../../data/models/post.dart';
 import '../../data/repositories/lemmy_repository.dart';
 import '../../widgets/avatars.dart';
+import '../../widgets/deletion_label.dart';
 import '../../widgets/markdown_view.dart';
 import '../../widgets/post_card.dart';
 import '../../widgets/state_views.dart';
@@ -453,6 +454,44 @@ class _CommunitySearchScreenState extends State<CommunitySearchScreen> {
   }
 }
 
+Widget _commentBody(
+  BuildContext context,
+  CommentView view,
+  String instanceBase,
+) {
+  final l = AppLocalizations.of(context);
+  final notice = deletionNotice(
+    l,
+    removed: view.comment.isRemoved,
+    deleted: view.comment.isDeleted,
+  );
+  if (notice != null) {
+    return Text(
+      notice,
+      style: TextStyle(
+        color: context.colors.textFaint,
+        fontSize: 12,
+        fontStyle: FontStyle.italic,
+      ),
+    );
+  }
+  if (view.comment.content.trim().isEmpty) {
+    return Text(
+      l.deletedLabel,
+      style: TextStyle(
+        color: context.colors.textFaint,
+        fontSize: 12,
+        fontStyle: FontStyle.italic,
+      ),
+    );
+  }
+  return MarkdownView(
+    data: view.comment.content,
+    instanceBase: instanceBase,
+    compact: true,
+  );
+}
+
 class _CommentResultTile extends StatelessWidget {
   const _CommentResultTile({
     required this.view,
@@ -508,11 +547,7 @@ class _CommentResultTile extends StatelessWidget {
             ),
             Padding(
               padding: const EdgeInsets.only(left: 37, top: 6),
-              child: MarkdownView(
-                data: view.comment.content,
-                instanceBase: instanceBase,
-                compact: true,
-              ),
+              child: _commentBody(context, view, instanceBase),
             ),
             const Padding(
               padding: EdgeInsets.fromLTRB(16, 8, 16, 6),

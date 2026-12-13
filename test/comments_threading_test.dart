@@ -8,6 +8,8 @@ import 'package:remmy/data/models/responses.dart';
 import 'package:remmy/data/repositories/lemmy_repository.dart';
 import 'package:remmy/features/post/comments_controller.dart';
 import 'package:remmy/features/shell/session_controller.dart';
+import 'package:remmy/l10n/app_localizations_en.dart';
+import 'package:remmy/widgets/deletion_label.dart';
 
 CommentView _cv(int id, String path) {
   return CommentView.fromJson({
@@ -103,7 +105,6 @@ void main() {
     );
 
     await controller.load();
-
     expect(repo.fetchedPages, [1, 2]);
     final rootIds = controller.roots.map((n) => n.view.comment.id).toSet();
     expect(rootIds, contains(999));
@@ -121,5 +122,62 @@ void main() {
     controller.dispose();
     session.dispose();
     api.close();
+  });
+
+  test('reply attaches to nearest loaded ancestor when parent is missing',
+      () async {
+    // Grandchild 300 -> parent 20 (never returned) -> grandparent 10.
+    final page1 = <CommentView>[
+      _cv(300, '0.10.20.300'),
+      _cv(10, '0.10'),
+      for (var i = 0; i < 48; i++) _cv(2000 + i, '0.${2000 + i}'),
+    ];
+    final repo = _FakeRepo([page1, <CommentView>[]]);
+    final api = ApiClient();
+    final session = SessionController(
+      repository: repo,
+      apiClient: api,
+      preferences: PreferencesStore(),
+      tokenStore: const SecureTokenStore(),
+    );
+    final controller = CommentsController(
+      repository: repo,
+      session: session,
+      postId: 42,
+    );
+
+    await controller.load();
+
+    final grandparent = controller.roots.firstWhere(
+      (n) => n.view.comment.id == 10,
+    );
+    expect(
+      grandparent.children.map((n) => n.view.comment.id),
+      contains(300),
+    );
+    expect(
+      controller.roots.map((n) => n.view.comment.id),
+      isNot(contains(300)),
+    );
+
+    controller.dispose();
+    session.dispose();
+    api.close();
+  });
+
+  test('deletionNotice distinguishes removed from deleted', () {
+    final l = AppLocalizationsEn();
+    expect(
+      deletionNotice(l, removed: true, deleted: false),
+      l.removedLabel,
+    );
+    expect(
+      deletionNotice(l, removed: false, deleted: true),
+      l.deletedLabel,
+    );
+    expect(
+      deletionNotice(l, removed: false, deleted: false),
+      isNull,
+    );
   });
 }

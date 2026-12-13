@@ -221,7 +221,6 @@ class LemmyRepository {
     CommentSortType sort = CommentSortType.hot,
     int page = 1,
     int limit = 50,
-    int maxDepth = 20,
   }) async {
     final json = await _api.get(
       '/api/v3/comment/list',
@@ -230,7 +229,6 @@ class LemmyRepository {
         'sort': sort.apiValue,
         'page': page,
         'limit': limit,
-        'max_depth': maxDepth,
       },
     );
     return CommentPage.fromJson(json);

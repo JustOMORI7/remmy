@@ -17,6 +17,7 @@ import '../../data/models/post.dart';
 import '../../data/repositories/lemmy_repository.dart';
 import '../../widgets/avatars.dart';
 import '../../widgets/expandable_markdown.dart';
+import '../../widgets/deletion_label.dart';
 import '../../widgets/markdown_view.dart';
 import '../../widgets/post_card.dart';
 import '../../widgets/state_views.dart';
@@ -933,10 +934,31 @@ class _UserCommentTile extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 7),
-                MarkdownView(
-                  data: view.comment.content,
-                  instanceBase: instanceBase,
-                  compact: true,
+                Builder(
+                  builder: (context) {
+                    final l = AppLocalizations.of(context);
+                    final notice = deletionNotice(
+                      l,
+                      removed: view.comment.isRemoved,
+                      deleted: view.comment.isDeleted,
+                    );
+                    if (notice != null ||
+                        view.comment.content.trim().isEmpty) {
+                      return Text(
+                        notice ?? l.deletedLabel,
+                        style: TextStyle(
+                          color: context.colors.textFaint,
+                          fontSize: 12,
+                          fontStyle: FontStyle.italic,
+                        ),
+                      );
+                    }
+                    return MarkdownView(
+                      data: view.comment.content,
+                      instanceBase: instanceBase,
+                      compact: true,
+                    );
+                  },
                 ),
                 const SizedBox(height: 8),
                 Text(
