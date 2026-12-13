@@ -1538,4 +1538,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get threadTitle => 'スレッド';
+
+  @override
+  String get showingDeeperReplies => 'より深い返信を表示中 · 戻るにはタップ';
 }

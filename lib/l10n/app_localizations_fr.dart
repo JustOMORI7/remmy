@@ -1605,4 +1605,8 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get threadTitle => 'Fil de discussion';
+
+  @override
+  String get showingDeeperReplies =>
+      'Affichage des réponses plus profondes · touchez pour revenir';
 }

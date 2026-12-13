@@ -3046,6 +3046,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Thread'**
   String get threadTitle;
+
+  /// No description provided for @showingDeeperReplies.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing deeper replies · tap to go back'**
+  String get showingDeeperReplies;
 }
 
 class _AppLocalizationsDelegate

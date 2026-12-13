@@ -16,7 +16,6 @@ import '../../core/utils/haptics.dart';
 import '../../core/utils/relative_time.dart';
 import '../../data/models/comment.dart';
 import '../../data/models/enums.dart';
-import '../../data/models/person.dart';
 import '../../data/models/post.dart';
 import '../../data/repositories/lemmy_repository.dart';
 import '../../widgets/action_pills.dart';
@@ -152,80 +151,6 @@ List<CommentRowData> buildCommentRows(
   return rows;
 }
 
-/// Display-tree item: either a single comment row or a segment container
-/// holding a re-based subtree under a boundary comment.
-abstract class CommentDisplayItem {
-  const CommentDisplayItem();
-}
-
-class CommentRowItem extends CommentDisplayItem {
-  const CommentRowItem(this.row);
-
-  final CommentRowData row;
-}
-
-class CommentSegmentItem extends CommentDisplayItem {
-  const CommentSegmentItem({
-    required this.boundary,
-    required this.children,
-  });
-
-  final CommentView boundary;
-  final List<CommentDisplayItem> children;
-}
-
-/// Builds display items with progressive disclosure. Depths beyond
-/// [kMaxDisplayDepth] are hidden behind an expander row until the boundary
-/// comment is in [expandedSegments]; expanded subtrees then render as a
-/// [CommentSegmentItem] whose children indent from zero again.
-List<CommentDisplayItem> buildCommentDisplayItems(
-  List<CommentNode> roots, {
-  required bool Function(int id) isCollapsed,
-  required Set<int> expandedSegments,
-}) {
-  List<CommentDisplayItem> buildLevel(
-    List<CommentNode> nodes,
-    int displayDepth,
-  ) {
-    final items = <CommentDisplayItem>[];
-    for (final node in nodes) {
-      items.add(
-        CommentRowItem(CommentRowData(node: node, depth: displayDepth)),
-      );
-      if (isCollapsed(node.view.comment.id)) continue;
-      if (node.children.isEmpty) continue;
-      final isBoundary = displayDepth >= kMaxDisplayDepth;
-      if (isBoundary && !expandedSegments.contains(node.view.comment.id)) {
-        items.add(
-          CommentRowItem(
-            CommentRowData(
-              node: node,
-              depth: displayDepth,
-              isExpander: true,
-              hiddenCount: _subtreeCount(node) - 1,
-            ),
-          ),
-        );
-        continue;
-      }
-      final children = buildLevel(
-        node.children,
-        isBoundary ? 0 : displayDepth + 1,
-      );
-      if (isBoundary) {
-        items.add(
-          CommentSegmentItem(boundary: node.view, children: children),
-        );
-      } else {
-        items.addAll(children);
-      }
-    }
-    return items;
-  }
-
-  return buildLevel(roots, 0);
-}
-
 class _PostDetailScreenState extends State<PostDetailScreen> {
   late final CommentsController _comments;
   late final ScrollController _scroll;
@@ -234,7 +159,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
   final GlobalKey _commentsHeaderKey = GlobalKey();
   final GlobalKey _targetCommentKey = GlobalKey();
   final Map<int, GlobalKey> _rootCommentKeys = {};
-  final Set<int> _expandedSegments = <int>{};
+  final List<int> _windowStack = <int>[];
   bool _scrolledToTarget = false;
 
   PostView? _post;
@@ -324,18 +249,33 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
 
   GlobalKey _rootKeyFor(int commentId) => _keyForComment(commentId);
 
-  /// Expands any hidden segments on the path to [id], then scrolls to it.
+  /// Positions the window stack so [id] is visible (deep targets open
+  /// inside successive windows), then scrolls to it.
   void _scrollToComment(int id) {
     final ancestors = _comments.ancestorsOf(id);
-    var changed = false;
-    for (final ancestor in ancestors) {
-      final realDepth = ancestor.comment.pathIds.length - 1;
-      if (realDepth >= kMaxDisplayDepth &&
-          _expandedSegments.add(ancestor.comment.id)) {
-        changed = true;
+    final targetDepth = ancestors.length;
+    final newStack = <int>[];
+    var base = 0;
+    while (targetDepth - base > kMaxDisplayDepth) {
+      base += kMaxDisplayDepth;
+      newStack.add(ancestors[base].comment.id);
+    }
+    var changed = newStack.length != _windowStack.length;
+    if (!changed) {
+      for (var i = 0; i < newStack.length; i++) {
+        if (newStack[i] != _windowStack[i]) {
+          changed = true;
+          break;
+        }
       }
     }
-    if (changed && mounted) setState(() {});
+    if (changed && mounted) {
+      setState(() {
+        _windowStack
+          ..clear()
+          ..addAll(newStack);
+      });
+    }
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted || !_scroll.hasClients) return;
       final rows = _flattenComments();
@@ -359,33 +299,29 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
     });
   }
 
-  void _openThread(int commentId) {
-    final session = context.read<SessionController>();
-    Navigator.of(context).push<void>(
-      MaterialPageRoute(
-        builder: (_) => ThreadViewScreen(
-          controller: _comments,
-          session: session,
-          rootCommentId: commentId,
-          isPostAuthorId: _post?.creator.id,
-          onVote: _voteComment,
-          onSave: _saveComment,
-          onEdit: _startEdit,
-          onDelete: _deleteComment,
-          onReport: session.isAuthenticated ? _reportComment : null,
-          onReply: (view) {
-            Navigator.of(context).pop();
-            _startReply(view);
-          },
-          onUser: (person) => Navigator.of(context).push<void>(
-            MaterialPageRoute(
-              builder: (_) => UserProfileScreen(person: person),
-            ),
-          ),
-        ),
-      ),
-    );
+  /// The comment nodes currently shown as top-level roots: the full thread,
+  /// or the single window-root subtree when a window is active.
+  List<CommentNode> _visibleRoots() {
+    if (_windowStack.isEmpty) return _comments.roots;
+    final node = _comments.findNode(_windowStack.last);
+    return node == null ? const [] : [node];
   }
+
+  void _pushWindow(int commentId) {
+    if (_comments.findNode(commentId) == null) return;
+    setState(() => _windowStack.add(commentId));
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _scroll.hasClients) _scroll.jumpTo(0);
+    });
+  }
+
+  void _popWindow() {
+    if (_windowStack.isEmpty) return;
+    final popped = _windowStack.last;
+    _scrollToComment(popped);
+  }
+
+  void _openThread(int commentId) => _pushWindow(commentId);
 
   void _scrollToNextRootComment() {
     final rows = _flattenComments();
@@ -807,9 +743,9 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
   }
 
   List<CommentRowData> _flattenComments() => buildCommentRows(
-        _comments.roots,
+        _visibleRoots(),
         isCollapsed: _comments.isCollapsed,
-        expandedSegments: _expandedSegments,
+        expandedSegments: const {},
       );
 
   @override
@@ -817,88 +753,95 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
     final l = AppLocalizations.of(context);
     final session = context.watch<SessionController>();
 
-    return Scaffold(
-      appBar: DetailAppBar(
-        title: l.postTitle,
-        session: session,
-        onProfile: _openProfile,
-        actions: [
-          if (_post != null)
-            PopupMenuButton<String>(
-              tooltip: l.postOptions,
-              icon: const Icon(Icons.more_horiz_rounded, size: 21),
-              onSelected: (value) {
-                switch (value) {
-                  case 'edit':
-                    _editOwnPost();
-                  case 'delete':
-                    _deleteOwnPost();
-                  case 'hide':
-                    _hidePost();
-                  case 'report':
-                    _reportPost();
-                  case 'copy_link':
-                    final link = _post!.link;
-                    if (link.isNotEmpty) {
-                      Clipboard.setData(ClipboardData(text: link));
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text(l.linkCopied)),
-                      );
-                    }
-                }
-              },
-              itemBuilder: (context) {
-                final isOwn = session.myUser?.person.id == _post!.creator.id;
-                return [
-                  if (isOwn) ...[
-                    PopupMenuItem(
-                      value: 'edit',
-                      child: Text(l.editPostTitle),
-                    ),
-                    PopupMenuItem(
-                      value: 'delete',
-                      child: Text(l.deletePost),
-                    ),
-                  ],
-                  if (session.isAuthenticated) ...[
-                    PopupMenuItem(
-                      value: 'hide',
-                      child: Text(_post!.hidden ? 'Unhide post' : 'Hide post'),
-                    ),
-                    if (!isOwn)
-                      const PopupMenuItem(
-                        value: 'report',
-                        child: Text('Report post'),
+    return PopScope(
+      canPop: _windowStack.isEmpty,
+      onPopInvokedWithResult: (didPop, result) {
+        if (!didPop) _popWindow();
+      },
+      child: Scaffold(
+        appBar: DetailAppBar(
+          title: l.postTitle,
+          session: session,
+          onProfile: _openProfile,
+          actions: [
+            if (_post != null)
+              PopupMenuButton<String>(
+                tooltip: l.postOptions,
+                icon: const Icon(Icons.more_horiz_rounded, size: 21),
+                onSelected: (value) {
+                  switch (value) {
+                    case 'edit':
+                      _editOwnPost();
+                    case 'delete':
+                      _deleteOwnPost();
+                    case 'hide':
+                      _hidePost();
+                    case 'report':
+                      _reportPost();
+                    case 'copy_link':
+                      final link = _post!.link;
+                      if (link.isNotEmpty) {
+                        Clipboard.setData(ClipboardData(text: link));
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text(l.linkCopied)),
+                        );
+                      }
+                  }
+                },
+                itemBuilder: (context) {
+                  final isOwn = session.myUser?.person.id == _post!.creator.id;
+                  return [
+                    if (isOwn) ...[
+                      PopupMenuItem(
+                        value: 'edit',
+                        child: Text(l.editPostTitle),
                       ),
-                  ],
-                  if (_post!.link.isNotEmpty)
-                    PopupMenuItem(
-                      value: 'copy_link',
-                      child: Text(l.copyLink),
-                    ),
-                ];
+                      PopupMenuItem(
+                        value: 'delete',
+                        child: Text(l.deletePost),
+                      ),
+                    ],
+                    if (session.isAuthenticated) ...[
+                      PopupMenuItem(
+                        value: 'hide',
+                        child:
+                            Text(_post!.hidden ? 'Unhide post' : 'Hide post'),
+                      ),
+                      if (!isOwn)
+                        const PopupMenuItem(
+                          value: 'report',
+                          child: Text('Report post'),
+                        ),
+                    ],
+                    if (_post!.link.isNotEmpty)
+                      PopupMenuItem(
+                        value: 'copy_link',
+                        child: Text(l.copyLink),
+                      ),
+                  ];
+                },
+              ),
+            IconButton(
+              tooltip: l.conversationRefresh,
+              onPressed: () {
+                _loadPost();
+                _comments.refresh();
               },
+              icon: Icon(Icons.refresh_rounded, size: 21),
             ),
-          IconButton(
-            tooltip: l.conversationRefresh,
-            onPressed: () {
-              _loadPost();
-              _comments.refresh();
-            },
-            icon: Icon(Icons.refresh_rounded, size: 21),
-          ),
-        ],
-      ),
-      body: Column(
-        children: [
-          Expanded(
-            child: AnimatedBuilder(
-              animation: _comments,
-              builder: (context, _) => _buildBody(_post, session),
+          ],
+        ),
+        body: Column(
+          children: [
+            Expanded(
+              child: AnimatedBuilder(
+                animation: _comments,
+                builder: (context, _) => _buildBody(_post, session),
+              ),
             ),
-          ),
-          _buildComposer(session),
-        ],
+            _buildComposer(session),
+          ],
+        ),
       ),
     );
   }
@@ -930,11 +873,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
       );
     }
 
-    final displayItems = buildCommentDisplayItems(
-      _comments.roots,
-      isCollapsed: _comments.isCollapsed,
-      expandedSegments: _expandedSegments,
-    );
+    final rows = _flattenComments();
     final content = RefreshIndicator(
       color: context.colors.accent,
       backgroundColor: context.colors.surface,
@@ -996,11 +935,11 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                   onReply: () => _startReply(null),
                 ),
               ),
-              if (_comments.loading && displayItems.isEmpty)
+              if (_comments.loading && rows.isEmpty)
                 SliverToBoxAdapter(
                   child: LoadingView(message: l.loadingComments),
                 )
-              else if (_comments.error != null && displayItems.isEmpty)
+              else if (_comments.error != null && rows.isEmpty)
                 SliverToBoxAdapter(
                   child: ErrorView(
                     compact: true,
@@ -1009,7 +948,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                     onRetry: _comments.load,
                   ),
                 )
-              else if (displayItems.isEmpty)
+              else if (rows.isEmpty)
                 SliverToBoxAdapter(
                   child: Padding(
                     padding: EdgeInsets.symmetric(vertical: 34),
@@ -1020,53 +959,63 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                     ),
                   ),
                 )
-              else
-                _SegmentedCommentSliver(
-                  items: displayItems,
-                  onExpandSegment: (id) =>
-                      setState(() => _expandedSegments.add(id)),
-                  onJumpToBoundary: _scrollToComment,
-                  tileBuilder: (row) {
-                    final isTarget =
-                        row.node.view.comment.id == widget.targetCommentId;
-                    return _CommentTile(
-                      key: _keyForComment(row.node.view.comment.id),
-                      node: row.node,
-                      depth: row.depth,
-                      highlighted: isTarget,
-                      collapsed: _comments.isCollapsed(
-                        row.node.view.comment.id,
-                      ),
-                      onToggle: () => _comments.toggleCollapsed(
-                        row.node.view.comment.id,
-                      ),
-                      onVote: (direction) =>
-                          _voteComment(row.node.view, direction),
-                      onReply: () => _startReply(row.node.view),
-                      isOwn:
-                          session.myUser?.person.id == row.node.view.creator.id,
-                      onEdit: () => _startEdit(row.node.view),
-                      onDelete: () => _deleteComment(row.node.view),
-                      onViewThread: row.node.children.isNotEmpty ||
-                              row.node.view.comment.parentId != null
-                          ? () => _openThread(row.node.view.comment.id)
-                          : null,
-                      onReport: session.isAuthenticated
-                          ? () => _reportComment(row.node.view)
-                          : null,
-                      onSave: () => _saveComment(row.node.view),
-                      onUser: () => Navigator.of(context).push<void>(
-                        MaterialPageRoute(
-                          builder: (_) =>
-                              UserProfileScreen(person: row.node.view.creator),
-                        ),
-                      ),
-                      instanceBase: session.instanceUrl ?? '',
-                      isPostAuthor: row.node.view.creator.id == post.creator.id,
-                    );
-                  },
+              else if (_windowStack.isNotEmpty)
+                SliverToBoxAdapter(
+                  child: _WindowHeaderBar(onBack: _popWindow),
                 ),
-              if (displayItems.isNotEmpty)
+              SliverList.builder(
+                itemCount: rows.length,
+                itemBuilder: (context, index) {
+                  final row = rows[index];
+                  if (row.isExpander) {
+                    return _CommentExpanderTile(
+                      count: row.hiddenCount,
+                      depth: row.depth,
+                      onTap: () => _pushWindow(
+                        row.node.view.comment.id,
+                      ),
+                    );
+                  }
+                  final isTarget =
+                      row.node.view.comment.id == widget.targetCommentId;
+                  return _CommentTile(
+                    key: _keyForComment(row.node.view.comment.id),
+                    node: row.node,
+                    depth: row.depth,
+                    highlighted: isTarget,
+                    collapsed: _comments.isCollapsed(
+                      row.node.view.comment.id,
+                    ),
+                    onToggle: () => _comments.toggleCollapsed(
+                      row.node.view.comment.id,
+                    ),
+                    onVote: (direction) =>
+                        _voteComment(row.node.view, direction),
+                    onReply: () => _startReply(row.node.view),
+                    isOwn:
+                        session.myUser?.person.id == row.node.view.creator.id,
+                    onEdit: () => _startEdit(row.node.view),
+                    onDelete: () => _deleteComment(row.node.view),
+                    onViewThread: row.node.children.isNotEmpty ||
+                            row.node.view.comment.parentId != null
+                        ? () => _openThread(row.node.view.comment.id)
+                        : null,
+                    onReport: session.isAuthenticated
+                        ? () => _reportComment(row.node.view)
+                        : null,
+                    onSave: () => _saveComment(row.node.view),
+                    onUser: () => Navigator.of(context).push<void>(
+                      MaterialPageRoute(
+                        builder: (_) =>
+                            UserProfileScreen(person: row.node.view.creator),
+                      ),
+                    ),
+                    instanceBase: session.instanceUrl ?? '',
+                    isPostAuthor: row.node.view.creator.id == post.creator.id,
+                  );
+                },
+              ),
+              if (rows.isNotEmpty)
                 SliverToBoxAdapter(
                   child: _CommentsFooter(controller: _comments),
                 ),
@@ -1076,8 +1025,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
         ),
       ),
     );
-    final hasRootComments =
-        displayItems.whereType<CommentRowItem>().any((i) => i.row.depth == 0);
+    final hasRootComments = rows.any((r) => r.depth == 0);
     Widget body = content;
     if (post.isNsfw && policy.blursSensitive) {
       body = SensitiveReveal(
@@ -2230,130 +2178,46 @@ class _CrossPostsBar extends StatelessWidget {
   }
 }
 
-/// Renders [CommentDisplayItem]s as a sliver (for the post thread).
-class _SegmentedCommentSliver extends StatelessWidget {
-  const _SegmentedCommentSliver({
-    required this.items,
-    required this.tileBuilder,
-    required this.onExpandSegment,
-    this.onJumpToBoundary,
-  });
+/// Slim bar shown while a thread window is active: the deeper replies
+/// replace the ancestors above them; tapping returns to the parent window.
+class _WindowHeaderBar extends StatelessWidget {
+  const _WindowHeaderBar({required this.onBack});
 
-  final List<CommentDisplayItem> items;
-  final Widget Function(CommentRowData row) tileBuilder;
-  final ValueChanged<int> onExpandSegment;
-  final ValueChanged<int>? onJumpToBoundary;
+  final VoidCallback onBack;
 
   @override
   Widget build(BuildContext context) {
-    return SliverList.builder(
-      itemCount: items.length,
-      itemBuilder: (context, index) => _buildDisplayItem(
-        context,
-        items[index],
-        tileBuilder: tileBuilder,
-        onExpandSegment: onExpandSegment,
-        onJumpToBoundary: onJumpToBoundary,
+    final l = AppLocalizations.of(context);
+    return Material(
+      color: context.colors.surfaceRaised,
+      child: InkWell(
+        onTap: onBack,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
+          child: Row(
+            children: [
+              Icon(
+                Icons.arrow_upward_rounded,
+                size: 17,
+                color: context.colors.accent,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  l.showingDeeperReplies,
+                  style: TextStyle(
+                    color: context.colors.accent,
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
-}
-
-Widget _buildDisplayItem(
-  BuildContext context,
-  CommentDisplayItem item, {
-  required Widget Function(CommentRowData row) tileBuilder,
-  required ValueChanged<int> onExpandSegment,
-  required ValueChanged<int>? onJumpToBoundary,
-}) {
-  if (item is CommentRowItem) {
-    final row = item.row;
-    if (row.isExpander) {
-      return _CommentExpanderTile(
-        count: row.hiddenCount,
-        depth: row.depth,
-        onTap: () => onExpandSegment(row.node.view.comment.id),
-      );
-    }
-    return tileBuilder(row);
-  }
-  final segment = item as CommentSegmentItem;
-  final boundary = segment.boundary;
-  return Padding(
-    padding: EdgeInsets.fromLTRB(
-      16 + kMaxDisplayDepth * 14 - 6,
-      4,
-      12,
-      10,
-    ),
-    child: ClipRRect(
-      borderRadius: BorderRadius.circular(14),
-      child: Stack(
-        children: [
-          Container(
-            decoration: BoxDecoration(
-              color: context.colors.surfaceRaised,
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: context.colors.border),
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                InkWell(
-                  onTap: onJumpToBoundary == null
-                      ? null
-                      : () => onJumpToBoundary(boundary.comment.id),
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(12, 9, 12, 7),
-                    child: Row(
-                      children: [
-                        Icon(
-                          Icons.subdirectory_arrow_right_rounded,
-                          size: 14,
-                          color: context.colors.accent,
-                        ),
-                        const SizedBox(width: 6),
-                        Text(
-                          '@${boundary.creator.name}',
-                          style: TextStyle(
-                            color: context.colors.accent,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                Divider(
-                  height: 1,
-                  indent: 12,
-                  endIndent: 12,
-                  color: context.colors.border,
-                ),
-                for (final child in segment.children)
-                  _buildDisplayItem(
-                    context,
-                    child,
-                    tileBuilder: tileBuilder,
-                    onExpandSegment: onExpandSegment,
-                    onJumpToBoundary: onJumpToBoundary,
-                  ),
-              ],
-            ),
-          ),
-          Positioned(
-            left: 0,
-            top: 0,
-            bottom: 0,
-            width: 3,
-            child: ColoredBox(color: context.colors.accent),
-          ),
-        ],
-      ),
-    ),
-  );
 }
 
 /// "Show N more replies" placeholder shown under a boundary comment whose
@@ -2394,166 +2258,6 @@ class _CommentExpanderTile extends StatelessWidget {
               ),
             ),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-/// Isolated view of a single comment thread: the subtree indented from
-/// zero, with its ancestor chain shown as chips at the top. Shares the
-/// parent post's [CommentsController] so votes/edits stay in sync.
-class ThreadViewScreen extends StatefulWidget {
-  const ThreadViewScreen({
-    super.key,
-    required this.controller,
-    required this.session,
-    required this.rootCommentId,
-    required this.onVote,
-    required this.onSave,
-    required this.onEdit,
-    required this.onDelete,
-    required this.onReply,
-    required this.onUser,
-    this.onReport,
-    this.isPostAuthorId,
-  });
-
-  final CommentsController controller;
-  final SessionController session;
-  final int rootCommentId;
-  final int? isPostAuthorId;
-  final void Function(CommentView view, int direction) onVote;
-  final void Function(CommentView view) onSave;
-  final void Function(CommentView view) onEdit;
-  final void Function(CommentView view) onDelete;
-  final void Function(CommentView view) onReply;
-  final void Function(Person person) onUser;
-  final void Function(CommentView view)? onReport;
-
-  @override
-  State<ThreadViewScreen> createState() => _ThreadViewScreenState();
-}
-
-class _ThreadViewScreenState extends State<ThreadViewScreen> {
-  final Set<int> _expandedSegments = <int>{};
-
-  void _openSubThread(int commentId) {
-    Navigator.of(context).push<void>(
-      MaterialPageRoute(
-        builder: (_) => ThreadViewScreen(
-          controller: widget.controller,
-          session: widget.session,
-          rootCommentId: commentId,
-          isPostAuthorId: widget.isPostAuthorId,
-          onVote: widget.onVote,
-          onSave: widget.onSave,
-          onEdit: widget.onEdit,
-          onDelete: widget.onDelete,
-          onReply: widget.onReply,
-          onUser: widget.onUser,
-          onReport: widget.onReport,
-        ),
-      ),
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    final controller = widget.controller;
-    final ancestors = controller.ancestorsOf(widget.rootCommentId);
-
-    return Scaffold(
-      appBar: DetailAppBar(
-        title: l.threadTitle,
-        session: widget.session,
-        onProfile: () => Navigator.of(context).push<void>(
-          MaterialPageRoute(builder: (_) => const ProfileScreen()),
-        ),
-      ),
-      body: SafeArea(
-        top: false,
-        child: AnimatedBuilder(
-          animation: controller,
-          builder: (context, _) {
-            final node = controller.findNode(widget.rootCommentId);
-            if (node == null) {
-              return const EmptyView(
-                icon: Icons.mode_comment_outlined,
-                title: 'Thread unavailable',
-                message: 'This comment is no longer available.',
-              );
-            }
-            final items = buildCommentDisplayItems(
-              [node],
-              isCollapsed: (_) => false,
-              expandedSegments: _expandedSegments,
-            );
-            return ListView.builder(
-              physics: const AlwaysScrollableScrollPhysics(),
-              itemCount: items.length + (ancestors.isEmpty ? 0 : 1),
-              itemBuilder: (context, index) {
-                if (ancestors.isNotEmpty && index == 0) {
-                  return SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-                    child: Row(
-                      children: [
-                        for (final ancestor in ancestors)
-                          Padding(
-                            padding: const EdgeInsets.only(right: 6),
-                            child: Chip(
-                              avatar: UserAvatar(
-                                name: ancestor.creator.name,
-                                imageUrl: ancestor.creator.avatar,
-                                size: 20,
-                              ),
-                              label: Text('@${ancestor.creator.name}'),
-                            ),
-                          ),
-                      ],
-                    ),
-                  );
-                }
-                final item = items[index - (ancestors.isEmpty ? 0 : 1)];
-                return _buildDisplayItem(
-                  context,
-                  item,
-                  tileBuilder: (row) {
-                    final view = row.node.view;
-                    return _CommentTile(
-                      node: row.node,
-                      depth: row.depth,
-                      collapsed: false,
-                      onToggle: () {},
-                      onVote: (direction) => widget.onVote(view, direction),
-                      onReply: () => widget.onReply(view),
-                      isOwn:
-                          widget.session.myUser?.person.id == view.creator.id,
-                      onEdit: () => widget.onEdit(view),
-                      onDelete: () => widget.onDelete(view),
-                      onReport: widget.onReport == null ||
-                              widget.session.myUser?.person.id ==
-                                  view.creator.id
-                          ? null
-                          : () => widget.onReport?.call(view),
-                      onViewThread: row.node.children.isNotEmpty
-                          ? () => _openSubThread(view.comment.id)
-                          : null,
-                      onSave: () => widget.onSave(view),
-                      onUser: () => widget.onUser(view.creator),
-                      instanceBase: widget.session.instanceUrl ?? '',
-                      isPostAuthor: view.creator.id == widget.isPostAuthorId,
-                    );
-                  },
-                  onExpandSegment: (id) =>
-                      setState(() => _expandedSegments.add(id)),
-                  onJumpToBoundary: null,
-                );
-              },
-            );
-          },
         ),
       ),
     );

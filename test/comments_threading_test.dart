@@ -182,7 +182,7 @@ void main() {
     );
   });
 
-  test('deep threads render as segments with re-based depths', () {
+  test('windowed rows restart depth at the boundary subtree', () {
     CommentNode chain(int depth) {
       CommentNode? node;
       for (var i = depth; i >= 1; i--) {
@@ -196,29 +196,28 @@ void main() {
       return node!;
     }
 
-    final collapsed = buildCommentDisplayItems(
-      [chain(8)],
+    CommentNode subtreeOf(CommentNode node, int id) {
+      if (node.view.comment.id == id) return node;
+      for (final child in node.children) {
+        if (child.view.comment.id == id) return child;
+        // Single chain: descend.
+        return subtreeOf(child, id);
+      }
+      throw StateError('not found: $id');
+    }
+
+    final root = chain(10);
+    final windowRoot = subtreeOf(root, 5);
+    final rows = buildCommentRows(
+      [windowRoot],
       isCollapsed: (_) => false,
       expandedSegments: const {},
     );
-    expect(collapsed.length, 6);
-    final collapsedRows =
-        collapsed.whereType<CommentRowItem>().map((i) => i.row).toList();
-    expect(collapsedRows.map((r) => r.depth), [0, 1, 2, 3, 4, 4]);
-    expect(collapsedRows.last.isExpander, isTrue);
-    expect(collapsedRows.last.hiddenCount, 3);
-
-    final expanded = buildCommentDisplayItems(
-      [chain(8)],
-      isCollapsed: (_) => false,
-      expandedSegments: {5},
-    );
-    expect(expanded.length, 6);
-    final segment = expanded.last as CommentSegmentItem;
-    expect(segment.boundary.comment.id, 5);
-    final segmentRows =
-        segment.children.whereType<CommentRowItem>().map((i) => i.row).toList();
-    expect(segmentRows.map((r) => r.node.view.comment.id), [6, 7, 8]);
-    expect(segmentRows.map((r) => r.depth), [0, 1, 2]);
+    // Windowed view: the boundary subtree starts again at depth 0 and
+    // caps at the display depth with a final expander for the rest.
+    expect(rows.map((r) => r.depth), [0, 1, 2, 3, 4, 4]);
+    expect(rows.last.isExpander, isTrue);
+    expect(rows.last.hiddenCount, 1);
+    expect(rows.first.node.view.comment.id, 5);
   });
 }

@@ -1581,4 +1581,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get threadTitle => 'Thread';
+
+  @override
+  String get showingDeeperReplies => 'Showing deeper replies · tap to go back';
 }

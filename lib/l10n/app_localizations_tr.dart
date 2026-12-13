@@ -1585,4 +1585,8 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get threadTitle => 'Konu dizisi';
+
+  @override
+  String get showingDeeperReplies =>
+      'Daha derin yanıtlar gösteriliyor · geri dönmek için dokunun';
 }

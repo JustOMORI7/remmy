@@ -1606,4 +1606,8 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get threadTitle => 'Thread';
+
+  @override
+  String get showingDeeperReplies =>
+      'Tiefere Antworten werden angezeigt · tippen zum Zurück';
 }
