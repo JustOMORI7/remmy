@@ -118,8 +118,8 @@ class CommentsController extends BaseController {
       fetched += 1;
       _hasMore = page.comments.length >= _pageSize;
       _page += 1;
-      final resolved = _orphanCount == 0 &&
-          (targetId == null || containsComment(targetId));
+      final resolved =
+          _orphanCount == 0 && (targetId == null || containsComment(targetId));
       if (resolved && fetched >= minPages) break;
       if (!_hasMore) break;
     }

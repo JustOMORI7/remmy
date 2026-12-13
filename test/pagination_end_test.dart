@@ -64,7 +64,8 @@ void main() {
 
   test('isEndOfListError detects the Lemmy pagination error', () {
     expect(
-      isEndOfListError(const ApiException('couldnt_get_posts', statusCode: 400)),
+      isEndOfListError(
+          const ApiException('couldnt_get_posts', statusCode: 400)),
       isTrue,
     );
     expect(isEndOfListError(Exception('boom')), isFalse);
