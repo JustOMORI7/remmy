@@ -108,4 +108,6 @@ flutter build apk --release --no-pub
 
 ## License
 
+Copyright © 2026 JustOMORI7 <chomusuke.xd@proton.me>
+
 remmy is free software distributed under the GNU General Public License v3.0 — see [LICENSE](LICENSE) for the full text.
