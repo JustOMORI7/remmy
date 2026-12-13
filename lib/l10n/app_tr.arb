@@ -634,5 +634,15 @@
   "layoutWide": "Geniş",
   "layoutWideDesc": "Gönderiler tam genişlikte, kenardan kenara",
   "layoutCards": "Kartlar",
-  "layoutCardsDesc": "Her gönderi kendi yuvarlatılmış kartında"
+  "layoutCardsDesc": "Her gönderi kendi yuvarlatılmış kartında",
+  "showMoreReplies": "{count} yanıt daha göster",
+  "viewThread": "Konuşmayı gör",
+  "threadTitle": "Konu dizisi",
+  "@showMoreReplies": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

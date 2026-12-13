@@ -634,5 +634,15 @@
   "layoutWide": "Breit",
   "layoutWideDesc": "Beiträge in voller Breite, randlos",
   "layoutCards": "Karten",
-  "layoutCardsDesc": "Jeder Beitrag in einer eigenen abgerundeten Karte"
+  "layoutCardsDesc": "Jeder Beitrag in einer eigenen abgerundeten Karte",
+  "showMoreReplies": "{count} weitere Antworten anzeigen",
+  "viewThread": "Thread anzeigen",
+  "threadTitle": "Thread",
+  "@showMoreReplies": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

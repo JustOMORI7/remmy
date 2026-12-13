@@ -9,6 +9,7 @@ import 'package:remmy/data/repositories/lemmy_repository.dart';
 import 'package:remmy/features/post/comments_controller.dart';
 import 'package:remmy/features/shell/session_controller.dart';
 import 'package:remmy/l10n/app_localizations_en.dart';
+import 'package:remmy/features/post/post_detail_screen.dart';
 import 'package:remmy/widgets/deletion_label.dart';
 
 CommentView _cv(int id, String path) {
@@ -179,5 +180,45 @@ void main() {
       deletionNotice(l, removed: false, deleted: false),
       isNull,
     );
+  });
+
+  test('display depth rebases beyond the cap with an expander row', () {
+    CommentNode chain(int depth) {
+      CommentNode? node;
+      for (var i = depth; i >= 1; i--) {
+        final path = [for (var j = 1; j <= i; j++) j].join('.');
+        final view = _cv(i, '0.$path');
+        node = CommentNode(
+          view: view,
+          children: node == null ? [] : [node],
+        );
+      }
+      return node!;
+    }
+
+    final rows = buildCommentRows(
+      [chain(8)],
+      isCollapsed: (_) => false,
+      expandedSegments: const {},
+    );
+    // Depths 0..4 visible, then one expander hiding 5..8 (3 replies).
+    expect(rows.map((r) => r.depth), [0, 1, 2, 3, 4, 4]);
+    expect(rows.last.isExpander, isTrue);
+    expect(rows.last.hiddenCount, 3);
+
+    final expanded = buildCommentRows(
+      [chain(8)],
+      isCollapsed: (_) => false,
+      expandedSegments: {5},
+    );
+    final rebased = expanded.where((r) => !r.isExpander).toList();
+    // Expanding the depth-4 boundary reveals its child at the cap depth;
+    // that child's own subtree waits behind the next expander.
+    expect(rebased.map((r) => r.depth), [0, 1, 2, 3, 4, 4]);
+    expect(expanded.last.isExpander, isTrue);
+    expect(expanded.last.hiddenCount, 2);
+    // First rebased child carries the boundary breadcrumb.
+    expect(rebased[5].continuationOf, isNotNull);
+    expect(rebased[5].continuationOfId, 5);
   });
 }

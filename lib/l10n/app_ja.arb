@@ -634,5 +634,15 @@
   "layoutWide": "ワイド",
   "layoutWideDesc": "投稿が画面いっぱいに広がります",
   "layoutCards": "カード",
-  "layoutCardsDesc": "各投稿が個別の丸みのあるカードに入ります"
+  "layoutCardsDesc": "各投稿が個別の丸みのあるカードに入ります",
+  "showMoreReplies": "あと{count}件の返信を表示",
+  "viewThread": "スレッドを表示",
+  "threadTitle": "スレッド",
+  "@showMoreReplies": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

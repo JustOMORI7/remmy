@@ -942,8 +942,7 @@ class _UserCommentTile extends StatelessWidget {
                       removed: view.comment.isRemoved,
                       deleted: view.comment.isDeleted,
                     );
-                    if (notice != null ||
-                        view.comment.content.trim().isEmpty) {
+                    if (notice != null || view.comment.content.trim().isEmpty) {
                       return Text(
                         notice ?? l.deletedLabel,
                         style: TextStyle(

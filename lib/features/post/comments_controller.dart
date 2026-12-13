@@ -228,6 +228,37 @@ class CommentsController extends BaseController {
 
   CommentView? findById(int id) => _find(id);
 
+  /// Finds a node (with its subtree) by comment id.
+  CommentNode? findNode(int id) {
+    CommentNode? found;
+    void walk(List<CommentNode> nodes) {
+      for (final node in nodes) {
+        if (found != null) return;
+        if (node.view.comment.id == id) {
+          found = node;
+          return;
+        }
+        walk(node.children);
+      }
+    }
+
+    walk(_roots);
+    return found;
+  }
+
+  /// Loaded ancestors of [id] from the root down to its parent.
+  List<CommentView> ancestorsOf(int id) {
+    final view = _find(id);
+    if (view == null) return const [];
+    final result = <CommentView>[];
+    for (final ancestorId in view.comment.pathIds) {
+      if (ancestorId == id) break;
+      final ancestor = _find(ancestorId);
+      if (ancestor != null) result.add(ancestor);
+    }
+    return result;
+  }
+
   Future<void> edit(CommentView comment, String content) async {
     if (!_session.isAuthenticated) {
       throw const ApiException('Sign in to edit comments.');

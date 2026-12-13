@@ -3028,6 +3028,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Each post in its own rounded card'**
   String get layoutCardsDesc;
+
+  /// No description provided for @showMoreReplies.
+  ///
+  /// In en, this message translates to:
+  /// **'Show {count} more replies'**
+  String showMoreReplies(int count);
+
+  /// No description provided for @viewThread.
+  ///
+  /// In en, this message translates to:
+  /// **'View thread'**
+  String get viewThread;
+
+  /// No description provided for @threadTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Thread'**
+  String get threadTitle;
 }
 
 class _AppLocalizationsDelegate

@@ -1595,4 +1595,15 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get layoutCardsDesc =>
       'Jeder Beitrag in einer eigenen abgerundeten Karte';
+
+  @override
+  String showMoreReplies(int count) {
+    return '$count weitere Antworten anzeigen';
+  }
+
+  @override
+  String get viewThread => 'Thread anzeigen';
+
+  @override
+  String get threadTitle => 'Thread';
 }

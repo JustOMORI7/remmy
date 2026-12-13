@@ -1570,4 +1570,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get layoutCardsDesc => 'Each post in its own rounded card';
+
+  @override
+  String showMoreReplies(int count) {
+    return 'Show $count more replies';
+  }
+
+  @override
+  String get viewThread => 'View thread';
+
+  @override
+  String get threadTitle => 'Thread';
 }

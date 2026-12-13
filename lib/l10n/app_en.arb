@@ -634,5 +634,15 @@
   "layoutWide": "Wide",
   "layoutWideDesc": "Posts span the full width, edge to edge",
   "layoutCards": "Cards",
-  "layoutCardsDesc": "Each post in its own rounded card"
+  "layoutCardsDesc": "Each post in its own rounded card",
+  "showMoreReplies": "Show {count} more replies",
+  "viewThread": "View thread",
+  "threadTitle": "Thread",
+  "@showMoreReplies": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

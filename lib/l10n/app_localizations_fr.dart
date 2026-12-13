@@ -1594,4 +1594,15 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get layoutCardsDesc => 'Chaque post dans sa propre carte arrondie';
+
+  @override
+  String showMoreReplies(int count) {
+    return 'Afficher $count réponses supplémentaires';
+  }
+
+  @override
+  String get viewThread => 'Voir le fil';
+
+  @override
+  String get threadTitle => 'Fil de discussion';
 }

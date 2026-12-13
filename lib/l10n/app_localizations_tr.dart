@@ -1574,4 +1574,15 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get layoutCardsDesc => 'Her gönderi kendi yuvarlatılmış kartında';
+
+  @override
+  String showMoreReplies(int count) {
+    return '$count yanıt daha göster';
+  }
+
+  @override
+  String get viewThread => 'Konuşmayı gör';
+
+  @override
+  String get threadTitle => 'Konu dizisi';
 }

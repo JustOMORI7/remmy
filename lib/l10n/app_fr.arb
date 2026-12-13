@@ -634,5 +634,15 @@
   "layoutWide": "Large",
   "layoutWideDesc": "Les posts occupent toute la largeur",
   "layoutCards": "Cartes",
-  "layoutCardsDesc": "Chaque post dans sa propre carte arrondie"
+  "layoutCardsDesc": "Chaque post dans sa propre carte arrondie",
+  "showMoreReplies": "Afficher {count} réponses supplémentaires",
+  "viewThread": "Voir le fil",
+  "threadTitle": "Fil de discussion",
+  "@showMoreReplies": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

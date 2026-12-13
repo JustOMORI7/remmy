@@ -1527,4 +1527,15 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get layoutCardsDesc => '各投稿が個別の丸みのあるカードに入ります';
+
+  @override
+  String showMoreReplies(int count) {
+    return 'あと$count件の返信を表示';
+  }
+
+  @override
+  String get viewThread => 'スレッドを表示';
+
+  @override
+  String get threadTitle => 'スレッド';
 }
