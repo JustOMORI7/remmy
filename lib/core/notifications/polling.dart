@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:workmanager/workmanager.dart';
 
+import '../../data/models/account.dart';
 import 'notification_keys.dart';
 import 'notification_service.dart';
 
@@ -39,12 +40,39 @@ Future<bool> pollUnreadNow() async {
   }
   if (prefs.getBool(kNotificationsEnabledKey) != true) return true;
 
-  final instance = prefs.getString(kInstanceUrlKey);
+  // Resolve the active account (multi-account); fall back to the legacy
+  // single-account keys when no account list is stored yet.
+  String? instance;
+  String tokenKey = kSessionTokenKey;
+  String? activeAccountId;
+  final rawAccounts = prefs.getString(kAccountsKey);
+  if (rawAccounts != null && rawAccounts.isNotEmpty) {
+    try {
+      final decoded = jsonDecode(rawAccounts);
+      if (decoded is List) {
+        activeAccountId = prefs.getString(kActiveAccountKey);
+        for (final item in decoded) {
+          if (item is Map<String, dynamic>) {
+            final account = Account.fromJson(item);
+            if (account.id == activeAccountId &&
+                account.instanceUrl.isNotEmpty) {
+              instance = account.instanceUrl;
+              tokenKey = account.tokenKey;
+            }
+          }
+        }
+      }
+    } on Object {
+      // fall through to legacy keys
+    }
+  }
+  instance ??= prefs.getString(kInstanceUrlKey);
   if (instance == null || instance.isEmpty) return true;
+  if (activeAccountId == null) return true;
 
   String? token;
   try {
-    token = await const FlutterSecureStorage().read(key: kSessionTokenKey);
+    token = await const FlutterSecureStorage().read(key: tokenKey);
   } on Object {
     return true;
   }
@@ -87,7 +115,9 @@ Future<bool> pollUnreadNow() async {
   };
 
   Map<String, dynamic>? previous;
-  final rawPrevious = prefs.getString(kLastCountsKey);
+  final baselineKey = '$kLastCountsKey.$activeAccountId';
+  final rawPrevious =
+      prefs.getString(baselineKey) ?? prefs.getString(kLastCountsKey);
   if (rawPrevious != null && rawPrevious.isNotEmpty) {
     try {
       final decoded = jsonDecode(rawPrevious);
@@ -142,6 +172,6 @@ Future<bool> pollUnreadNow() async {
     }
   }
 
-  await prefs.setString(kLastCountsKey, jsonEncode(current));
+  await prefs.setString(baselineKey, jsonEncode(current));
   return true;
 }

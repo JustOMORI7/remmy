@@ -8,6 +8,23 @@ class InMemoryTokenStore extends SecureTokenStore {
   InMemoryTokenStore([this._token]);
 
   String? _token;
+  final Map<String, String> _byAccount = <String, String>{};
+
+  @override
+  Future<String?> readTokenForAccount(String accountId) async =>
+      _byAccount[accountId] ?? (accountId == 'default' ? _token : null);
+
+  @override
+  Future<void> writeTokenForAccount(String accountId, String token) async {
+    _byAccount[accountId] = token;
+    if (accountId == 'default') _token = token;
+  }
+
+  @override
+  Future<void> clearTokenForAccount(String accountId) async {
+    _byAccount.remove(accountId);
+    if (accountId == 'default') _token = null;
+  }
 
   @override
   Future<String?> readToken() async => _token;
@@ -15,11 +32,13 @@ class InMemoryTokenStore extends SecureTokenStore {
   @override
   Future<void> writeToken(String token) async {
     _token = token;
+    _byAccount['default'] = token;
   }
 
   @override
   Future<void> clearToken() async {
     _token = null;
+    _byAccount.remove('default');
   }
 }
 

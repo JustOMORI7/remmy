@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:workmanager/workmanager.dart';
 
 import '../settings/settings_controller.dart';
@@ -142,17 +141,12 @@ class NotificationController extends ChangeNotifier {
 
     final instanceUrl = _session.instanceUrl;
     if (instanceUrl == null || instanceUrl.isEmpty) return;
-    String? token;
-    try {
-      token = await const FlutterSecureStorage().read(key: kSessionTokenKey);
-    } on Object {
-      return;
-    }
+    final token = _session.activeToken;
     if (token == null || token.isEmpty) return;
 
     final intervalSeconds = _settings.liveNotificationIntervalSeconds;
     final configKey =
-        '$instanceUrl|$intervalSeconds|${_settings.notifyReplies}|${_settings.notifyMentions}|${_settings.notifyMessages}';
+        '$instanceUrl|${_session.activeAccountId}|$intervalSeconds|${_settings.notifyReplies}|${_settings.notifyMentions}|${_settings.notifyMessages}';
     if (_lastLiveEnabled == true && _lastLiveConfigKey == configKey) {
       return;
     }

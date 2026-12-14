@@ -80,6 +80,7 @@ class CommunitiesController extends ChangeNotifier {
         _session = session {
     _session.addListener(_onSessionChanged);
     _host = _session.instanceHost;
+    _activeAccountId = _session.activeAccountId;
     _wasAuthenticated = _session.isAuthenticated;
     loadFavorites();
     if (_session.isAuthenticated) {
@@ -94,6 +95,7 @@ class CommunitiesController extends ChangeNotifier {
   final SessionController _session;
 
   String _host = '';
+  String? _activeAccountId;
   bool _wasAuthenticated = false;
   bool _loadingJoined = false;
   Object? _joinedError;
@@ -254,8 +256,11 @@ class CommunitiesController extends ChangeNotifier {
       _favoriteIds = <int>{};
       loadFavorites();
     }
-    if (authenticated && (!_wasAuthenticated || hostChanged)) {
-      refreshJoined();
+    final accountChanged = _session.activeAccountId != _activeAccountId;
+    _activeAccountId = _session.activeAccountId;
+    if (authenticated &&
+        (!_wasAuthenticated || hostChanged || accountChanged)) {
+      refreshJoined(bypassCache: true);
     } else if (!authenticated && _wasAuthenticated && _joined.isNotEmpty) {
       _joined = <CommunitySummary>[];
       notifyListeners();

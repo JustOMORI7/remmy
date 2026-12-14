@@ -161,7 +161,11 @@ class _RootGate extends StatelessWidget {
     if (!session.onboardingComplete || session.instanceUrl == null) {
       return const InstanceSetupScreen();
     }
-    return const AppShell();
+    return AppShell(
+      key: ValueKey(
+        '${session.activeAccountId ?? 'anon'}@${session.instanceUrl ?? ''}',
+      ),
+    );
   }
 }
 
