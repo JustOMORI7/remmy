@@ -87,8 +87,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tapToSignIn => 'Touchez pour vous connecter';
 
   @override
-  String get removeTokenSubtitle =>
-      'Retirer le jeton de session de cet appareil';
+  String get removeTokenSubtitle => 'Retirer ce compte de cet appareil';
 
   @override
   String get instance => 'Instance';
@@ -424,7 +423,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get signOutBody =>
-      'Le jeton de session sera retiré de cet appareil. La navigation anonyme reste possible.';
+      'Ce compte sera supprimé de cet appareil, ainsi que son jeton de session. Les autres comptes restent connectés.';
 
   @override
   String get sessionExpiredBody =>
@@ -432,7 +431,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get switchInstanceBody =>
-      'Changer d\'instance vous déconnecte. Votre compte et votre jeton restent liés à l\'instance actuelle.';
+      'Changer d\'instance vous déconnecte et supprime le compte actif de cet appareil. Les autres comptes sont conservés.';
 
   @override
   String get switchInstanceClearsBody =>
@@ -1643,4 +1642,60 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get checkingForUpdates => 'Vérification des mises à jour…';
+
+  @override
+  String get accounts => 'Comptes';
+
+  @override
+  String get addAccount => 'Ajouter un compte';
+
+  @override
+  String get removeAccount => 'Retirer le compte';
+
+  @override
+  String get removeAccountQuestion => 'Retirer le compte ?';
+
+  @override
+  String removeAccountBody(String account) {
+    return 'Retirer $account ? Son jeton de session sera supprimé de cet appareil. Action irréversible.';
+  }
+
+  @override
+  String get activeAccount => 'Actif';
+
+  @override
+  String get editProfile => 'Modifier le profil';
+
+  @override
+  String get displayName => 'Nom d\'affichage';
+
+  @override
+  String get bioLabel => 'Bio';
+
+  @override
+  String get matrixId => 'ID Matrix';
+
+  @override
+  String get banner => 'Bannière';
+
+  @override
+  String get changeAvatar => 'Changer la photo';
+
+  @override
+  String get changeBanner => 'Changer la bannière';
+
+  @override
+  String get profileSaved => 'Profil mis à jour';
+
+  @override
+  String get saveChanges => 'Enregistrer les modifications';
+
+  @override
+  String get instanceForAccount =>
+      'Connectez-vous avec un compte sur n\'importe quelle instance';
+
+  @override
+  String signInToInstance(String instance) {
+    return 'Se connecter à $instance';
+  }
 }

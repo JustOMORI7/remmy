@@ -25,7 +25,7 @@
   "menu": "Menu",
   "browsingAnonymously": "Navigation anonyme",
   "tapToSignIn": "Touchez pour vous connecter",
-  "removeTokenSubtitle": "Retirer le jeton de session de cet appareil",
+  "removeTokenSubtitle": "Retirer ce compte de cet appareil",
   "instance": "Instance",
   "noInstance": "Aucune instance",
   "noInstanceConnected": "Aucune instance connectée",
@@ -131,9 +131,9 @@
   "everyMinutes": "Toutes les {minutes} min",
   "off": "Désactivé",
   "signOutQuestion": "Se déconnecter ?",
-  "signOutBody": "Le jeton de session sera retiré de cet appareil. La navigation anonyme reste possible.",
+  "signOutBody": "Ce compte sera supprimé de cet appareil, ainsi que son jeton de session. Les autres comptes restent connectés.",
   "sessionExpiredBody": "L'instance n'accepte plus votre session enregistrée. Reconnectez-vous pour voter, commenter et écrire.",
-  "switchInstanceBody": "Changer d'instance vous déconnecte. Votre compte et votre jeton restent liés à l'instance actuelle.",
+  "switchInstanceBody": "Changer d'instance vous déconnecte et supprime le compte actif de cet appareil. Les autres comptes sont conservés.",
   "switchInstanceClearsBody": "Changer d'instance efface votre session actuelle",
   "resetBody": "Le thème, la taille du texte, les valeurs du fil et le contenu seront restaurés. Votre compte et votre instance sont conservés.",
   "privacyBody": "Votre jeton de session est stocké via flutter_secure_storage, adossé à l'Android Keystore. Votre mot de passe sert une fois à la connexion et n'est jamais écrit sur le disque. L'app n'a ni analytics, ni télémétrie, ni SDK pub, et ne charge jamais automatiquement les images du Markdown.\n\nLes requêtes réseau ne vont qu'à l'instance HTTPS choisie.",
@@ -659,6 +659,37 @@
   "@updateAvailableTitle": {
     "placeholders": {
       "version": {
+        "type": "String"
+      }
+    }
+  },
+  "accounts": "Comptes",
+  "addAccount": "Ajouter un compte",
+  "removeAccount": "Retirer le compte",
+  "removeAccountQuestion": "Retirer le compte ?",
+  "removeAccountBody": "Retirer {account} ? Son jeton de session sera supprimé de cet appareil. Action irréversible.",
+  "activeAccount": "Actif",
+  "editProfile": "Modifier le profil",
+  "displayName": "Nom d'affichage",
+  "bioLabel": "Bio",
+  "matrixId": "ID Matrix",
+  "banner": "Bannière",
+  "changeAvatar": "Changer la photo",
+  "changeBanner": "Changer la bannière",
+  "profileSaved": "Profil mis à jour",
+  "saveChanges": "Enregistrer les modifications",
+  "instanceForAccount": "Connectez-vous avec un compte sur n'importe quelle instance",
+  "signInToInstance": "Se connecter à {instance}",
+  "@removeAccountBody": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "@signInToInstance": {
+    "placeholders": {
+      "instance": {
         "type": "String"
       }
     }

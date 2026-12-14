@@ -9,7 +9,16 @@ import '../shell/remmy_app_bar.dart';
 import '../shell/session_controller.dart';
 
 class LoginScreen extends StatefulWidget {
-  const LoginScreen({super.key});
+  const LoginScreen({
+    super.key,
+    this.isAddAccount = false,
+    this.initialInstanceUrl,
+  });
+
+  /// When true, signing in adds a new account (its instance is editable
+  /// and may differ from the active account's instance).
+  final bool isAddAccount;
+  final String? initialInstanceUrl;
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -21,6 +30,9 @@ class _LoginScreenState extends State<LoginScreen> {
   final _passwordController = TextEditingController();
   final _totpController = TextEditingController();
   final _passwordFocus = FocusNode();
+  late final TextEditingController _instanceController;
+  final _instanceFocus = FocusNode();
+  final _usernameFocus = FocusNode();
   final _totpFocus = FocusNode();
 
   bool _obscurePassword = true;
@@ -29,7 +41,18 @@ class _LoginScreenState extends State<LoginScreen> {
   String? _error;
 
   @override
+  void initState() {
+    super.initState();
+    _instanceController = TextEditingController(
+      text: widget.initialInstanceUrl ?? '',
+    );
+  }
+
+  @override
   void dispose() {
+    _instanceController.dispose();
+    _instanceFocus.dispose();
+    _usernameFocus.dispose();
     _usernameController.dispose();
     _passwordController.dispose();
     _totpController.dispose();
@@ -52,6 +75,7 @@ class _LoginScreenState extends State<LoginScreen> {
         usernameOrEmail: _usernameController.text,
         password: _passwordController.text,
         totpToken: _showTotp ? _totpController.text : null,
+        instanceUrl: widget.isAddAccount ? _instanceController.text : null,
       );
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -77,7 +101,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
     return Scaffold(
       appBar: DetailAppBar(
-        title: l.signIn,
+        title: widget.isAddAccount ? l.addAccount : l.signIn,
         session: session,
       ),
       body: GestureDetector(
@@ -98,14 +122,40 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   SizedBox(height: 6),
                   Text(
-                    'Sign in with your account on $host.',
+                    widget.isAddAccount
+                        ? l.instanceForAccount
+                        : 'Sign in with your account on $host.',
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           color: context.colors.textMuted,
                         ),
                   ),
                   SizedBox(height: 28),
+                  if (widget.isAddAccount) ...[
+                    TextFormField(
+                      controller: _instanceController,
+                      enabled: !_submitting,
+                      focusNode: _instanceFocus,
+                      textInputAction: TextInputAction.next,
+                      autocorrect: false,
+                      keyboardType: TextInputType.url,
+                      decoration: InputDecoration(
+                        labelText: l.instanceAddress,
+                        hintText: 'lemmy.world',
+                        prefixIcon: Icon(Icons.public_rounded, size: 20),
+                      ),
+                      onFieldSubmitted: (_) => _usernameFocus.requestFocus(),
+                      validator: (value) {
+                        if (value == null || value.trim().isEmpty) {
+                          return l.instanceAddress;
+                        }
+                        return null;
+                      },
+                    ),
+                    SizedBox(height: 14),
+                  ],
                   TextFormField(
                     controller: _usernameController,
+                    focusNode: _usernameFocus,
                     enabled: !_submitting,
                     textInputAction: TextInputAction.next,
                     autocorrect: false,

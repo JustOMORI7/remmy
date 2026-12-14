@@ -260,7 +260,7 @@ abstract class AppLocalizations {
   /// No description provided for @removeTokenSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Remove the session token from this device'**
+  /// **'Remove this account from this device'**
   String get removeTokenSubtitle;
 
   /// No description provided for @instance.
@@ -896,7 +896,7 @@ abstract class AppLocalizations {
   /// No description provided for @signOutBody.
   ///
   /// In en, this message translates to:
-  /// **'The session token will be removed from this device. Browsing anonymously will still work.'**
+  /// **'This account will be removed from this device, along with its session token. Other accounts stay signed in.'**
   String get signOutBody;
 
   /// No description provided for @sessionExpiredBody.
@@ -908,7 +908,7 @@ abstract class AppLocalizations {
   /// No description provided for @switchInstanceBody.
   ///
   /// In en, this message translates to:
-  /// **'Changing instance signs you out. Your account and saved token stay tied to the current instance.'**
+  /// **'Changing instance signs you out and removes the active account from this device. Other accounts are kept.'**
   String get switchInstanceBody;
 
   /// No description provided for @switchInstanceClearsBody.
@@ -3112,6 +3112,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Checking for updates…'**
   String get checkingForUpdates;
+
+  /// No description provided for @accounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts'**
+  String get accounts;
+
+  /// No description provided for @addAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Add account'**
+  String get addAccount;
+
+  /// No description provided for @removeAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove account'**
+  String get removeAccount;
+
+  /// No description provided for @removeAccountQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove account?'**
+  String get removeAccountQuestion;
+
+  /// No description provided for @removeAccountBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {account}? Its session token will be deleted from this device. This cannot be undone.'**
+  String removeAccountBody(String account);
+
+  /// No description provided for @activeAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get activeAccount;
+
+  /// No description provided for @editProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get editProfile;
+
+  /// No description provided for @displayName.
+  ///
+  /// In en, this message translates to:
+  /// **'Display name'**
+  String get displayName;
+
+  /// No description provided for @bioLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Bio'**
+  String get bioLabel;
+
+  /// No description provided for @matrixId.
+  ///
+  /// In en, this message translates to:
+  /// **'Matrix ID'**
+  String get matrixId;
+
+  /// No description provided for @banner.
+  ///
+  /// In en, this message translates to:
+  /// **'Banner'**
+  String get banner;
+
+  /// No description provided for @changeAvatar.
+  ///
+  /// In en, this message translates to:
+  /// **'Change photo'**
+  String get changeAvatar;
+
+  /// No description provided for @changeBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Change banner'**
+  String get changeBanner;
+
+  /// No description provided for @profileSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile saved'**
+  String get profileSaved;
+
+  /// No description provided for @saveChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get saveChanges;
+
+  /// No description provided for @instanceForAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with an account on any instance'**
+  String get instanceForAccount;
+
+  /// No description provided for @signInToInstance.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to {instance}'**
+  String signInToInstance(String instance);
 }
 
 class _AppLocalizationsDelegate

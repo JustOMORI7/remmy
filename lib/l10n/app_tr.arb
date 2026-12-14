@@ -25,7 +25,7 @@
   "menu": "Menü",
   "browsingAnonymously": "Anonim geziniliyor",
   "tapToSignIn": "Giriş için dokun",
-  "removeTokenSubtitle": "Oturum belirtecini bu cihazdan kaldır",
+  "removeTokenSubtitle": "Bu hesabı bu cihazdan kaldır",
   "instance": "Sunucu",
   "noInstance": "Sunucu yok",
   "noInstanceConnected": "Sunucu bağlı değil",
@@ -131,9 +131,9 @@
   "everyMinutes": "Her {minutes} dk",
   "off": "Kapalı",
   "signOutQuestion": "Çıkış yapılsın mı?",
-  "signOutBody": "Oturum belirteci bu cihazdan kaldırılacak. Anonim gezinme çalışmaya devam eder.",
+  "signOutBody": "Bu hesap, oturum belirteciyle birlikte bu cihazdan kaldırılacak. Diğer hesaplar oturumu açık kalır.",
   "sessionExpiredBody": "Sunucu kayıtlı oturumunuzu artık kabul etmiyor. Oy vermeye, yorum yapmaya ve mesajlaşmaya devam etmek için tekrar giriş yapın.",
-  "switchInstanceBody": "Sunucu değiştirmek oturumunuzu kapatır. Hesabınız ve kayıtlı belirteciniz geçerli sunucuya bağlı kalır.",
+  "switchInstanceBody": "Sunucu değiştirme oturumu kapatır ve aktif hesabı bu cihazdan kaldırır. Diğer hesaplar korunur.",
   "switchInstanceClearsBody": "Sunucu değiştirmek mevcut oturumunuzu siler",
   "resetBody": "Tema, metin boyutu, akış varsayılanları ve içerik tercihleri varsayılanlara döner. Hesabınız ve sunucunuz korunur.",
   "privacyBody": "Oturum belirteciniz Android Keystore destekli flutter_secure_storage ile saklanır. Parolanız yalnızca girişte bir kez kullanılır ve asla diske yazılmaz. Uygulamanın analitik, telemetri veya reklam SDK'sı yoktur ve Markdown'a gömülü görselleri asla otomatik yüklemez.\n\nAğ istekleri yalnızca seçtiğiniz HTTPS sunucusuna gider.",
@@ -659,6 +659,37 @@
   "@updateAvailableTitle": {
     "placeholders": {
       "version": {
+        "type": "String"
+      }
+    }
+  },
+  "accounts": "Hesaplar",
+  "addAccount": "Hesap ekle",
+  "removeAccount": "Hesabı kaldır",
+  "removeAccountQuestion": "Hesap kaldırılsın mı?",
+  "removeAccountBody": "{account} kaldırılsın mı? Oturum belirteci bu cihazdan silinecek. Bu işlem geri alınamaz.",
+  "activeAccount": "Aktif",
+  "editProfile": "Profili düzenle",
+  "displayName": "Görünen ad",
+  "bioLabel": "Biyografi",
+  "matrixId": "Matrix ID",
+  "banner": "Afiş",
+  "changeAvatar": "Profil fotoğrafını değiştir",
+  "changeBanner": "Afişi değiştir",
+  "profileSaved": "Profil güncellendi",
+  "saveChanges": "Değişiklikleri kaydet",
+  "instanceForAccount": "Herhangi bir sunucudaki hesapla oturum aç",
+  "signInToInstance": "{instance} oturum aç",
+  "@removeAccountBody": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "@signInToInstance": {
+    "placeholders": {
+      "instance": {
         "type": "String"
       }
     }

@@ -87,7 +87,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get tapToSignIn => 'サインインするにはタップ';
 
   @override
-  String get removeTokenSubtitle => 'この端末からセッショントークンを削除';
+  String get removeTokenSubtitle => 'このデバイスからこのアカウントを削除';
 
   @override
   String get instance => 'インスタンス';
@@ -407,7 +407,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get signOutQuestion => 'サインアウトしますか？';
 
   @override
-  String get signOutBody => 'セッショントークンはこの端末から削除されます。匿名閲覧は引き続き可能です。';
+  String get signOutBody =>
+      'このアカウントはセッショントークンとともにこのデバイスから削除されます。他のアカウントはログインしたままでいます。';
 
   @override
   String get sessionExpiredBody =>
@@ -415,7 +416,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get switchInstanceBody =>
-      'インスタンスを切り替えるとサインアウトします。アカウントと保存済みトークンは現在のインスタンスに紐付いたままです。';
+      'インスタンスの変更でログアウトし、アクティブなアカウントがこのデバイスから削除されます。他のアカウントは保持されます。';
 
   @override
   String get switchInstanceClearsBody => 'インスタンスの切り替えで現在のセッションが消えます';
@@ -1574,4 +1575,59 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get checkingForUpdates => 'アップデートを確認中…';
+
+  @override
+  String get accounts => 'アカウント';
+
+  @override
+  String get addAccount => 'アカウントを追加';
+
+  @override
+  String get removeAccount => 'アカウントを削除';
+
+  @override
+  String get removeAccountQuestion => 'アカウントを削除しますか？';
+
+  @override
+  String removeAccountBody(String account) {
+    return '$accountを削除しますか？セッショントークンがこのデバイスから削除されます。元に戻せません。';
+  }
+
+  @override
+  String get activeAccount => 'アクティブ';
+
+  @override
+  String get editProfile => 'プロフィールを編集';
+
+  @override
+  String get displayName => '表示名';
+
+  @override
+  String get bioLabel => 'プロフィール';
+
+  @override
+  String get matrixId => 'Matrix ID';
+
+  @override
+  String get banner => 'バナー';
+
+  @override
+  String get changeAvatar => 'プロフィール写真を変更';
+
+  @override
+  String get changeBanner => 'バナーを変更';
+
+  @override
+  String get profileSaved => 'プロフィールを保存しました';
+
+  @override
+  String get saveChanges => '変更を保存';
+
+  @override
+  String get instanceForAccount => '任意のインスタンスのアカウントでサインイン';
+
+  @override
+  String signInToInstance(String instance) {
+    return '$instanceにサインイン';
+  }
 }

@@ -25,7 +25,7 @@
   "menu": "Menü",
   "browsingAnonymously": "Anonym stöbern",
   "tapToSignIn": "Zum Anmelden tippen",
-  "removeTokenSubtitle": "Sitzungstoken von diesem Gerät entfernen",
+  "removeTokenSubtitle": "Dieses Konto von diesem Gerät entfernen",
   "instance": "Instanz",
   "noInstance": "Keine Instanz",
   "noInstanceConnected": "Keine Instanz verbunden",
@@ -131,9 +131,9 @@
   "everyMinutes": "Alle {minutes} Min.",
   "off": "Aus",
   "signOutQuestion": "Abmelden?",
-  "signOutBody": "Das Sitzungstoken wird von diesem Gerät entfernt. Anonymes Stöbern funktioniert weiterhin.",
+  "signOutBody": "Dieses Konto wird zusammen mit seinem Sitzungstoken von diesem Gerät entfernt. Andere Konten bleiben angemeldet.",
   "sessionExpiredBody": "Die Instanz akzeptiert deine gespeicherte Sitzung nicht mehr. Melde dich erneut an, um abzustimmen, zu kommentieren und zu schreiben.",
-  "switchInstanceBody": "Ein Instanzwechsel meldet dich ab. Dein Konto und Token bleiben an die aktuelle Instanz gebunden.",
+  "switchInstanceBody": "Das Wechseln der Instanz meldet dich ab und entfernt das aktive Konto von diesem Gerät. Andere Konten bleiben erhalten.",
   "switchInstanceClearsBody": "Ein Instanzwechsel löscht deine aktuelle Sitzung",
   "resetBody": "Design, Textgröße, Feed-Standards und Inhaltseinstellungen werden auf die Standards zurückgesetzt. Konto und Instanz bleiben erhalten.",
   "privacyBody": "Dein Sitzungstoken wird mit flutter_secure_storage über den Android Keystore gespeichert. Dein Passwort wird nur einmal zur Anmeldung verwendet und nie auf die Platte geschrieben. Die App hat keine Analytics, Telemetrie oder Werbe-SDKs und lädt Markdown-Bilder nie automatisch.\n\nNetzwerkanfragen gehen nur an die gewählte HTTPS-Instanz.",
@@ -659,6 +659,37 @@
   "@updateAvailableTitle": {
     "placeholders": {
       "version": {
+        "type": "String"
+      }
+    }
+  },
+  "accounts": "Konten",
+  "addAccount": "Konto hinzufügen",
+  "removeAccount": "Konto entfernen",
+  "removeAccountQuestion": "Konto entfernen?",
+  "removeAccountBody": "{account} entfernen? Sein Sitzungstoken wird von diesem Gerät gelöscht. Dies kann nicht rückgängig gemacht werden.",
+  "activeAccount": "Aktiv",
+  "editProfile": "Profil bearbeiten",
+  "displayName": "Anzeigename",
+  "bioLabel": "Bio",
+  "matrixId": "Matrix-ID",
+  "banner": "Banner",
+  "changeAvatar": "Profilfoto ändern",
+  "changeBanner": "Banner ändern",
+  "profileSaved": "Profil gespeichert",
+  "saveChanges": "Änderungen speichern",
+  "instanceForAccount": "Bei einer beliebigen Instanz anmelden",
+  "signInToInstance": "Bei {instance} anmelden",
+  "@removeAccountBody": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "@signInToInstance": {
+    "placeholders": {
+      "instance": {
         "type": "String"
       }
     }

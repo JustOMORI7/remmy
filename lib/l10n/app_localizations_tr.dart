@@ -87,7 +87,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get tapToSignIn => 'Giriş için dokun';
 
   @override
-  String get removeTokenSubtitle => 'Oturum belirtecini bu cihazdan kaldır';
+  String get removeTokenSubtitle => 'Bu hesabı bu cihazdan kaldır';
 
   @override
   String get instance => 'Sunucu';
@@ -418,7 +418,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get signOutBody =>
-      'Oturum belirteci bu cihazdan kaldırılacak. Anonim gezinme çalışmaya devam eder.';
+      'Bu hesap, oturum belirteciyle birlikte bu cihazdan kaldırılacak. Diğer hesaplar oturumu açık kalır.';
 
   @override
   String get sessionExpiredBody =>
@@ -426,7 +426,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get switchInstanceBody =>
-      'Sunucu değiştirmek oturumunuzu kapatır. Hesabınız ve kayıtlı belirteciniz geçerli sunucuya bağlı kalır.';
+      'Sunucu değiştirme oturumu kapatır ve aktif hesabı bu cihazdan kaldırır. Diğer hesaplar korunur.';
 
   @override
   String get switchInstanceClearsBody =>
@@ -1623,4 +1623,59 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get checkingForUpdates => 'Güncellemeler kontrol ediliyor…';
+
+  @override
+  String get accounts => 'Hesaplar';
+
+  @override
+  String get addAccount => 'Hesap ekle';
+
+  @override
+  String get removeAccount => 'Hesabı kaldır';
+
+  @override
+  String get removeAccountQuestion => 'Hesap kaldırılsın mı?';
+
+  @override
+  String removeAccountBody(String account) {
+    return '$account kaldırılsın mı? Oturum belirteci bu cihazdan silinecek. Bu işlem geri alınamaz.';
+  }
+
+  @override
+  String get activeAccount => 'Aktif';
+
+  @override
+  String get editProfile => 'Profili düzenle';
+
+  @override
+  String get displayName => 'Görünen ad';
+
+  @override
+  String get bioLabel => 'Biyografi';
+
+  @override
+  String get matrixId => 'Matrix ID';
+
+  @override
+  String get banner => 'Afiş';
+
+  @override
+  String get changeAvatar => 'Profil fotoğrafını değiştir';
+
+  @override
+  String get changeBanner => 'Afişi değiştir';
+
+  @override
+  String get profileSaved => 'Profil güncellendi';
+
+  @override
+  String get saveChanges => 'Değişiklikleri kaydet';
+
+  @override
+  String get instanceForAccount => 'Herhangi bir sunucudaki hesapla oturum aç';
+
+  @override
+  String signInToInstance(String instance) {
+    return '$instance oturum aç';
+  }
 }

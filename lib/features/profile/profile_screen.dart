@@ -14,6 +14,7 @@ import '../saved/saved_posts_screen.dart';
 import 'user_profile_screen.dart';
 import '../settings/settings_screen.dart';
 import '../shell/remmy_app_bar.dart';
+import '../shell/account_switcher.dart';
 import '../shell/session_controller.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -91,6 +92,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
+  void _openAccounts() => showAccountSwitcher(context);
+
   void _openSettings() {
     Navigator.of(context).push<void>(
       MaterialPageRoute(builder: (_) => SettingsScreen()),
@@ -166,6 +169,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     title: l.settings,
                     subtitle: l.profileInstancePrivacy,
                     onTap: _openSettings,
+                  ),
+                  _MenuItem(
+                    icon: Icons.switch_account_rounded,
+                    title: l.accounts,
+                    subtitle: session.accounts.isEmpty
+                        ? l.noInstanceConnected
+                        : session.accounts.map((a) => a.label).join(' · '),
+                    onTap: _openAccounts,
                   ),
                   _MenuItem(
                     icon: Icons.swap_horiz_rounded,

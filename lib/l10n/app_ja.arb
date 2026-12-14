@@ -25,7 +25,7 @@
   "menu": "メニュー",
   "browsingAnonymously": "匿名で閲覧中",
   "tapToSignIn": "サインインするにはタップ",
-  "removeTokenSubtitle": "この端末からセッショントークンを削除",
+  "removeTokenSubtitle": "このデバイスからこのアカウントを削除",
   "instance": "インスタンス",
   "noInstance": "インスタンスなし",
   "noInstanceConnected": "インスタンスに未接続",
@@ -131,9 +131,9 @@
   "everyMinutes": "{minutes}分ごと",
   "off": "オフ",
   "signOutQuestion": "サインアウトしますか？",
-  "signOutBody": "セッショントークンはこの端末から削除されます。匿名閲覧は引き続き可能です。",
+  "signOutBody": "このアカウントはセッショントークンとともにこのデバイスから削除されます。他のアカウントはログインしたままでいます。",
   "sessionExpiredBody": "インスタンスが保存済みセッションを認識しません。投票・コメント・メッセージを続けるには再度サインインしてください。",
-  "switchInstanceBody": "インスタンスを切り替えるとサインアウトします。アカウントと保存済みトークンは現在のインスタンスに紐付いたままです。",
+  "switchInstanceBody": "インスタンスの変更でログアウトし、アクティブなアカウントがこのデバイスから削除されます。他のアカウントは保持されます。",
   "switchInstanceClearsBody": "インスタンスの切り替えで現在のセッションが消えます",
   "resetBody": "テーマ、文字サイズ、フィードのデフォルト、コンテンツ設定が初期値に戻ります。アカウントとインスタンスは保持されます。",
   "privacyBody": "セッショントークンはAndroid Keystore基盤のflutter_secure_storageに保存されます。パスワードはサインイン時に一度だけ使われ、ディスクに書き込まれることはありません。このアプリにはアナリティクス、テレメトリ、広告SDKがなく、Markdown内の画像を自動で読み込むこともありません。\n\nネットワークリクエストは選択したHTTPSインスタンスにのみ送信されます。",
@@ -659,6 +659,37 @@
   "@updateAvailableTitle": {
     "placeholders": {
       "version": {
+        "type": "String"
+      }
+    }
+  },
+  "accounts": "アカウント",
+  "addAccount": "アカウントを追加",
+  "removeAccount": "アカウントを削除",
+  "removeAccountQuestion": "アカウントを削除しますか？",
+  "removeAccountBody": "{account}を削除しますか？セッショントークンがこのデバイスから削除されます。元に戻せません。",
+  "activeAccount": "アクティブ",
+  "editProfile": "プロフィールを編集",
+  "displayName": "表示名",
+  "bioLabel": "プロフィール",
+  "matrixId": "Matrix ID",
+  "banner": "バナー",
+  "changeAvatar": "プロフィール写真を変更",
+  "changeBanner": "バナーを変更",
+  "profileSaved": "プロフィールを保存しました",
+  "saveChanges": "変更を保存",
+  "instanceForAccount": "任意のインスタンスのアカウントでサインイン",
+  "signInToInstance": "{instance}にサインイン",
+  "@removeAccountBody": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "@signInToInstance": {
+    "placeholders": {
+      "instance": {
         "type": "String"
       }
     }

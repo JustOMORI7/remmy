@@ -25,7 +25,7 @@
   "menu": "Menu",
   "browsingAnonymously": "Browsing anonymously",
   "tapToSignIn": "Tap to sign in",
-  "removeTokenSubtitle": "Remove the session token from this device",
+  "removeTokenSubtitle": "Remove this account from this device",
   "instance": "Instance",
   "noInstance": "No instance",
   "noInstanceConnected": "No instance connected",
@@ -131,9 +131,9 @@
   "everyMinutes": "Every {minutes} min",
   "off": "Off",
   "signOutQuestion": "Sign out?",
-  "signOutBody": "The session token will be removed from this device. Browsing anonymously will still work.",
+  "signOutBody": "This account will be removed from this device, along with its session token. Other accounts stay signed in.",
   "sessionExpiredBody": "The instance no longer accepts your saved session. Sign in again to keep voting, commenting and messaging.",
-  "switchInstanceBody": "Changing instance signs you out. Your account and saved token stay tied to the current instance.",
+  "switchInstanceBody": "Changing instance signs you out and removes the active account from this device. Other accounts are kept.",
   "switchInstanceClearsBody": "Changing instance clears your current session",
   "resetBody": "Theme, text size, feed defaults and content preferences will be restored to their defaults. Your account and instance are kept.",
   "privacyBody": "Your session token is stored with flutter_secure_storage, backed by the Android Keystore. Your password is used once to sign in and is never written to disk. The app has no analytics, telemetry or ad SDKs, and never loads images embedded in markdown automatically.\n\nNetwork requests go only to the HTTPS instance you selected.",
@@ -659,6 +659,37 @@
   "@updateAvailableTitle": {
     "placeholders": {
       "version": {
+        "type": "String"
+      }
+    }
+  },
+  "accounts": "Accounts",
+  "addAccount": "Add account",
+  "removeAccount": "Remove account",
+  "removeAccountQuestion": "Remove account?",
+  "removeAccountBody": "Remove {account}? Its session token will be deleted from this device. This cannot be undone.",
+  "activeAccount": "Active",
+  "editProfile": "Edit profile",
+  "displayName": "Display name",
+  "bioLabel": "Bio",
+  "matrixId": "Matrix ID",
+  "banner": "Banner",
+  "changeAvatar": "Change photo",
+  "changeBanner": "Change banner",
+  "profileSaved": "Profile saved",
+  "saveChanges": "Save changes",
+  "instanceForAccount": "Sign in with an account on any instance",
+  "signInToInstance": "Sign in to {instance}",
+  "@removeAccountBody": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "@signInToInstance": {
+    "placeholders": {
+      "instance": {
         "type": "String"
       }
     }

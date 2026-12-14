@@ -87,7 +87,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tapToSignIn => 'Zum Anmelden tippen';
 
   @override
-  String get removeTokenSubtitle => 'Sitzungstoken von diesem Gerät entfernen';
+  String get removeTokenSubtitle => 'Dieses Konto von diesem Gerät entfernen';
 
   @override
   String get instance => 'Instanz';
@@ -420,7 +420,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get signOutBody =>
-      'Das Sitzungstoken wird von diesem Gerät entfernt. Anonymes Stöbern funktioniert weiterhin.';
+      'Dieses Konto wird zusammen mit seinem Sitzungstoken von diesem Gerät entfernt. Andere Konten bleiben angemeldet.';
 
   @override
   String get sessionExpiredBody =>
@@ -428,7 +428,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get switchInstanceBody =>
-      'Ein Instanzwechsel meldet dich ab. Dein Konto und Token bleiben an die aktuelle Instanz gebunden.';
+      'Das Wechseln der Instanz meldet dich ab und entfernt das aktive Konto von diesem Gerät. Andere Konten bleiben erhalten.';
 
   @override
   String get switchInstanceClearsBody =>
@@ -1644,4 +1644,59 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get checkingForUpdates => 'Suche nach Updates…';
+
+  @override
+  String get accounts => 'Konten';
+
+  @override
+  String get addAccount => 'Konto hinzufügen';
+
+  @override
+  String get removeAccount => 'Konto entfernen';
+
+  @override
+  String get removeAccountQuestion => 'Konto entfernen?';
+
+  @override
+  String removeAccountBody(String account) {
+    return '$account entfernen? Sein Sitzungstoken wird von diesem Gerät gelöscht. Dies kann nicht rückgängig gemacht werden.';
+  }
+
+  @override
+  String get activeAccount => 'Aktiv';
+
+  @override
+  String get editProfile => 'Profil bearbeiten';
+
+  @override
+  String get displayName => 'Anzeigename';
+
+  @override
+  String get bioLabel => 'Bio';
+
+  @override
+  String get matrixId => 'Matrix-ID';
+
+  @override
+  String get banner => 'Banner';
+
+  @override
+  String get changeAvatar => 'Profilfoto ändern';
+
+  @override
+  String get changeBanner => 'Banner ändern';
+
+  @override
+  String get profileSaved => 'Profil gespeichert';
+
+  @override
+  String get saveChanges => 'Änderungen speichern';
+
+  @override
+  String get instanceForAccount => 'Bei einer beliebigen Instanz anmelden';
+
+  @override
+  String signInToInstance(String instance) {
+    return 'Bei $instance anmelden';
+  }
 }

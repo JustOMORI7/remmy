@@ -87,7 +87,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tapToSignIn => 'Tap to sign in';
 
   @override
-  String get removeTokenSubtitle => 'Remove the session token from this device';
+  String get removeTokenSubtitle => 'Remove this account from this device';
 
   @override
   String get instance => 'Instance';
@@ -419,7 +419,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get signOutBody =>
-      'The session token will be removed from this device. Browsing anonymously will still work.';
+      'This account will be removed from this device, along with its session token. Other accounts stay signed in.';
 
   @override
   String get sessionExpiredBody =>
@@ -427,7 +427,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get switchInstanceBody =>
-      'Changing instance signs you out. Your account and saved token stay tied to the current instance.';
+      'Changing instance signs you out and removes the active account from this device. Other accounts are kept.';
 
   @override
   String get switchInstanceClearsBody =>
@@ -1618,4 +1618,59 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get checkingForUpdates => 'Checking for updates…';
+
+  @override
+  String get accounts => 'Accounts';
+
+  @override
+  String get addAccount => 'Add account';
+
+  @override
+  String get removeAccount => 'Remove account';
+
+  @override
+  String get removeAccountQuestion => 'Remove account?';
+
+  @override
+  String removeAccountBody(String account) {
+    return 'Remove $account? Its session token will be deleted from this device. This cannot be undone.';
+  }
+
+  @override
+  String get activeAccount => 'Active';
+
+  @override
+  String get editProfile => 'Edit profile';
+
+  @override
+  String get displayName => 'Display name';
+
+  @override
+  String get bioLabel => 'Bio';
+
+  @override
+  String get matrixId => 'Matrix ID';
+
+  @override
+  String get banner => 'Banner';
+
+  @override
+  String get changeAvatar => 'Change photo';
+
+  @override
+  String get changeBanner => 'Change banner';
+
+  @override
+  String get profileSaved => 'Profile saved';
+
+  @override
+  String get saveChanges => 'Save changes';
+
+  @override
+  String get instanceForAccount => 'Sign in with an account on any instance';
+
+  @override
+  String signInToInstance(String instance) {
+    return 'Sign in to $instance';
+  }
 }

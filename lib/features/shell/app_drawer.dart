@@ -13,6 +13,7 @@ import '../profile/profile_screen.dart';
 import '../saved/saved_posts_screen.dart';
 import '../settings/settings_screen.dart';
 import 'remmy_app_bar.dart';
+import 'account_switcher.dart';
 import 'session_controller.dart';
 
 class AppDrawer extends StatelessWidget {
@@ -52,30 +53,6 @@ class AppDrawer extends StatelessWidget {
     await navigator.push<bool>(
       MaterialPageRoute(builder: (_) => LoginScreen()),
     );
-  }
-
-  Future<void> _signOut(BuildContext context) async {
-    final l = AppLocalizations.of(context);
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(l.signOutQuestion),
-        content: Text(l.signOutBody),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: Text(l.cancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: Text(l.signOut),
-          ),
-        ],
-      ),
-    );
-    if (confirmed == true) {
-      await session.logout();
-    }
   }
 
   @override
@@ -184,11 +161,11 @@ class AppDrawer extends StatelessWidget {
                     )
                   else
                     IconButton(
-                      tooltip: l.signOut,
-                      onPressed: () => _signOut(context),
+                      tooltip: l.accounts,
+                      onPressed: () => showAccountSwitcher(context),
                       icon: Icon(
-                        Icons.logout_rounded,
-                        size: 19,
+                        Icons.swap_horiz_rounded,
+                        size: 20,
                         color: context.colors.textMuted,
                       ),
                     ),
