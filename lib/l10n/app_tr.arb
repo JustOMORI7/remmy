@@ -312,11 +312,11 @@
   "fullscreenAction": "Tam ekran",
   "videoUnavailable": "Video kullanılamıyor",
   "autoplayVideos": "Videoları otomatik oynat",
-  "autoplayVideosSubtitle": "Bir gönderi açıldığında videoları otomatik başlat",
+  "autoplayVideosSubtitle": "Gönderi açıldığında videoları otomatik başlat",
   "downloadImageAction": "Görseli indir",
   "copyImageLink": "Görsel bağlantısını kopyala",
   "imageLinkCopied": "Görsel bağlantısı kopyalandı",
-  "downloadFailed": "İndirme başarısız. Bağlantınızı kontrol edin.",
+  "downloadFailed": "İndirme başarısız. Bağlantını kontrol et.",
   "savedToGallery": "Galerinize kaydedildi",
   "savedToPath": "{path} konumuna kaydedildi",
   "imageTitle": "Görsel",
@@ -439,7 +439,7 @@
   "profileSavedSubtitle": "Daha sonra için sakladığınız gönderi ve tartışmalar",
   "profileInstancePrivacy": "Sunucu, hesap ve gizlilik",
   "profileRefresh": "Profili yenile",
-  "profilePrivacyNote": "remmy yalnızca oturum belirtecinizi Android güvenli deposunda saklar. Parolalar asla kaydedilmez ve hassas içerik varsayılan olarak gizlidir (Ayarlar → İçerik'ten değiştirin).",
+  "profilePrivacyNote": "remmy yalnızca oturum belirtecini Android güvenli depolamasında saklar. Parolalar asla kaydedilmez ve hassas içerik varsayılan olarak gizlenir (Ayarlar → İçerik bölümünden değiştirilebilir).",
   "profileKeepBrowsing": "Anonim gezinmeye devam edebilirsiniz.",
   "savedEmptyTitle": "Kaydedilen gönderi yok",
   "savedEmptyBody": "Bir gönderiyi burada tutmak için yer işaretine dokunun.",
@@ -693,5 +693,365 @@
         "type": "String"
       }
     }
-  }
+  },
+  "signInWithAccountOn": "{host} üzerindeki hesabınla oturum aç.",
+  "signedInAs": "{name} olarak oturum açıldı",
+  "systemDefault": "Sistem",
+  "connectedToSignIn": "{host} sunucusuna bağlanıldı. Hesabını kullanmak için oturum aç.",
+  "defaultPostSorting": "Varsayılan gönderi sıralaması",
+  "defaultCommentSorting": "Varsayılan yorum sıralaması",
+  "privacy": "Gizlilik",
+  "privacyTokenBody": "Oturum belirtecin flutter_secure_storage ile, Android Keystore koruması altında saklanır. Parolan yalnızca oturum açmak için bir kez kullanılır ve asla diske yazılmaz. Uygulamada analiz, telemetri veya reklam SDK'sı yoktur ve markdown'a gömülü görselleri asla otomatik yüklemez.",
+  "privacyNetworkBody": "Ağ istekleri yalnızca seçtiğin HTTPS sunucusuna gider.",
+  "builtWithBody": "Flutter ve Lemmy v3 API ile geliştirildi. Gezinme, arama, oy verme, yorum yapma, gönderme, topluluk takibi, kaydedilen gönderiler, özel mesajlar ve yanıtlar ile bahsetmeler için gelen kutusunu destekler.",
+  "sensitiveDefaultBody": "Hassas içerik varsayılan olarak gizlenir; Ayarlar bölümünden bulanıklaştırma veya göstermeyi seçebilirsin. İzleme veya telemetri yok.",
+  "cardRoundness": "Kart köşe yuvarlaklığı",
+  "cardSpacing": "Kart aralığı",
+  "communityAvatarsInFeed": "Akışta topluluk avatarları",
+  "showCommunityIconsOnCards": "Gönderi kartlarında topluluk simgelerini göster",
+  "textPreviewsInFeed": "Akışta metin önizlemeleri",
+  "showBodyExcerpts": "Gönderi başlıklarının altında metin özetlerini göster",
+  "shareButtonOnCards": "Kartlarda paylaş düğmesi",
+  "showQuickCopyButton": "Gönderi altında hızlı bağlantı kopyalama düğmesini göster",
+  "navBarLabels": "Gezinme çubuğu etiketleri",
+  "showNavBarLabels": "Alt çubuk simgelerinin altında metin etiketlerini göster",
+  "instantBackgroundNotifications": "Anlık arka plan bildirimleri",
+  "instantBackgroundNotificationsSubtitle": "Uygulama kapalıyken kontrol etmeye devam et (durum çubuğunda sessiz simge gösterir)",
+  "instantCheckInterval": "Anlık kontrol aralığı",
+  "instantCheckIntervalSubtitle": "Yeni yanıt ve mesajların ne sıklıkla kontrol edileceği",
+  "everyInterval": "Her {interval}",
+  "fastestUpdates": "En hızlı güncellemeler, biraz daha fazla pil tüketir",
+  "balancedBattery": "Pil ve hız dengesi",
+  "notificationPermissionDenied": "Bildirim izni reddedildi. Sistem ayarlarından bildirimleri etkinleştir.",
+  "testNotificationBody": "Test bildirimi — her şey çalışıyor.",
+  "notificationsChannelName": "remmy bildirimleri",
+  "pollRepliesTitle": "Yeni yanıtlar",
+  "pollRepliesBodyOne": "Birisi yorumuna yanıt verdi",
+  "pollRepliesBodyMany": "{count} yeni yanıtın var",
+  "pollMentionsTitle": "Yeni bahsetmeler",
+  "pollMentionsBodyOne": "Bir yorumda senden bahsedildi",
+  "pollMentionsBodyMany": "{count} yeni bahsetmen var",
+  "pollMessagesTitle": "Yeni özel mesajlar",
+  "pollMessagesBodyOne": "Yeni bir özel mesajın var",
+  "pollMessagesBodyMany": "{count} yeni özel mesajın var",
+  "copyAction": "Kopyala",
+  "undoAction": "Geri al",
+  "reportAction": "Bildir",
+  "reportPost": "Gönderiyi bildir",
+  "reportComment": "Yorumu bildir",
+  "reportReasonHint": "Bildirme nedenini açıkla…",
+  "hidePostAction": "Gönderiyi gizle",
+  "unhidePostAction": "Gönderiyi tekrar göster",
+  "postReported": "Gönderi bildirildi.",
+  "commentReported": "Yorum bildirildi.",
+  "postHiddenMsg": "Gönderi gizlendi.",
+  "postUnhiddenMsg": "Gönderi tekrar gösterildi.",
+  "nextThread": "Sonraki konu",
+  "alsoPostedIn": "Şurada da paylaşıldı",
+  "blockUser": "Kullanıcıyı engelle",
+  "blockUserQuestion": "u/{name} engellensin mi?",
+  "blockUserBody": "Bu kullanıcının gönderileri ve yorumları akışlarında gizlenecek.",
+  "blockedUser": "u/{name} engellendi",
+  "blockCommunity": "Topluluğu engelle",
+  "unblockCommunity": "Topluluk engelini kaldır",
+  "blockedCommunity": "c/{name} engellendi",
+  "unblockedCommunity": "c/{name} engeli kaldırıldı",
+  "postsWithCount": "Gönderiler ({count})",
+  "commentsWithCount": "Yorumlar ({count})",
+  "onPost": "Konu: {name}",
+  "peopleSection": "Kişiler",
+  "inCommunity": "c/{name} içinde",
+  "privateMessagesOn": "{host} üzerindeki özel mesajlar",
+  "inboxOn": "{host} üzerindeki gelen kutun",
+  "writePrivateMessage": "Özel mesaj yaz…",
+  "deletePrivateMessageQuestion": "Bu özel mesaj silinsin mi?",
+  "inboxDeleteNote": "Lemmy sunucu tarafında bildirim silme sunmaz. Seçili öğeler bu cihazdan kaldırılacak ve okundu olarak işaretlenecek.",
+  "markSensitive": "Bu gönderiyi hassas / 18+ olarak işaretle",
+  "nsfwLabel": "NSFW",
+  "postMarkedSafeNote": "Burada oluşturulan gönderiler her zaman güvenli olarak işaretlenir. Hassas içeriğin gösterimini ayarlardan değiştirebilirsin.",
+  "shareSomethingWith": "{host} ile bir şey paylaş",
+  "postLiveIn": "Gönderin c/{name} içinde yayında.",
+  "tryAnotherSearch": "Başka bir arama terimi dene.",
+  "voteCommentFollowOn": "{host} üzerinde oy ver, yorum yap ve takip et",
+  "adminBadge": "YÖNETİCİ",
+  "botBadge": "BOT",
+  "pendingBadge": "BEKLİYOR",
+  "videoBadge": "VİDEO",
+  "membersWithCount": "{count} üye",
+  "noCommunitiesMatch": "“{query}” ile eşleşen topluluk yok.",
+  "usersCount": "{count} kullanıcı",
+  "communitiesCount": "{count} topluluk",
+  "savedDiscussionsNote": "Kaydedilen tartışmalar {host} üzerindeki hesabına bağlıdır.",
+  "avatarOf": "{name} avatarı",
+  "communityOf": "Topluluk {name}",
+  "imageOn": "{host} üzerindeki görsel",
+  "sortScaled": "Ölçekli",
+  "instanceDescLemmyWorld": "Genel amaçlı, büyük ve iyi bağlı",
+  "instanceDescLemmyZip": "Genel amaçlı topluluk",
+  "instanceDescProgrammingDev": "Yazılım geliştirme ve teknoloji",
+  "instanceDescShItJustWorks": "Genel amaçlı sunucu",
+  "errConnectFirst": "Önce bir sunucuya bağlan.",
+  "errSessionNotAccepted": "Sunucu yeni oturumu kabul etmedi. Tekrar oturum açmayı dene.",
+  "@signInWithAccountOn": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "@signedInAs": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@connectedToSignIn": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "@everyInterval": {
+    "placeholders": {
+      "interval": {
+        "type": "String"
+      }
+    }
+  },
+  "@pollRepliesBodyMany": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@pollMentionsBodyMany": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@pollMessagesBodyMany": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@blockUserQuestion": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@blockedUser": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@blockedCommunity": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@unblockedCommunity": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@postsWithCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@commentsWithCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@onPost": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@inCommunity": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@privateMessagesOn": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "@inboxOn": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "@shareSomethingWith": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "@postLiveIn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@voteCommentFollowOn": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "@membersWithCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@noCommunitiesMatch": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "@usersCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@communitiesCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@savedDiscussionsNote": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "@avatarOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@communityOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@imageOn": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutBodyIntro": "remmy, federated bağlantı toplayıcısı ve tartışma platformu Lemmy için yerel bir Android istemcisidir.",
+  "minutesShort": "{count} dk",
+  "minutesLong": "{count} dakika",
+  "percentText": "%{pct} metin",
+  "@minutesShort": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@minutesLong": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@percentText": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "sixDigitCode": "6 haneli kod",
+  "viewProfile": "Profili görüntüle",
+  "downloadFailedCode": "İndirme başarısız ({code})",
+  "@downloadFailedCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteNotificationsCount": "{count} bildirim silinsin mi?",
+  "sendFirstMessage": "@{name} kullanıcısına ilk mesajı gönder.",
+  "youLabel": "Sen",
+  "@deleteNotificationsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@sendFirstMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "usersLabel": "kullanıcı",
+  "communitiesLabel": "topluluk",
+  "postedByLine": "gönderen u/{name} · {when}",
+  "@postedByLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "activeUsersLabel": "aktif"
 }

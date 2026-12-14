@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_localizations.dart';
+import '../l10n/app_localizations_en.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
 
@@ -22,11 +23,16 @@ const _downloadChannel = MethodChannel('remmy/downloads');
 /// user's gallery apps instead of hiding in Android/data. Returns the media
 /// URI or file path. Falls back to the app-specific external folder when the
 /// platform channel is unavailable (e.g. tests).
-Future<String> downloadImage(String url, {String folder = 'remmy'}) async {
+Future<String> downloadImage(
+  String url, {
+  String folder = 'remmy',
+  AppLocalizations? localizations,
+}) async {
+  final l = localizations ?? AppLocalizationsEn();
   final uri = Uri.parse(url);
   final response = await http.get(uri).timeout(Duration(seconds: 60));
   if (response.statusCode < 200 || response.statusCode >= 300) {
-    throw HttpException('Download failed (${response.statusCode})');
+    throw HttpException(l.downloadFailedCode('${response.statusCode}'));
   }
   final ext = _extensionFor(uri);
   final mime = _mimeForExtension(ext);
@@ -357,13 +363,14 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
     final messenger = ScaffoldMessenger.of(context);
     try {
       final folder = maybeSettings(context)?.downloadFolder ?? 'remmy';
-      final saved = await downloadImage(widget.imageUrl, folder: folder);
+      final saved = await downloadImage(widget.imageUrl,
+          folder: folder, localizations: l);
       messenger.showSnackBar(
         SnackBar(
           content: Text(
             saved.startsWith('content://')
                 ? l.savedToGallery
-                : 'Saved to $saved',
+                : l.savedToPath(saved),
           ),
         ),
       );

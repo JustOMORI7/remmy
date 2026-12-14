@@ -151,7 +151,7 @@ class _ConversationScreenState extends State<ConversationScreen>
       context: context,
       builder: (context) => AlertDialog(
         title: Text(l.deleteAction),
-        content: const Text('Delete this private message?'),
+        content: Text(l.deletePrivateMessageQuestion),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
@@ -200,7 +200,7 @@ class _ConversationScreenState extends State<ConversationScreen>
             ),
             ListTile(
               leading: const Icon(Icons.copy_rounded),
-              title: const Text('Copy'),
+              title: Text(l.copyAction),
               onTap: () {
                 Clipboard.setData(ClipboardData(text: item.message.content));
                 Navigator.pop(sheetContext);
@@ -371,7 +371,7 @@ class _ConversationScreenState extends State<ConversationScreen>
       return EmptyView(
         icon: Icons.chat_bubble_outline_rounded,
         title: l.noMessagesYet,
-        message: 'Send @${widget.person.name} the first message.',
+        message: l.sendFirstMessage(widget.person.name),
       );
     }
 
@@ -499,8 +499,8 @@ class _ConversationScreenState extends State<ConversationScreen>
                               color: context.colors.textPrimary,
                               fontSize: 13.5,
                             ),
-                            decoration: const InputDecoration(
-                              hintText: 'Write a private message…',
+                            decoration: InputDecoration(
+                              hintText: l.writePrivateMessage,
                               isDense: true,
                               contentPadding: EdgeInsets.symmetric(
                                 horizontal: 14,

@@ -545,8 +545,8 @@ class _DiscoverScreenState extends State<DiscoverScreen>
               ),
             ],
             if (_controller.users.isNotEmpty) ...[
-              const SliverToBoxAdapter(
-                child: _SectionLabel(title: 'People'),
+              SliverToBoxAdapter(
+                child: _SectionLabel(title: l.peopleSection),
               ),
               SliverList.builder(
                 itemCount: _controller.users.length,
@@ -952,6 +952,7 @@ class _CommentResultTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     return InkWell(
       onTap: onTap,
       child: Column(
@@ -972,7 +973,7 @@ class _CommentResultTile extends StatelessWidget {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        'u/${view.creator.name} in c/${view.community.name}',
+                        'u/${view.creator.name} ${l.inCommunity(view.community.name)}',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
@@ -991,7 +992,7 @@ class _CommentResultTile extends StatelessWidget {
                 ),
                 const SizedBox(height: 7),
                 Text(
-                  'On: ${view.post.name}',
+                  l.onPost(view.post.name),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(

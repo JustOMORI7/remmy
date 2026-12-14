@@ -273,6 +273,7 @@ class _ConversationTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     final person = conversation.person;
     final latest = conversation.latest;
     final mine = latest.message.creatorId == myId;
@@ -371,7 +372,7 @@ class _ConversationTile extends StatelessWidget {
                         ),
                         const SizedBox(height: 3),
                         Text(
-                          '${mine ? 'You: ' : ''}$preview',
+                          '${mine ? '${l.youLabel}: ' : ''}$preview',
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
@@ -427,7 +428,7 @@ class _SignedOutChat extends StatelessWidget {
             ),
             SizedBox(height: 18),
             Text(
-              'Private messages on $host',
+              l.privateMessagesOn(host),
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.titleMedium,
             ),

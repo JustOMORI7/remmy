@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/theme/app_colors.dart';
+import '../l10n/app_localizations.dart';
 
 /// Small red "NSFW" marker shown next to sensitive post/community titles.
 class NsfwBadge extends StatelessWidget {
@@ -8,6 +9,7 @@ class NsfwBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     final colors = context.colors;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1.5),
@@ -17,7 +19,7 @@ class NsfwBadge extends StatelessWidget {
         border: Border.all(color: colors.nsfw.withValues(alpha: 0.55)),
       ),
       child: Text(
-        'NSFW',
+        l.nsfwLabel,
         style: TextStyle(
           color: colors.nsfw,
           fontSize: 8.5,
@@ -36,6 +38,7 @@ class PendingBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     final colors = context.colors;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1.5),
@@ -45,7 +48,7 @@ class PendingBadge extends StatelessWidget {
         border: Border.all(color: colors.borderStrong),
       ),
       child: Text(
-        'PENDING',
+        l.pendingBadge,
         style: TextStyle(
           color: colors.textMuted,
           fontSize: 8.5,

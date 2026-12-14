@@ -223,8 +223,8 @@ class PostCard extends StatelessWidget {
                       color: Colors.black.withValues(alpha: 0.65),
                       borderRadius: BorderRadius.circular(6),
                     ),
-                    child: const Text(
-                      'VIDEO',
+                    child: Text(
+                      AppLocalizations.of(context).videoBadge,
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 9.5,

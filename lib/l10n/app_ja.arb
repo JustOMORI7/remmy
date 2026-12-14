@@ -439,7 +439,7 @@
   "profileSavedSubtitle": "後で見るために保存した投稿とディスカッション",
   "profileInstancePrivacy": "インスタンス、アカウント、プライバシー",
   "profileRefresh": "プロフィールを更新",
-  "profilePrivacyNote": "remmyはAndroidの安全なストレージにセッショントークンのみを保存します。パスワードが保存されることは決してなく、センシティブなコンテンツはデフォルトで非表示です（設定 → コンテンツで変更可能）。",
+  "profilePrivacyNote": "remmy は Android の安全なストレージにセッショントークンのみを保存します。パスワードは保存されず、センシティブなコンテンツはデフォルトで非表示です（設定 → コンテンツで変更可能）。",
   "profileKeepBrowsing": "匿名で閲覧し続けることができます。",
   "savedEmptyTitle": "保存した投稿はありません",
   "savedEmptyBody": "投稿のブックマークをタップするとここに保存されます。",
@@ -693,5 +693,365 @@
         "type": "String"
       }
     }
-  }
+  },
+  "signInWithAccountOn": "{host} のアカウントでサインインします。",
+  "signedInAs": "{name} としてサインインしました",
+  "systemDefault": "システム",
+  "connectedToSignIn": "{host} に接続しました。アカウントを使うにはサインインしてください。",
+  "defaultPostSorting": "投稿のデフォルトの並び替え",
+  "defaultCommentSorting": "コメントのデフォルトの並び替え",
+  "privacy": "プライバシー",
+  "privacyTokenBody": "セッショントークンは Android Keystore に守られた flutter_secure_storage に保存されます。パスワードはサインイン時に一度だけ使われ、ディスクに書き込まれることはありません。このアプリには解析、テレメトリ、広告 SDK はなく、Markdown に埋め込まれた画像を自動で読み込むこともありません。",
+  "privacyNetworkBody": "ネットワークリクエストは選択した HTTPS インスタンスへのみ送信されます。",
+  "builtWithBody": "Flutter と Lemmy v3 API で構築されています。閲覧、検索、投票、コメント、投稿、コミュニティのフォロー、保存した投稿、プライベートメッセージ、返信とメンションの受信箱に対応しています。",
+  "sensitiveDefaultBody": "センシティブなコンテンツはデフォルトで非表示です。設定でぼかすか表示するか選べます。トラッキングやテレメトリはありません。",
+  "cardRoundness": "カードの角丸",
+  "cardSpacing": "カードの間隔",
+  "communityAvatarsInFeed": "フィード内のコミュニティアバター",
+  "showCommunityIconsOnCards": "投稿カードにコミュニティアイコンを表示",
+  "textPreviewsInFeed": "フィード内のテキストプレビュー",
+  "showBodyExcerpts": "投稿タイトルの下に本文の抜粋を表示",
+  "shareButtonOnCards": "カードの共有ボタン",
+  "showQuickCopyButton": "投稿フッターにリンクコピーボタンを表示",
+  "navBarLabels": "ナビゲーションバーのラベル",
+  "showNavBarLabels": "下部バーのアイコンの下にテキストラベルを表示",
+  "instantBackgroundNotifications": "即時のバックグラウンド通知",
+  "instantBackgroundNotificationsSubtitle": "アプリが閉じている間も確認を続けます（ステータスバーに控えめなアイコンを表示）",
+  "instantCheckInterval": "即時確認の間隔",
+  "instantCheckIntervalSubtitle": "新しい返信とメッセージをどのくらいの頻度で確認するか",
+  "everyInterval": "{interval}ごと",
+  "fastestUpdates": "最も速い更新、バッテリーをやや多く消費",
+  "balancedBattery": "バッテリーと速度のバランス",
+  "notificationPermissionDenied": "通知の許可が拒否されました。システム設定で通知を有効にしてください。",
+  "testNotificationBody": "テスト通知 — 正常に動作しています。",
+  "notificationsChannelName": "remmy の通知",
+  "pollRepliesTitle": "新しい返信",
+  "pollRepliesBodyOne": "誰かがコメントに返信しました",
+  "pollRepliesBodyMany": "新しい返信が {count} 件あります",
+  "pollMentionsTitle": "新しいメンション",
+  "pollMentionsBodyOne": "コメントでメンションされました",
+  "pollMentionsBodyMany": "新しいメンションが {count} 件あります",
+  "pollMessagesTitle": "新しいプライベートメッセージ",
+  "pollMessagesBodyOne": "新しいプライベートメッセージがあります",
+  "pollMessagesBodyMany": "新しいプライベートメッセージが {count} 件あります",
+  "copyAction": "コピー",
+  "undoAction": "元に戻す",
+  "reportAction": "報告",
+  "reportPost": "投稿を報告",
+  "reportComment": "コメントを報告",
+  "reportReasonHint": "報告の理由を入力…",
+  "hidePostAction": "投稿を非表示",
+  "unhidePostAction": "投稿を再表示",
+  "postReported": "投稿を報告しました。",
+  "commentReported": "コメントを報告しました。",
+  "postHiddenMsg": "投稿を非表示にしました。",
+  "postUnhiddenMsg": "投稿を再表示しました。",
+  "nextThread": "次のスレッド",
+  "alsoPostedIn": "にも投稿されています",
+  "blockUser": "ユーザーをブロック",
+  "blockUserQuestion": "u/{name} をブロックしますか？",
+  "blockUserBody": "このユーザーの投稿とコメントはフィードに表示されません。",
+  "blockedUser": "u/{name} をブロックしました",
+  "blockCommunity": "コミュニティをブロック",
+  "unblockCommunity": "コミュニティのブロックを解除",
+  "blockedCommunity": "c/{name} をブロックしました",
+  "unblockedCommunity": "c/{name} のブロックを解除しました",
+  "postsWithCount": "投稿 ({count})",
+  "commentsWithCount": "コメント ({count})",
+  "onPost": "対象: {name}",
+  "peopleSection": "ユーザー",
+  "inCommunity": "（c/{name} 内）",
+  "privateMessagesOn": "{host} のプライベートメッセージ",
+  "inboxOn": "{host} の受信箱",
+  "writePrivateMessage": "プライベートメッセージを入力…",
+  "deletePrivateMessageQuestion": "このプライベートメッセージを削除しますか？",
+  "inboxDeleteNote": "Lemmy はサーバー側での通知削除に対応していません。選択した項目はこのデバイスから削除され、既読としてマークされます。",
+  "markSensitive": "この投稿をセンシティブ / 18+ としてマーク",
+  "nsfwLabel": "NSFW",
+  "postMarkedSafeNote": "ここで作成した投稿は常に安全としてマークされます。センシティブなコンテンツの表示は設定で調整できます。",
+  "shareSomethingWith": "{host} に何かを共有",
+  "postLiveIn": "投稿が c/{name} に公開されました。",
+  "tryAnotherSearch": "別の検索語をお試しください。",
+  "voteCommentFollowOn": "{host} で投票・コメント・フォロー",
+  "adminBadge": "管理者",
+  "botBadge": "BOT",
+  "pendingBadge": "保留中",
+  "videoBadge": "動画",
+  "membersWithCount": "メンバー {count} 人",
+  "noCommunitiesMatch": "「{query}」に一致するコミュニティはありません。",
+  "usersCount": "ユーザー {count} 人",
+  "communitiesCount": "コミュニティ {count} 件",
+  "savedDiscussionsNote": "保存したディスカッションは {host} のアカウントに紐付けられています。",
+  "avatarOf": "{name} のアバター",
+  "communityOf": "コミュニティ {name}",
+  "imageOn": "{host} の画像",
+  "sortScaled": "スケーリング",
+  "instanceDescLemmyWorld": "汎用、大規模で連合が活発",
+  "instanceDescLemmyZip": "汎用コミュニティ",
+  "instanceDescProgrammingDev": "ソフトウェア開発とテクノロジー",
+  "instanceDescShItJustWorks": "汎用インスタンス",
+  "errConnectFirst": "まずインスタンスに接続してください。",
+  "errSessionNotAccepted": "インスタンスが新しいセッションを受け付けませんでした。再度サインインしてお試しください。",
+  "@signInWithAccountOn": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "@signedInAs": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@connectedToSignIn": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "@everyInterval": {
+    "placeholders": {
+      "interval": {
+        "type": "String"
+      }
+    }
+  },
+  "@pollRepliesBodyMany": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@pollMentionsBodyMany": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@pollMessagesBodyMany": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@blockUserQuestion": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@blockedUser": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@blockedCommunity": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@unblockedCommunity": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@postsWithCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@commentsWithCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@onPost": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@inCommunity": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@privateMessagesOn": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "@inboxOn": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "@shareSomethingWith": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "@postLiveIn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@voteCommentFollowOn": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "@membersWithCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@noCommunitiesMatch": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "@usersCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@communitiesCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@savedDiscussionsNote": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "@avatarOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@communityOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@imageOn": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutBodyIntro": "remmy は、フェデレーション対応のリンクアグリゲーター兼ディスカッションプラットフォームである Lemmy 向けのネイティブ Android クライアントです。",
+  "minutesShort": "{count}分",
+  "minutesLong": "{count}分",
+  "percentText": "{pct}% テキスト",
+  "@minutesShort": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@minutesLong": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@percentText": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "sixDigitCode": "6桁コード",
+  "viewProfile": "プロフィールを表示",
+  "downloadFailedCode": "ダウンロードに失敗しました ({code})",
+  "@downloadFailedCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteNotificationsCount": "{count} 件の通知を削除しますか？",
+  "sendFirstMessage": "@{name} に最初のメッセージを送信",
+  "youLabel": "あなた",
+  "@deleteNotificationsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@sendFirstMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "usersLabel": "ユーザー",
+  "communitiesLabel": "コミュニティ",
+  "postedByLine": "u/{name} が投稿 · {when}",
+  "@postedByLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "activeUsersLabel": "アクティブ"
 }

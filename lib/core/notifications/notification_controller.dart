@@ -8,6 +8,7 @@ import '../settings/settings_controller.dart';
 import '../../features/shell/session_controller.dart';
 import 'notification_keys.dart';
 import 'notification_service.dart';
+import 'notification_strings.dart';
 import 'polling.dart';
 
 /// Owns the background polling schedule: WorkManager periodic checks, the
@@ -40,7 +41,9 @@ class NotificationController extends ChangeNotifier {
     if (_initialized) return;
     _initialized = true;
     try {
-      await _service.init();
+      await _service.init(
+        strings: NotificationStrings.forLocale(_settings.localeCode),
+      );
     } on Object {
       // Notifications are optional; never block startup.
     }

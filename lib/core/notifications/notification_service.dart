@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
+import 'notification_strings.dart';
+
 /// Background tap handler. Must be a top-level function; the payload is
 /// recovered on launch via `getNotificationLaunchDetails`.
 @pragma('vm:entry-point')
@@ -23,6 +25,7 @@ class NotificationService {
 
   bool _initialized = false;
   String? _pendingPayload;
+  NotificationStrings _strings = NotificationStrings.forLocale(null);
 
   Stream<String> get taps => _taps.stream;
 
@@ -32,7 +35,8 @@ class NotificationService {
     return payload;
   }
 
-  Future<void> init() async {
+  Future<void> init({NotificationStrings? strings}) async {
+    if (strings != null) _strings = strings;
     if (_initialized) return;
     const android = AndroidInitializationSettings('@mipmap/ic_launcher');
     const settings = InitializationSettings(android: android);
@@ -80,10 +84,10 @@ class NotificationService {
     String? payload,
   }) async {
     await init();
-    const channel = AndroidNotificationDetails(
+    final channel = AndroidNotificationDetails(
       'remmy_updates_v2',
-      'Updates',
-      channelDescription: 'Replies, mentions and private messages',
+      _strings.channelName,
+      channelDescription: _strings.channelDescription,
       importance: Importance.high,
       priority: Priority.high,
     );
@@ -91,15 +95,15 @@ class NotificationService {
       id: id,
       title: title,
       body: body,
-      notificationDetails: const NotificationDetails(android: channel),
+      notificationDetails: NotificationDetails(android: channel),
       payload: payload,
     );
   }
 
   Future<void> test() => show(
         id: 9999,
-        title: 'remmy notifications',
-        body: 'Test notification — everything is working.',
+        title: _strings.channelName,
+        body: _strings.testBody,
         payload: 'inbox',
       );
 

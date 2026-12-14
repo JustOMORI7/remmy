@@ -44,7 +44,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          'Signed in as ${session.myUser?.person.name ?? 'your account'}',
+          AppLocalizations.of(context)
+              .signedInAs(session.myUser?.person.name ?? 'your account'),
         ),
       ),
     );
@@ -213,8 +214,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     _MenuItem(
                       icon: Icons.login_rounded,
                       title: l.signIn,
-                      subtitle:
-                          'Vote, comment and follow on ${session.instanceHost}',
+                      subtitle: l.voteCommentFollowOn(session.instanceHost),
                       onTap: _signIn,
                     ),
                 ],
@@ -305,7 +305,7 @@ class _ProfileCard extends StatelessWidget {
                     if (joined != null) ...[
                       const SizedBox(height: 5),
                       Text(
-                        'Joined ${RelativeTime.longLocalized(l, joined)}',
+                        l.joinedAgo(RelativeTime.longLocalized(l, joined)),
                         style: TextStyle(
                           color: context.colors.textFaint,
                           fontSize: 10.5,
@@ -327,7 +327,7 @@ class _ProfileCard extends StatelessWidget {
                     ),
                   ),
                   child: Text(
-                    'ADMIN',
+                    l.adminBadge,
                     style: TextStyle(
                       color: context.colors.accent,
                       fontSize: 8,
@@ -640,6 +640,7 @@ class _PrivacyNote extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -647,9 +648,7 @@ class _PrivacyNote extends StatelessWidget {
         SizedBox(width: 8),
         Expanded(
           child: Text(
-            'remmy stores only your session token, in Android secure storage. '
-            'Passwords are never saved, and sensitive content is hidden by '
-            'default (change it in Settings → Content).',
+            l.profilePrivacyNote,
             style: TextStyle(
               color: context.colors.textFaint,
               fontSize: 10.5,

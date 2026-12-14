@@ -182,8 +182,7 @@ class _SavedPostsScreenState extends State<SavedPostsScreen> {
     return EmptyView(
       icon: Icons.bookmark_border_rounded,
       title: l.savedSignInTitle,
-      message:
-          'Saved discussions are linked to your account on ${session.instanceHost}.',
+      message: l.savedDiscussionsNote(session.instanceHost),
       action: FilledButton(
         onPressed: _signIn,
         child: Text(l.signIn),

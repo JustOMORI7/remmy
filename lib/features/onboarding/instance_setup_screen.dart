@@ -374,11 +374,11 @@ class _ConnectedView extends StatelessWidget {
                 children: [
                   _Stat(
                     value: RelativeTime.compactCount(site.counts.users),
-                    label: 'users',
+                    label: l.usersLabel,
                   ),
                   _Stat(
                     value: RelativeTime.compactCount(site.counts.communities),
-                    label: 'communities',
+                    label: l.communitiesLabel,
                   ),
                   _Stat(
                     value: RelativeTime.compactCount(site.counts.posts),

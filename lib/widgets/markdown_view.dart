@@ -148,7 +148,7 @@ class MarkdownView extends StatelessWidget {
                       ),
                       child: Text(
                         alt == null || alt.isEmpty
-                            ? 'Image on $host'
+                            ? l.imageOn(host)
                             : 'Image: $alt',
                         style: TextStyle(
                           color: context.colors.textSecondary,

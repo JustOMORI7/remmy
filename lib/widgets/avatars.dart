@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import '../l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/theme/app_colors.dart';
@@ -26,6 +27,7 @@ class UserAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     final initial = name.trim().isEmpty ? '?' : name.trim()[0].toUpperCase();
     final color = avatarColorFor(name);
     final fallback = DecoratedBox(
@@ -50,7 +52,7 @@ class UserAvatar extends StatelessWidget {
 
     return Semantics(
       image: true,
-      label: 'Avatar of $name',
+      label: l.avatarOf(name),
       child: Center(
         widthFactor: 1,
         heightFactor: 1,
@@ -97,6 +99,7 @@ class CommunityAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     final initial = name.trim().isEmpty ? '?' : name.trim()[0].toUpperCase();
     final color = avatarColorFor('community:$name');
     final fallback = DecoratedBox(
@@ -121,7 +124,7 @@ class CommunityAvatar extends StatelessWidget {
 
     return Semantics(
       image: true,
-      label: 'Community $name',
+      label: l.communityOf(name),
       child: Center(
         widthFactor: 1,
         heightFactor: 1,

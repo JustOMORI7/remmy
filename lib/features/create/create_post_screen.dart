@@ -155,7 +155,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
       builder: (context) => AlertDialog(
         title: Text(l.postPublishedTitle),
         content: Text(
-          'Your post is live in c/${post.community.name}.',
+          l.postLiveIn(post.community.name),
           style: TextStyle(color: context.colors.textSecondary),
         ),
         actions: [
@@ -378,8 +378,8 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                 const SizedBox(height: 8),
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
-                  title: const Text('NSFW'),
-                  subtitle: const Text('Mark this post as sensitive / 18+'),
+                  title: Text(l.nsfwLabel),
+                  subtitle: Text(l.markSensitive),
                   value: _nsfw,
                   onChanged: _submitting
                       ? null
@@ -404,8 +404,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                       SizedBox(width: 9),
                       Expanded(
                         child: Text(
-                          'Posts created here are always marked safe. You can '
-                          'adjust how sensitive content is shown in Settings.',
+                          l.postMarkedSafeNote,
                           style: TextStyle(
                             color: context.colors.textMuted,
                             fontSize: 10.5,
@@ -567,7 +566,7 @@ class _SignedOutPrompt extends StatelessWidget {
             ),
             SizedBox(height: 18),
             Text(
-              'Share something with $host',
+              l.shareSomethingWith(host),
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.titleMedium,
             ),
@@ -801,7 +800,7 @@ class _CommunityPickerSheetState extends State<_CommunityPickerSheet> {
       return EmptyView(
         icon: Icons.groups_2_outlined,
         title: l.noCommunitiesFound,
-        message: 'Try another search term.',
+        message: l.tryAnotherSearch,
       );
     }
     return ListView.builder(

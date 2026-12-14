@@ -959,7 +959,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get autoplayVideosSubtitle =>
-      'Bir gönderi açıldığında videoları otomatik başlat';
+      'Gönderi açıldığında videoları otomatik başlat';
 
   @override
   String get downloadImageAction => 'Görseli indir';
@@ -971,7 +971,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get imageLinkCopied => 'Görsel bağlantısı kopyalandı';
 
   @override
-  String get downloadFailed => 'İndirme başarısız. Bağlantınızı kontrol edin.';
+  String get downloadFailed => 'İndirme başarısız. Bağlantını kontrol et.';
 
   @override
   String get savedToGallery => 'Galerinize kaydedildi';
@@ -1380,7 +1380,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get profilePrivacyNote =>
-      'remmy yalnızca oturum belirtecinizi Android güvenli deposunda saklar. Parolalar asla kaydedilmez ve hassas içerik varsayılan olarak gizlidir (Ayarlar → İçerik\'ten değiştirin).';
+      'remmy yalnızca oturum belirtecini Android güvenli depolamasında saklar. Parolalar asla kaydedilmez ve hassas içerik varsayılan olarak gizlenir (Ayarlar → İçerik bölümünden değiştirilebilir).';
 
   @override
   String get profileKeepBrowsing => 'Anonim gezinmeye devam edebilirsiniz.';
@@ -1678,4 +1678,427 @@ class AppLocalizationsTr extends AppLocalizations {
   String signInToInstance(String instance) {
     return '$instance oturum aç';
   }
+
+  @override
+  String signInWithAccountOn(String host) {
+    return '$host üzerindeki hesabınla oturum aç.';
+  }
+
+  @override
+  String signedInAs(String name) {
+    return '$name olarak oturum açıldı';
+  }
+
+  @override
+  String get systemDefault => 'Sistem';
+
+  @override
+  String connectedToSignIn(String host) {
+    return '$host sunucusuna bağlanıldı. Hesabını kullanmak için oturum aç.';
+  }
+
+  @override
+  String get defaultPostSorting => 'Varsayılan gönderi sıralaması';
+
+  @override
+  String get defaultCommentSorting => 'Varsayılan yorum sıralaması';
+
+  @override
+  String get privacy => 'Gizlilik';
+
+  @override
+  String get privacyTokenBody =>
+      'Oturum belirtecin flutter_secure_storage ile, Android Keystore koruması altında saklanır. Parolan yalnızca oturum açmak için bir kez kullanılır ve asla diske yazılmaz. Uygulamada analiz, telemetri veya reklam SDK\'sı yoktur ve markdown\'a gömülü görselleri asla otomatik yüklemez.';
+
+  @override
+  String get privacyNetworkBody =>
+      'Ağ istekleri yalnızca seçtiğin HTTPS sunucusuna gider.';
+
+  @override
+  String get builtWithBody =>
+      'Flutter ve Lemmy v3 API ile geliştirildi. Gezinme, arama, oy verme, yorum yapma, gönderme, topluluk takibi, kaydedilen gönderiler, özel mesajlar ve yanıtlar ile bahsetmeler için gelen kutusunu destekler.';
+
+  @override
+  String get sensitiveDefaultBody =>
+      'Hassas içerik varsayılan olarak gizlenir; Ayarlar bölümünden bulanıklaştırma veya göstermeyi seçebilirsin. İzleme veya telemetri yok.';
+
+  @override
+  String get cardRoundness => 'Kart köşe yuvarlaklığı';
+
+  @override
+  String get cardSpacing => 'Kart aralığı';
+
+  @override
+  String get communityAvatarsInFeed => 'Akışta topluluk avatarları';
+
+  @override
+  String get showCommunityIconsOnCards =>
+      'Gönderi kartlarında topluluk simgelerini göster';
+
+  @override
+  String get textPreviewsInFeed => 'Akışta metin önizlemeleri';
+
+  @override
+  String get showBodyExcerpts =>
+      'Gönderi başlıklarının altında metin özetlerini göster';
+
+  @override
+  String get shareButtonOnCards => 'Kartlarda paylaş düğmesi';
+
+  @override
+  String get showQuickCopyButton =>
+      'Gönderi altında hızlı bağlantı kopyalama düğmesini göster';
+
+  @override
+  String get navBarLabels => 'Gezinme çubuğu etiketleri';
+
+  @override
+  String get showNavBarLabels =>
+      'Alt çubuk simgelerinin altında metin etiketlerini göster';
+
+  @override
+  String get instantBackgroundNotifications => 'Anlık arka plan bildirimleri';
+
+  @override
+  String get instantBackgroundNotificationsSubtitle =>
+      'Uygulama kapalıyken kontrol etmeye devam et (durum çubuğunda sessiz simge gösterir)';
+
+  @override
+  String get instantCheckInterval => 'Anlık kontrol aralığı';
+
+  @override
+  String get instantCheckIntervalSubtitle =>
+      'Yeni yanıt ve mesajların ne sıklıkla kontrol edileceği';
+
+  @override
+  String everyInterval(String interval) {
+    return 'Her $interval';
+  }
+
+  @override
+  String get fastestUpdates =>
+      'En hızlı güncellemeler, biraz daha fazla pil tüketir';
+
+  @override
+  String get balancedBattery => 'Pil ve hız dengesi';
+
+  @override
+  String get notificationPermissionDenied =>
+      'Bildirim izni reddedildi. Sistem ayarlarından bildirimleri etkinleştir.';
+
+  @override
+  String get testNotificationBody => 'Test bildirimi — her şey çalışıyor.';
+
+  @override
+  String get notificationsChannelName => 'remmy bildirimleri';
+
+  @override
+  String get pollRepliesTitle => 'Yeni yanıtlar';
+
+  @override
+  String get pollRepliesBodyOne => 'Birisi yorumuna yanıt verdi';
+
+  @override
+  String pollRepliesBodyMany(String count) {
+    return '$count yeni yanıtın var';
+  }
+
+  @override
+  String get pollMentionsTitle => 'Yeni bahsetmeler';
+
+  @override
+  String get pollMentionsBodyOne => 'Bir yorumda senden bahsedildi';
+
+  @override
+  String pollMentionsBodyMany(String count) {
+    return '$count yeni bahsetmen var';
+  }
+
+  @override
+  String get pollMessagesTitle => 'Yeni özel mesajlar';
+
+  @override
+  String get pollMessagesBodyOne => 'Yeni bir özel mesajın var';
+
+  @override
+  String pollMessagesBodyMany(String count) {
+    return '$count yeni özel mesajın var';
+  }
+
+  @override
+  String get copyAction => 'Kopyala';
+
+  @override
+  String get undoAction => 'Geri al';
+
+  @override
+  String get reportAction => 'Bildir';
+
+  @override
+  String get reportPost => 'Gönderiyi bildir';
+
+  @override
+  String get reportComment => 'Yorumu bildir';
+
+  @override
+  String get reportReasonHint => 'Bildirme nedenini açıkla…';
+
+  @override
+  String get hidePostAction => 'Gönderiyi gizle';
+
+  @override
+  String get unhidePostAction => 'Gönderiyi tekrar göster';
+
+  @override
+  String get postReported => 'Gönderi bildirildi.';
+
+  @override
+  String get commentReported => 'Yorum bildirildi.';
+
+  @override
+  String get postHiddenMsg => 'Gönderi gizlendi.';
+
+  @override
+  String get postUnhiddenMsg => 'Gönderi tekrar gösterildi.';
+
+  @override
+  String get nextThread => 'Sonraki konu';
+
+  @override
+  String get alsoPostedIn => 'Şurada da paylaşıldı';
+
+  @override
+  String get blockUser => 'Kullanıcıyı engelle';
+
+  @override
+  String blockUserQuestion(String name) {
+    return 'u/$name engellensin mi?';
+  }
+
+  @override
+  String get blockUserBody =>
+      'Bu kullanıcının gönderileri ve yorumları akışlarında gizlenecek.';
+
+  @override
+  String blockedUser(String name) {
+    return 'u/$name engellendi';
+  }
+
+  @override
+  String get blockCommunity => 'Topluluğu engelle';
+
+  @override
+  String get unblockCommunity => 'Topluluk engelini kaldır';
+
+  @override
+  String blockedCommunity(String name) {
+    return 'c/$name engellendi';
+  }
+
+  @override
+  String unblockedCommunity(String name) {
+    return 'c/$name engeli kaldırıldı';
+  }
+
+  @override
+  String postsWithCount(String count) {
+    return 'Gönderiler ($count)';
+  }
+
+  @override
+  String commentsWithCount(String count) {
+    return 'Yorumlar ($count)';
+  }
+
+  @override
+  String onPost(String name) {
+    return 'Konu: $name';
+  }
+
+  @override
+  String get peopleSection => 'Kişiler';
+
+  @override
+  String inCommunity(String name) {
+    return 'c/$name içinde';
+  }
+
+  @override
+  String privateMessagesOn(String host) {
+    return '$host üzerindeki özel mesajlar';
+  }
+
+  @override
+  String inboxOn(String host) {
+    return '$host üzerindeki gelen kutun';
+  }
+
+  @override
+  String get writePrivateMessage => 'Özel mesaj yaz…';
+
+  @override
+  String get deletePrivateMessageQuestion => 'Bu özel mesaj silinsin mi?';
+
+  @override
+  String get inboxDeleteNote =>
+      'Lemmy sunucu tarafında bildirim silme sunmaz. Seçili öğeler bu cihazdan kaldırılacak ve okundu olarak işaretlenecek.';
+
+  @override
+  String get markSensitive => 'Bu gönderiyi hassas / 18+ olarak işaretle';
+
+  @override
+  String get nsfwLabel => 'NSFW';
+
+  @override
+  String get postMarkedSafeNote =>
+      'Burada oluşturulan gönderiler her zaman güvenli olarak işaretlenir. Hassas içeriğin gösterimini ayarlardan değiştirebilirsin.';
+
+  @override
+  String shareSomethingWith(String host) {
+    return '$host ile bir şey paylaş';
+  }
+
+  @override
+  String postLiveIn(String name) {
+    return 'Gönderin c/$name içinde yayında.';
+  }
+
+  @override
+  String get tryAnotherSearch => 'Başka bir arama terimi dene.';
+
+  @override
+  String voteCommentFollowOn(String host) {
+    return '$host üzerinde oy ver, yorum yap ve takip et';
+  }
+
+  @override
+  String get adminBadge => 'YÖNETİCİ';
+
+  @override
+  String get botBadge => 'BOT';
+
+  @override
+  String get pendingBadge => 'BEKLİYOR';
+
+  @override
+  String get videoBadge => 'VİDEO';
+
+  @override
+  String membersWithCount(String count) {
+    return '$count üye';
+  }
+
+  @override
+  String noCommunitiesMatch(String query) {
+    return '“$query” ile eşleşen topluluk yok.';
+  }
+
+  @override
+  String usersCount(String count) {
+    return '$count kullanıcı';
+  }
+
+  @override
+  String communitiesCount(String count) {
+    return '$count topluluk';
+  }
+
+  @override
+  String savedDiscussionsNote(String host) {
+    return 'Kaydedilen tartışmalar $host üzerindeki hesabına bağlıdır.';
+  }
+
+  @override
+  String avatarOf(String name) {
+    return '$name avatarı';
+  }
+
+  @override
+  String communityOf(String name) {
+    return 'Topluluk $name';
+  }
+
+  @override
+  String imageOn(String host) {
+    return '$host üzerindeki görsel';
+  }
+
+  @override
+  String get sortScaled => 'Ölçekli';
+
+  @override
+  String get instanceDescLemmyWorld => 'Genel amaçlı, büyük ve iyi bağlı';
+
+  @override
+  String get instanceDescLemmyZip => 'Genel amaçlı topluluk';
+
+  @override
+  String get instanceDescProgrammingDev => 'Yazılım geliştirme ve teknoloji';
+
+  @override
+  String get instanceDescShItJustWorks => 'Genel amaçlı sunucu';
+
+  @override
+  String get errConnectFirst => 'Önce bir sunucuya bağlan.';
+
+  @override
+  String get errSessionNotAccepted =>
+      'Sunucu yeni oturumu kabul etmedi. Tekrar oturum açmayı dene.';
+
+  @override
+  String get aboutBodyIntro =>
+      'remmy, federated bağlantı toplayıcısı ve tartışma platformu Lemmy için yerel bir Android istemcisidir.';
+
+  @override
+  String minutesShort(String count) {
+    return '$count dk';
+  }
+
+  @override
+  String minutesLong(String count) {
+    return '$count dakika';
+  }
+
+  @override
+  String percentText(String pct) {
+    return '%$pct metin';
+  }
+
+  @override
+  String get sixDigitCode => '6 haneli kod';
+
+  @override
+  String get viewProfile => 'Profili görüntüle';
+
+  @override
+  String downloadFailedCode(String code) {
+    return 'İndirme başarısız ($code)';
+  }
+
+  @override
+  String deleteNotificationsCount(String count) {
+    return '$count bildirim silinsin mi?';
+  }
+
+  @override
+  String sendFirstMessage(String name) {
+    return '@$name kullanıcısına ilk mesajı gönder.';
+  }
+
+  @override
+  String get youLabel => 'Sen';
+
+  @override
+  String get usersLabel => 'kullanıcı';
+
+  @override
+  String get communitiesLabel => 'topluluk';
+
+  @override
+  String postedByLine(String name, String when) {
+    return 'gönderen u/$name · $when';
+  }
+
+  @override
+  String get activeUsersLabel => 'aktif';
 }

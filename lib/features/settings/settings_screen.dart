@@ -69,6 +69,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   Future<void> _switchInstance() async {
+    final l = AppLocalizations.of(context);
     final session = context.read<SessionController>();
     final site = await showDialog<bool>(
       context: context,
@@ -78,7 +79,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            'Connected to ${session.instanceHost}. Sign in to use your account.',
+            l.connectedToSignIn(session.instanceHost),
           ),
         ),
       );
@@ -222,7 +223,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       trailing: site == null
                           ? null
                           : Text(
-                              '${RelativeTime.compactCount(site.counts.users)} users',
+                              l.usersCount(
+                                  RelativeTime.compactCount(site.counts.users)),
                               style: TextStyle(
                                 color: context.colors.textFaint,
                                 fontSize: 10,
@@ -247,7 +249,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       icon: Icons.palette_outlined,
                       title: l.appearance,
                       subtitle:
-                          '${themeLabel(l, settings.themeId)} \u00b7 ${accentLabel(l, settings.accent)} \u00b7 ${(settings.fontScale * 100).round()}% text',
+                          '${themeLabel(l, settings.themeId)} \u00b7 ${accentLabel(l, settings.accent)} \u00b7 ${l.percentText('${(settings.fontScale * 100).round()}')}',
                       onTap: () => _openPage(
                         _AppearanceSettingsPage(
                           session: session,
@@ -260,7 +262,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       icon: Icons.dynamic_feed_outlined,
                       title: l.feedAndContent,
                       subtitle:
-                          '${listingTypeLabel(l, settings.defaultListing)} \u00b7 ${postSortLabel(l, settings.defaultPostSort)} \u00b7 Sensitive: ${nsfwModeLabel(l, settings.nsfwMode)}',
+                          '${listingTypeLabel(l, settings.defaultListing)} \u00b7 ${postSortLabel(l, settings.defaultPostSort)} \u00b7 ${l.sensitiveContentLabel}: ${nsfwModeLabel(l, settings.nsfwMode)}',
                       onTap: () => _openPage(
                         _FeedSettingsPage(
                           session: session,
@@ -287,7 +289,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       icon: Icons.notifications_active_outlined,
                       title: l.notifications,
                       subtitle: settings.notificationsEnabled
-                          ? 'Every ${settings.pollMinutes} min'
+                          ? l.everyInterval(
+                              l.minutesShort('${settings.pollMinutes}'))
                           : l.off,
                       onTap: () => _openPage(
                         _NotificationsSettingsPage(
@@ -390,13 +393,13 @@ String _appVersionOf(BuildContext context) => currentAppVersion;
 String _appVersionLabel(BuildContext context) =>
     'remmy ${_appVersionOf(context)}';
 
-String _languageNameFor(String code) => switch (code) {
+String _languageNameFor(AppLocalizations l, String code) => switch (code) {
       'en' => 'English',
       'fr' => 'Français',
       'de' => 'Deutsch',
       'ja' => '\u65e5\u672c\u8a9e',
       'tr' => 'Türkçe',
-      _ => 'System',
+      _ => l.systemDefault,
     };
 
 Future<void> _pickTheme(
@@ -425,8 +428,8 @@ Future<void> _pickNsfw(BuildContext context, SettingsController settings) {
     title: l.sensitiveContent,
     values: NsfwMode.values,
     selected: settings.nsfwMode,
-    label: (value) => value.label,
-    subtitle: (value) => value.description,
+    label: (value) => nsfwModeLabel(l, value),
+    subtitle: (value) => nsfwModeDescription(l, value),
     onSelected: settings.setNsfwMode,
   );
 }
@@ -439,8 +442,8 @@ Future<void> _pickFeedImages(
     title: l.loadFeedImages,
     values: FeedImageMode.values,
     selected: settings.feedImageMode,
-    label: (value) => value.label,
-    subtitle: (value) => value.description,
+    label: (value) => feedImageModeLabel(l, value),
+    subtitle: (value) => feedImageModeDescription(l, value),
     onSelected: settings.setFeedImageMode,
   );
 }
@@ -460,10 +463,10 @@ Future<void> _pickListing(BuildContext context, SettingsController settings) {
 Future<void> _pickPostSort(BuildContext context, SettingsController settings) {
   return _pickOption<PostSortType>(
     context,
-    title: 'Default post sorting',
+    title: AppLocalizations.of(context).defaultPostSorting,
     values: PostSortType.values,
     selected: settings.defaultPostSort,
-    label: (value) => value.label,
+    label: (value) => postSortLabel(AppLocalizations.of(context), value),
     onSelected: settings.setDefaultPostSort,
   );
 }
@@ -472,10 +475,10 @@ Future<void> _pickCommentSort(
     BuildContext context, SettingsController settings) {
   return _pickOption<CommentSortType>(
     context,
-    title: 'Default comment sorting',
+    title: AppLocalizations.of(context).defaultCommentSorting,
     values: CommentSortType.values,
     selected: settings.defaultCommentSort,
-    label: (value) => value.label,
+    label: (value) => commentSortLabel(AppLocalizations.of(context), value),
     onSelected: settings.setDefaultCommentSort,
   );
 }
@@ -596,14 +599,8 @@ void _showPrivacy(BuildContext context) {
   showDialog<void>(
     context: context,
     builder: (context) => AlertDialog(
-      title: Text('Privacy'),
-      content: Text(
-        'Your session token is stored with flutter_secure_storage, backed by '
-        'the Android Keystore. Your password is used once to sign in and is '
-        'never written to disk. The app has no analytics, telemetry or ad '
-        'SDKs, and never loads images embedded in markdown automatically.\n\n'
-        'Network requests go only to the HTTPS instance you selected.',
-      ),
+      title: Text(l.privacy),
+      content: Text('${l.privacyTokenBody}\n\n${l.privacyNetworkBody}'),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
@@ -621,14 +618,7 @@ void _showAbout(BuildContext context) {
     builder: (context) => AlertDialog(
       title: Text(l.about),
       content: Text(
-        'remmy is a native Android client for Lemmy, the federated link '
-        'aggregator and discussion platform.\n\n'
-        'Built with Flutter and the Lemmy v3 API. It supports browsing, '
-        'searching, voting, commenting, posting, following communities, '
-        'saved posts, private messages and an inbox for replies and '
-        'mentions.\n\n'
-        'Sensitive content is hidden by default; you can choose to blur or '
-        'show it in Settings. No tracking or telemetry.',
+        '${l.aboutBodyIntro}\n\n${l.builtWithBody}\n\n${l.sensitiveDefaultBody}',
       ),
       actions: [
         TextButton(
@@ -1513,7 +1503,7 @@ class _AppearanceSettingsPage extends StatelessWidget {
                     Divider(height: 1),
                     _SliderRow(
                       icon: Icons.rounded_corner_rounded,
-                      title: 'Card roundness',
+                      title: l.cardRoundness,
                       value: '${settings.cardRadius.round()} dp',
                       slider: Slider(
                         value: settings.cardRadius,
@@ -1526,7 +1516,7 @@ class _AppearanceSettingsPage extends StatelessWidget {
                     Divider(height: 1),
                     _SliderRow(
                       icon: Icons.vertical_distribute_rounded,
-                      title: 'Card spacing',
+                      title: l.cardSpacing,
                       value: '${settings.cardSpacing.round()} dp',
                       slider: Slider(
                         value: settings.cardSpacing,
@@ -1539,32 +1529,32 @@ class _AppearanceSettingsPage extends StatelessWidget {
                     Divider(height: 1),
                     _SwitchRow(
                       icon: Icons.account_circle_outlined,
-                      title: 'Community avatars in feed',
-                      subtitle: 'Show community icons on post cards',
+                      title: l.communityAvatarsInFeed,
+                      subtitle: l.showCommunityIconsOnCards,
                       value: settings.showAvatars,
                       onChanged: settings.setShowAvatars,
                     ),
                     Divider(height: 1),
                     _SwitchRow(
                       icon: Icons.notes_rounded,
-                      title: 'Text previews in feed',
-                      subtitle: 'Show body excerpts below post titles',
+                      title: l.textPreviewsInFeed,
+                      subtitle: l.showBodyExcerpts,
                       value: settings.showBodyPreview,
                       onChanged: settings.setShowBodyPreview,
                     ),
                     Divider(height: 1),
                     _SwitchRow(
                       icon: Icons.ios_share_rounded,
-                      title: 'Share button on cards',
-                      subtitle: 'Show quick link-copy button in post footer',
+                      title: l.shareButtonOnCards,
+                      subtitle: l.showQuickCopyButton,
                       value: settings.showShareButton,
                       onChanged: settings.setShowShareButton,
                     ),
                     Divider(height: 1),
                     _SwitchRow(
                       icon: Icons.label_outline_rounded,
-                      title: 'Navigation bar labels',
-                      subtitle: 'Show text labels under bottom bar icons',
+                      title: l.navBarLabels,
+                      subtitle: l.showNavBarLabels,
                       value: settings.showNavLabels,
                       onChanged: settings.setShowNavLabels,
                     ),
@@ -1590,7 +1580,7 @@ class _AppearanceSettingsPage extends StatelessWidget {
                       title: l.language,
                       subtitle: settings.localeCode.isEmpty
                           ? l.systemLanguage
-                          : _languageNameFor(settings.localeCode),
+                          : _languageNameFor(l, settings.localeCode),
                       trailing: _StaticBadge(
                         label: settings.localeCode.isEmpty
                             ? 'AUTO'
@@ -1601,7 +1591,7 @@ class _AppearanceSettingsPage extends StatelessWidget {
                         title: l.language,
                         values: const ['', 'en', 'fr', 'de', 'ja', 'tr'],
                         selected: settings.localeCode,
-                        label: _languageNameFor,
+                        label: (code) => _languageNameFor(l, code),
                         onSelected: settings.setLocaleCode,
                       ),
                     ),
@@ -1701,9 +1691,8 @@ class _FeedSettingsPage extends StatelessWidget {
                     Divider(height: 1),
                     _SwitchRow(
                       icon: Icons.play_circle_outline_rounded,
-                      title: 'Autoplay videos',
-                      subtitle:
-                          'Start videos automatically when opening a post',
+                      title: l.autoplayVideos,
+                      subtitle: l.autoplayVideosSubtitle,
                       value: settings.videoAutoplay,
                       onChanged: settings.setVideoAutoplay,
                     ),
@@ -1952,14 +1941,17 @@ class _NotificationsSettingsPage extends StatelessWidget {
                       trailing: _StaticBadge(
                         label: settings.pollMinutes == 0
                             ? l.off
-                            : 'Every ${settings.pollMinutes} min',
+                            : l.everyInterval(
+                                l.minutesShort('${settings.pollMinutes}')),
                       ),
                       onTap: () => _pickOption<int>(
                         context,
                         title: l.backgroundCheckInterval,
                         values: const [0, 15, 30, 60],
                         selected: settings.pollMinutes,
-                        label: (v) => v == 0 ? l.off : 'Every $v minutes',
+                        label: (v) => v == 0
+                            ? l.off
+                            : l.everyInterval(l.minutesLong('$v')),
                         subtitle: (v) =>
                             v == 0 ? l.onlyWhileOpen : l.androidMin15,
                         onSelected: settings.setPollMinutes,
@@ -1968,9 +1960,8 @@ class _NotificationsSettingsPage extends StatelessWidget {
                     Divider(height: 1),
                     _SwitchRow(
                       icon: Icons.bolt_rounded,
-                      title: 'Instant background notifications',
-                      subtitle:
-                          'Keep checking while app is closed (shows quiet status bar icon)',
+                      title: l.instantBackgroundNotifications,
+                      subtitle: l.instantBackgroundNotificationsSubtitle,
                       value: settings.liveNotificationsEnabled,
                       onChanged: (value) async {
                         if (value && !settings.notificationsEnabled) {
@@ -1983,9 +1974,8 @@ class _NotificationsSettingsPage extends StatelessWidget {
                       Divider(height: 1),
                       _SettingRow(
                         icon: Icons.timer_outlined,
-                        title: 'Instant check interval',
-                        subtitle:
-                            'How often to check for new replies and messages',
+                        title: l.instantCheckInterval,
+                        subtitle: l.instantCheckIntervalSubtitle,
                         trailing: _StaticBadge(
                           label: _formatInterval(
                             settings.liveNotificationIntervalSeconds,
@@ -1993,13 +1983,12 @@ class _NotificationsSettingsPage extends StatelessWidget {
                         ),
                         onTap: () => _pickOption<int>(
                           context,
-                          title: 'Instant check interval',
+                          title: l.instantCheckInterval,
                           values: const [15, 30, 60, 120, 300],
                           selected: settings.liveNotificationIntervalSeconds,
-                          label: (v) => 'Every ${_formatInterval(v)}',
-                          subtitle: (v) => v <= 30
-                              ? 'Fastest updates, uses slightly more battery'
-                              : 'Balanced battery and speed',
+                          label: (v) => l.everyInterval(_formatInterval(v)),
+                          subtitle: (v) =>
+                              v <= 30 ? l.fastestUpdates : l.balancedBattery,
                           onSelected:
                               settings.setLiveNotificationIntervalSeconds,
                         ),
@@ -2038,9 +2027,9 @@ class _NotificationsSettingsPage extends StatelessWidget {
                         if (!context.mounted) return;
                         if (!ok) {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
+                            SnackBar(
                               content: Text(
-                                'Notification permission denied. Enable notifications in system settings.',
+                                l.notificationPermissionDenied,
                               ),
                             ),
                           );

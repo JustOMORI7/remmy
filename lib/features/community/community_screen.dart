@@ -220,6 +220,7 @@ class _CommunityScreenState extends State<CommunityScreen> {
   }
 
   Future<void> _toggleBlockCommunity(CommunityView view) async {
+    final l = AppLocalizations.of(context);
     final session = context.read<SessionController>();
     if (!session.isAuthenticated) return;
     final nextBlock = !view.blocked;
@@ -235,8 +236,8 @@ class _CommunityScreenState extends State<CommunityScreen> {
         SnackBar(
           content: Text(
             blocked
-                ? 'Blocked c/${view.community.name}'
-                : 'Unblocked c/${view.community.name}',
+                ? l.blockedCommunity(view.community.name)
+                : l.unblockedCommunity(view.community.name),
           ),
         ),
       );
@@ -310,7 +311,7 @@ class _CommunityScreenState extends State<CommunityScreen> {
                 PopupMenuItem(
                   value: 'block',
                   child: Text(
-                    community.blocked ? 'Unblock community' : 'Block community',
+                    community.blocked ? l.unblockCommunity : l.blockCommunity,
                   ),
                 ),
               ],
@@ -342,9 +343,7 @@ class _CommunityScreenState extends State<CommunityScreen> {
       return EmptyView(
         icon: Icons.visibility_off_outlined,
         title: l.communityHiddenTitle,
-        message:
-            'This is a sensitive community. Change how sensitive content is '
-            'shown in Settings → Content.',
+        message: l.communityHiddenSensitive,
       );
     }
 
@@ -468,7 +467,7 @@ class _CommunityScreenState extends State<CommunityScreen> {
 
     if (sensitive && policy.blursSensitive) {
       return SensitiveReveal(
-        label: 'Sensitive community',
+        label: l.sensitiveContentLabel,
         borderRadius: 0,
         child: content,
       );
@@ -822,7 +821,7 @@ class _CommunityHeaderState extends State<_CommunityHeader> {
                 value: RelativeTime.compactCount(
                   community.counts.usersActiveMonth,
                 ),
-                label: 'active',
+                label: l.activeUsersLabel,
               ),
             ],
           ),

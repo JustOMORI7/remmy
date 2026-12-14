@@ -265,14 +265,15 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
   }
 
   Future<void> _toggleBlockUser(Person person) async {
+    final l = AppLocalizations.of(context);
     final session = context.read<SessionController>();
     if (!session.isAuthenticated) return;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text('Block u/${person.name}?'),
-        content: const Text(
-          'Posts and comments from this user will be hidden from your feeds.',
+        title: Text(l.blockUserQuestion(person.name)),
+        content: Text(
+          l.blockUserBody,
         ),
         actions: [
           TextButton(
@@ -281,7 +282,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Block'),
+            child: Text(l.blockUser),
           ),
         ],
       ),
@@ -291,7 +292,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
       await context.read<LemmyRepository>().blockPerson(person.id, true);
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Blocked u/${person.name}')),
+        SnackBar(content: Text(l.blockedUser(person.name))),
       );
       Navigator.of(context).maybePop();
     } on Object catch (error) {
@@ -329,10 +330,10 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
               onSelected: (value) {
                 if (value == 'block') _toggleBlockUser(person);
               },
-              itemBuilder: (context) => const [
+              itemBuilder: (context) => [
                 PopupMenuItem(
                   value: 'block',
-                  child: Text('Block user'),
+                  child: Text(l.blockUser),
                 ),
               ],
             ),
@@ -682,11 +683,11 @@ class _UserHeader extends StatelessWidget {
                         ),
                         if (person.isBot) ...[
                           const SizedBox(width: 6),
-                          const _PersonBadge(label: 'BOT'),
+                          _PersonBadge(label: l.botBadge),
                         ],
                         if (isAdmin) ...[
                           const SizedBox(width: 6),
-                          const _PersonBadge(label: 'ADMIN', accent: true),
+                          _PersonBadge(label: l.adminBadge, accent: true),
                         ],
                       ],
                     ),
@@ -703,7 +704,8 @@ class _UserHeader extends StatelessWidget {
                     if (person.published != null) ...[
                       const SizedBox(height: 4),
                       Text(
-                        'Joined ${RelativeTime.longLocalized(l, person.published)}',
+                        l.joinedAgo(
+                            RelativeTime.longLocalized(l, person.published)),
                         style: TextStyle(
                           color: context.colors.textFaint,
                           fontSize: 10.5,
@@ -851,6 +853,7 @@ class _TabSwitcher extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     return Container(
       padding: const EdgeInsets.all(3),
       decoration: BoxDecoration(
@@ -861,12 +864,12 @@ class _TabSwitcher extends StatelessWidget {
       child: Row(
         children: [
           _TabButton(
-            label: 'Posts ($postCount)',
+            label: l.postsWithCount('$postCount'),
             selected: selected == 0,
             onTap: () => onChanged(0),
           ),
           _TabButton(
-            label: 'Comments ($commentCount)',
+            label: l.commentsWithCount('$commentCount'),
             selected: selected == 1,
             onTap: () => onChanged(1),
           ),
@@ -929,6 +932,7 @@ class _UserCommentTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     return InkWell(
       onTap: onTap,
       child: Column(
@@ -1003,7 +1007,7 @@ class _UserCommentTile extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'On: ${view.post.name}',
+                  l.onPost(view.post.name),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(

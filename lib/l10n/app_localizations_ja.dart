@@ -1338,7 +1338,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get profilePrivacyNote =>
-      'remmyはAndroidの安全なストレージにセッショントークンのみを保存します。パスワードが保存されることは決してなく、センシティブなコンテンツはデフォルトで非表示です（設定 → コンテンツで変更可能）。';
+      'remmy は Android の安全なストレージにセッショントークンのみを保存します。パスワードは保存されず、センシティブなコンテンツはデフォルトで非表示です（設定 → コンテンツで変更可能）。';
 
   @override
   String get profileKeepBrowsing => '匿名で閲覧し続けることができます。';
@@ -1630,4 +1630,419 @@ class AppLocalizationsJa extends AppLocalizations {
   String signInToInstance(String instance) {
     return '$instanceにサインイン';
   }
+
+  @override
+  String signInWithAccountOn(String host) {
+    return '$host のアカウントでサインインします。';
+  }
+
+  @override
+  String signedInAs(String name) {
+    return '$name としてサインインしました';
+  }
+
+  @override
+  String get systemDefault => 'システム';
+
+  @override
+  String connectedToSignIn(String host) {
+    return '$host に接続しました。アカウントを使うにはサインインしてください。';
+  }
+
+  @override
+  String get defaultPostSorting => '投稿のデフォルトの並び替え';
+
+  @override
+  String get defaultCommentSorting => 'コメントのデフォルトの並び替え';
+
+  @override
+  String get privacy => 'プライバシー';
+
+  @override
+  String get privacyTokenBody =>
+      'セッショントークンは Android Keystore に守られた flutter_secure_storage に保存されます。パスワードはサインイン時に一度だけ使われ、ディスクに書き込まれることはありません。このアプリには解析、テレメトリ、広告 SDK はなく、Markdown に埋め込まれた画像を自動で読み込むこともありません。';
+
+  @override
+  String get privacyNetworkBody => 'ネットワークリクエストは選択した HTTPS インスタンスへのみ送信されます。';
+
+  @override
+  String get builtWithBody =>
+      'Flutter と Lemmy v3 API で構築されています。閲覧、検索、投票、コメント、投稿、コミュニティのフォロー、保存した投稿、プライベートメッセージ、返信とメンションの受信箱に対応しています。';
+
+  @override
+  String get sensitiveDefaultBody =>
+      'センシティブなコンテンツはデフォルトで非表示です。設定でぼかすか表示するか選べます。トラッキングやテレメトリはありません。';
+
+  @override
+  String get cardRoundness => 'カードの角丸';
+
+  @override
+  String get cardSpacing => 'カードの間隔';
+
+  @override
+  String get communityAvatarsInFeed => 'フィード内のコミュニティアバター';
+
+  @override
+  String get showCommunityIconsOnCards => '投稿カードにコミュニティアイコンを表示';
+
+  @override
+  String get textPreviewsInFeed => 'フィード内のテキストプレビュー';
+
+  @override
+  String get showBodyExcerpts => '投稿タイトルの下に本文の抜粋を表示';
+
+  @override
+  String get shareButtonOnCards => 'カードの共有ボタン';
+
+  @override
+  String get showQuickCopyButton => '投稿フッターにリンクコピーボタンを表示';
+
+  @override
+  String get navBarLabels => 'ナビゲーションバーのラベル';
+
+  @override
+  String get showNavBarLabels => '下部バーのアイコンの下にテキストラベルを表示';
+
+  @override
+  String get instantBackgroundNotifications => '即時のバックグラウンド通知';
+
+  @override
+  String get instantBackgroundNotificationsSubtitle =>
+      'アプリが閉じている間も確認を続けます（ステータスバーに控えめなアイコンを表示）';
+
+  @override
+  String get instantCheckInterval => '即時確認の間隔';
+
+  @override
+  String get instantCheckIntervalSubtitle => '新しい返信とメッセージをどのくらいの頻度で確認するか';
+
+  @override
+  String everyInterval(String interval) {
+    return '$intervalごと';
+  }
+
+  @override
+  String get fastestUpdates => '最も速い更新、バッテリーをやや多く消費';
+
+  @override
+  String get balancedBattery => 'バッテリーと速度のバランス';
+
+  @override
+  String get notificationPermissionDenied =>
+      '通知の許可が拒否されました。システム設定で通知を有効にしてください。';
+
+  @override
+  String get testNotificationBody => 'テスト通知 — 正常に動作しています。';
+
+  @override
+  String get notificationsChannelName => 'remmy の通知';
+
+  @override
+  String get pollRepliesTitle => '新しい返信';
+
+  @override
+  String get pollRepliesBodyOne => '誰かがコメントに返信しました';
+
+  @override
+  String pollRepliesBodyMany(String count) {
+    return '新しい返信が $count 件あります';
+  }
+
+  @override
+  String get pollMentionsTitle => '新しいメンション';
+
+  @override
+  String get pollMentionsBodyOne => 'コメントでメンションされました';
+
+  @override
+  String pollMentionsBodyMany(String count) {
+    return '新しいメンションが $count 件あります';
+  }
+
+  @override
+  String get pollMessagesTitle => '新しいプライベートメッセージ';
+
+  @override
+  String get pollMessagesBodyOne => '新しいプライベートメッセージがあります';
+
+  @override
+  String pollMessagesBodyMany(String count) {
+    return '新しいプライベートメッセージが $count 件あります';
+  }
+
+  @override
+  String get copyAction => 'コピー';
+
+  @override
+  String get undoAction => '元に戻す';
+
+  @override
+  String get reportAction => '報告';
+
+  @override
+  String get reportPost => '投稿を報告';
+
+  @override
+  String get reportComment => 'コメントを報告';
+
+  @override
+  String get reportReasonHint => '報告の理由を入力…';
+
+  @override
+  String get hidePostAction => '投稿を非表示';
+
+  @override
+  String get unhidePostAction => '投稿を再表示';
+
+  @override
+  String get postReported => '投稿を報告しました。';
+
+  @override
+  String get commentReported => 'コメントを報告しました。';
+
+  @override
+  String get postHiddenMsg => '投稿を非表示にしました。';
+
+  @override
+  String get postUnhiddenMsg => '投稿を再表示しました。';
+
+  @override
+  String get nextThread => '次のスレッド';
+
+  @override
+  String get alsoPostedIn => 'にも投稿されています';
+
+  @override
+  String get blockUser => 'ユーザーをブロック';
+
+  @override
+  String blockUserQuestion(String name) {
+    return 'u/$name をブロックしますか？';
+  }
+
+  @override
+  String get blockUserBody => 'このユーザーの投稿とコメントはフィードに表示されません。';
+
+  @override
+  String blockedUser(String name) {
+    return 'u/$name をブロックしました';
+  }
+
+  @override
+  String get blockCommunity => 'コミュニティをブロック';
+
+  @override
+  String get unblockCommunity => 'コミュニティのブロックを解除';
+
+  @override
+  String blockedCommunity(String name) {
+    return 'c/$name をブロックしました';
+  }
+
+  @override
+  String unblockedCommunity(String name) {
+    return 'c/$name のブロックを解除しました';
+  }
+
+  @override
+  String postsWithCount(String count) {
+    return '投稿 ($count)';
+  }
+
+  @override
+  String commentsWithCount(String count) {
+    return 'コメント ($count)';
+  }
+
+  @override
+  String onPost(String name) {
+    return '対象: $name';
+  }
+
+  @override
+  String get peopleSection => 'ユーザー';
+
+  @override
+  String inCommunity(String name) {
+    return '（c/$name 内）';
+  }
+
+  @override
+  String privateMessagesOn(String host) {
+    return '$host のプライベートメッセージ';
+  }
+
+  @override
+  String inboxOn(String host) {
+    return '$host の受信箱';
+  }
+
+  @override
+  String get writePrivateMessage => 'プライベートメッセージを入力…';
+
+  @override
+  String get deletePrivateMessageQuestion => 'このプライベートメッセージを削除しますか？';
+
+  @override
+  String get inboxDeleteNote =>
+      'Lemmy はサーバー側での通知削除に対応していません。選択した項目はこのデバイスから削除され、既読としてマークされます。';
+
+  @override
+  String get markSensitive => 'この投稿をセンシティブ / 18+ としてマーク';
+
+  @override
+  String get nsfwLabel => 'NSFW';
+
+  @override
+  String get postMarkedSafeNote =>
+      'ここで作成した投稿は常に安全としてマークされます。センシティブなコンテンツの表示は設定で調整できます。';
+
+  @override
+  String shareSomethingWith(String host) {
+    return '$host に何かを共有';
+  }
+
+  @override
+  String postLiveIn(String name) {
+    return '投稿が c/$name に公開されました。';
+  }
+
+  @override
+  String get tryAnotherSearch => '別の検索語をお試しください。';
+
+  @override
+  String voteCommentFollowOn(String host) {
+    return '$host で投票・コメント・フォロー';
+  }
+
+  @override
+  String get adminBadge => '管理者';
+
+  @override
+  String get botBadge => 'BOT';
+
+  @override
+  String get pendingBadge => '保留中';
+
+  @override
+  String get videoBadge => '動画';
+
+  @override
+  String membersWithCount(String count) {
+    return 'メンバー $count 人';
+  }
+
+  @override
+  String noCommunitiesMatch(String query) {
+    return '「$query」に一致するコミュニティはありません。';
+  }
+
+  @override
+  String usersCount(String count) {
+    return 'ユーザー $count 人';
+  }
+
+  @override
+  String communitiesCount(String count) {
+    return 'コミュニティ $count 件';
+  }
+
+  @override
+  String savedDiscussionsNote(String host) {
+    return '保存したディスカッションは $host のアカウントに紐付けられています。';
+  }
+
+  @override
+  String avatarOf(String name) {
+    return '$name のアバター';
+  }
+
+  @override
+  String communityOf(String name) {
+    return 'コミュニティ $name';
+  }
+
+  @override
+  String imageOn(String host) {
+    return '$host の画像';
+  }
+
+  @override
+  String get sortScaled => 'スケーリング';
+
+  @override
+  String get instanceDescLemmyWorld => '汎用、大規模で連合が活発';
+
+  @override
+  String get instanceDescLemmyZip => '汎用コミュニティ';
+
+  @override
+  String get instanceDescProgrammingDev => 'ソフトウェア開発とテクノロジー';
+
+  @override
+  String get instanceDescShItJustWorks => '汎用インスタンス';
+
+  @override
+  String get errConnectFirst => 'まずインスタンスに接続してください。';
+
+  @override
+  String get errSessionNotAccepted =>
+      'インスタンスが新しいセッションを受け付けませんでした。再度サインインしてお試しください。';
+
+  @override
+  String get aboutBodyIntro =>
+      'remmy は、フェデレーション対応のリンクアグリゲーター兼ディスカッションプラットフォームである Lemmy 向けのネイティブ Android クライアントです。';
+
+  @override
+  String minutesShort(String count) {
+    return '$count分';
+  }
+
+  @override
+  String minutesLong(String count) {
+    return '$count分';
+  }
+
+  @override
+  String percentText(String pct) {
+    return '$pct% テキスト';
+  }
+
+  @override
+  String get sixDigitCode => '6桁コード';
+
+  @override
+  String get viewProfile => 'プロフィールを表示';
+
+  @override
+  String downloadFailedCode(String code) {
+    return 'ダウンロードに失敗しました ($code)';
+  }
+
+  @override
+  String deleteNotificationsCount(String count) {
+    return '$count 件の通知を削除しますか？';
+  }
+
+  @override
+  String sendFirstMessage(String name) {
+    return '@$name に最初のメッセージを送信';
+  }
+
+  @override
+  String get youLabel => 'あなた';
+
+  @override
+  String get usersLabel => 'ユーザー';
+
+  @override
+  String get communitiesLabel => 'コミュニティ';
+
+  @override
+  String postedByLine(String name, String when) {
+    return 'u/$name が投稿 · $when';
+  }
+
+  @override
+  String get activeUsersLabel => 'アクティブ';
 }

@@ -1673,4 +1673,427 @@ class AppLocalizationsEn extends AppLocalizations {
   String signInToInstance(String instance) {
     return 'Sign in to $instance';
   }
+
+  @override
+  String signInWithAccountOn(String host) {
+    return 'Sign in with your account on $host.';
+  }
+
+  @override
+  String signedInAs(String name) {
+    return 'Signed in as $name';
+  }
+
+  @override
+  String get systemDefault => 'System';
+
+  @override
+  String connectedToSignIn(String host) {
+    return 'Connected to $host. Sign in to use your account.';
+  }
+
+  @override
+  String get defaultPostSorting => 'Default post sorting';
+
+  @override
+  String get defaultCommentSorting => 'Default comment sorting';
+
+  @override
+  String get privacy => 'Privacy';
+
+  @override
+  String get privacyTokenBody =>
+      'Your session token is stored with flutter_secure_storage, backed by the Android Keystore. Your password is used once to sign in and is never written to disk. The app has no analytics, telemetry or ad SDKs, and never loads images embedded in markdown automatically.';
+
+  @override
+  String get privacyNetworkBody =>
+      'Network requests go only to the HTTPS instance you selected.';
+
+  @override
+  String get builtWithBody =>
+      'Built with Flutter and the Lemmy v3 API. It supports browsing, searching, voting, commenting, posting, following communities, saved posts, private messages and an inbox for replies and mentions.';
+
+  @override
+  String get sensitiveDefaultBody =>
+      'Sensitive content is hidden by default; you can choose to blur or show it in Settings. No tracking or telemetry.';
+
+  @override
+  String get cardRoundness => 'Card roundness';
+
+  @override
+  String get cardSpacing => 'Card spacing';
+
+  @override
+  String get communityAvatarsInFeed => 'Community avatars in feed';
+
+  @override
+  String get showCommunityIconsOnCards => 'Show community icons on post cards';
+
+  @override
+  String get textPreviewsInFeed => 'Text previews in feed';
+
+  @override
+  String get showBodyExcerpts => 'Show body excerpts below post titles';
+
+  @override
+  String get shareButtonOnCards => 'Share button on cards';
+
+  @override
+  String get showQuickCopyButton =>
+      'Show quick link-copy button in post footer';
+
+  @override
+  String get navBarLabels => 'Navigation bar labels';
+
+  @override
+  String get showNavBarLabels => 'Show text labels under bottom bar icons';
+
+  @override
+  String get instantBackgroundNotifications =>
+      'Instant background notifications';
+
+  @override
+  String get instantBackgroundNotificationsSubtitle =>
+      'Keep checking while app is closed (shows quiet status bar icon)';
+
+  @override
+  String get instantCheckInterval => 'Instant check interval';
+
+  @override
+  String get instantCheckIntervalSubtitle =>
+      'How often to check for new replies and messages';
+
+  @override
+  String everyInterval(String interval) {
+    return 'Every $interval';
+  }
+
+  @override
+  String get fastestUpdates => 'Fastest updates, uses slightly more battery';
+
+  @override
+  String get balancedBattery => 'Balanced battery and speed';
+
+  @override
+  String get notificationPermissionDenied =>
+      'Notification permission denied. Enable notifications in system settings.';
+
+  @override
+  String get testNotificationBody =>
+      'Test notification — everything is working.';
+
+  @override
+  String get notificationsChannelName => 'remmy notifications';
+
+  @override
+  String get pollRepliesTitle => 'New replies';
+
+  @override
+  String get pollRepliesBodyOne => 'Someone replied to your comment';
+
+  @override
+  String pollRepliesBodyMany(String count) {
+    return 'You have $count new replies';
+  }
+
+  @override
+  String get pollMentionsTitle => 'New mentions';
+
+  @override
+  String get pollMentionsBodyOne => 'You were mentioned in a comment';
+
+  @override
+  String pollMentionsBodyMany(String count) {
+    return 'You have $count new mentions';
+  }
+
+  @override
+  String get pollMessagesTitle => 'New private messages';
+
+  @override
+  String get pollMessagesBodyOne => 'You have a new private message';
+
+  @override
+  String pollMessagesBodyMany(String count) {
+    return 'You have $count new private messages';
+  }
+
+  @override
+  String get copyAction => 'Copy';
+
+  @override
+  String get undoAction => 'Undo';
+
+  @override
+  String get reportAction => 'Report';
+
+  @override
+  String get reportPost => 'Report post';
+
+  @override
+  String get reportComment => 'Report comment';
+
+  @override
+  String get reportReasonHint => 'Describe the reason for reporting…';
+
+  @override
+  String get hidePostAction => 'Hide post';
+
+  @override
+  String get unhidePostAction => 'Unhide post';
+
+  @override
+  String get postReported => 'Post reported.';
+
+  @override
+  String get commentReported => 'Comment reported.';
+
+  @override
+  String get postHiddenMsg => 'Post hidden.';
+
+  @override
+  String get postUnhiddenMsg => 'Post unhidden.';
+
+  @override
+  String get nextThread => 'Next thread';
+
+  @override
+  String get alsoPostedIn => 'Also posted in';
+
+  @override
+  String get blockUser => 'Block user';
+
+  @override
+  String blockUserQuestion(String name) {
+    return 'Block u/$name?';
+  }
+
+  @override
+  String get blockUserBody =>
+      'Posts and comments from this user will be hidden from your feeds.';
+
+  @override
+  String blockedUser(String name) {
+    return 'Blocked u/$name';
+  }
+
+  @override
+  String get blockCommunity => 'Block community';
+
+  @override
+  String get unblockCommunity => 'Unblock community';
+
+  @override
+  String blockedCommunity(String name) {
+    return 'Blocked c/$name';
+  }
+
+  @override
+  String unblockedCommunity(String name) {
+    return 'Unblocked c/$name';
+  }
+
+  @override
+  String postsWithCount(String count) {
+    return 'Posts ($count)';
+  }
+
+  @override
+  String commentsWithCount(String count) {
+    return 'Comments ($count)';
+  }
+
+  @override
+  String onPost(String name) {
+    return 'On: $name';
+  }
+
+  @override
+  String get peopleSection => 'People';
+
+  @override
+  String inCommunity(String name) {
+    return 'in c/$name';
+  }
+
+  @override
+  String privateMessagesOn(String host) {
+    return 'Private messages on $host';
+  }
+
+  @override
+  String inboxOn(String host) {
+    return 'Your inbox on $host';
+  }
+
+  @override
+  String get writePrivateMessage => 'Write a private message…';
+
+  @override
+  String get deletePrivateMessageQuestion => 'Delete this private message?';
+
+  @override
+  String get inboxDeleteNote =>
+      'Lemmy does not offer server-side notification deletion. Selected items will be removed from this device and marked as read.';
+
+  @override
+  String get markSensitive => 'Mark this post as sensitive / 18+';
+
+  @override
+  String get nsfwLabel => 'NSFW';
+
+  @override
+  String get postMarkedSafeNote =>
+      'Posts created here are always marked safe. You can adjust how sensitive content is shown in Settings.';
+
+  @override
+  String shareSomethingWith(String host) {
+    return 'Share something with $host';
+  }
+
+  @override
+  String postLiveIn(String name) {
+    return 'Your post is live in c/$name.';
+  }
+
+  @override
+  String get tryAnotherSearch => 'Try another search term.';
+
+  @override
+  String voteCommentFollowOn(String host) {
+    return 'Vote, comment and follow on $host';
+  }
+
+  @override
+  String get adminBadge => 'ADMIN';
+
+  @override
+  String get botBadge => 'BOT';
+
+  @override
+  String get pendingBadge => 'PENDING';
+
+  @override
+  String get videoBadge => 'VIDEO';
+
+  @override
+  String membersWithCount(String count) {
+    return '$count members';
+  }
+
+  @override
+  String noCommunitiesMatch(String query) {
+    return 'No communities match \"$query\".';
+  }
+
+  @override
+  String usersCount(String count) {
+    return '$count users';
+  }
+
+  @override
+  String communitiesCount(String count) {
+    return '$count communities';
+  }
+
+  @override
+  String savedDiscussionsNote(String host) {
+    return 'Saved discussions are linked to your account on $host.';
+  }
+
+  @override
+  String avatarOf(String name) {
+    return 'Avatar of $name';
+  }
+
+  @override
+  String communityOf(String name) {
+    return 'Community $name';
+  }
+
+  @override
+  String imageOn(String host) {
+    return 'Image on $host';
+  }
+
+  @override
+  String get sortScaled => 'Scaled';
+
+  @override
+  String get instanceDescLemmyWorld =>
+      'General-purpose, large and well federated';
+
+  @override
+  String get instanceDescLemmyZip => 'General-purpose community';
+
+  @override
+  String get instanceDescProgrammingDev =>
+      'Software development and technology';
+
+  @override
+  String get instanceDescShItJustWorks => 'General-purpose instance';
+
+  @override
+  String get errConnectFirst => 'Connect to an instance first.';
+
+  @override
+  String get errSessionNotAccepted =>
+      'The instance did not accept the new session. Try signing in again.';
+
+  @override
+  String get aboutBodyIntro =>
+      'remmy is a native Android client for Lemmy, the federated link aggregator and discussion platform.';
+
+  @override
+  String minutesShort(String count) {
+    return '$count min';
+  }
+
+  @override
+  String minutesLong(String count) {
+    return '$count minutes';
+  }
+
+  @override
+  String percentText(String pct) {
+    return '$pct% text';
+  }
+
+  @override
+  String get sixDigitCode => '6-digit code';
+
+  @override
+  String get viewProfile => 'View profile';
+
+  @override
+  String downloadFailedCode(String code) {
+    return 'Download failed ($code)';
+  }
+
+  @override
+  String deleteNotificationsCount(String count) {
+    return 'Delete $count notifications?';
+  }
+
+  @override
+  String sendFirstMessage(String name) {
+    return 'Send @$name the first message.';
+  }
+
+  @override
+  String get youLabel => 'You';
+
+  @override
+  String get usersLabel => 'users';
+
+  @override
+  String get communitiesLabel => 'communities';
+
+  @override
+  String postedByLine(String name, String when) {
+    return 'posted by u/$name · $when';
+  }
+
+  @override
+  String get activeUsersLabel => 'active';
 }

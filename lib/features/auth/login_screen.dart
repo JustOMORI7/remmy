@@ -80,8 +80,12 @@ class _LoginScreenState extends State<LoginScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-            content: Text(
-                'Signed in as ${session.myUser?.person.name ?? _usernameController.text.trim()}')),
+          content: Text(
+            AppLocalizations.of(context).signedInAs(
+              session.myUser?.person.name ?? _usernameController.text.trim(),
+            ),
+          ),
+        ),
       );
       Navigator.pop(context, true);
     } on Object catch (error) {
@@ -124,7 +128,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   Text(
                     widget.isAddAccount
                         ? l.instanceForAccount
-                        : 'Sign in with your account on $host.',
+                        : l.signInWithAccountOn(host),
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           color: context.colors.textMuted,
                         ),
@@ -227,7 +231,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       autofillHints: const [AutofillHints.oneTimeCode],
                       decoration: InputDecoration(
                         labelText: l.twoFactorCode,
-                        hintText: '6-digit code',
+                        hintText: l.sixDigitCode,
                         prefixIcon: Icon(Icons.shield_outlined, size: 20),
                       ),
                       onFieldSubmitted: (_) => _submit(),

@@ -312,11 +312,11 @@
   "fullscreenAction": "Vollbild",
   "videoUnavailable": "Video nicht verfügbar",
   "autoplayVideos": "Videos automatisch abspielen",
-  "autoplayVideosSubtitle": "Videos beim Öffnen eines Beitrags automatisch starten",
+  "autoplayVideosSubtitle": "Videos beim Öffnen automatisch starten",
   "downloadImageAction": "Bild herunterladen",
   "copyImageLink": "Bildlink kopieren",
   "imageLinkCopied": "Bildlink kopiert",
-  "downloadFailed": "Download fehlgeschlagen. Bitte Verbindung prüfen.",
+  "downloadFailed": "Download fehlgeschlagen. Prüfe deine Verbindung.",
   "savedToGallery": "In deiner Galerie gespeichert",
   "savedToPath": "Gespeichert unter {path}",
   "imageTitle": "Bild",
@@ -439,7 +439,7 @@
   "profileSavedSubtitle": "Beiträge und Diskussionen für später gespeichert",
   "profileInstancePrivacy": "Instanz, Konto und Datenschutz",
   "profileRefresh": "Profil aktualisieren",
-  "profilePrivacyNote": "remmy speichert nur dein Sitzungstoken im sicheren Android-Speicher. Passwörter werden nie gespeichert und sensible Inhalte sind standardmäßig ausgeblendet (in Einstellungen → Inhalte änderbar).",
+  "profilePrivacyNote": "remmy speichert nur dein Sitzungstoken im sicheren Android-Speicher. Passwörter werden nie gespeichert, und sensible Inhalte sind standardmäßig versteckt (änderbar in Einstellungen → Inhalte).",
   "profileKeepBrowsing": "Du kannst anonym weiter stöbern.",
   "savedEmptyTitle": "Keine gespeicherten Beiträge",
   "savedEmptyBody": "Tippe auf das Lesezeichen eines Beitrags, um ihn hier zu behalten.",
@@ -693,5 +693,365 @@
         "type": "String"
       }
     }
-  }
+  },
+  "signInWithAccountOn": "Melde dich mit deinem Konto bei {host} an.",
+  "signedInAs": "Angemeldet als {name}",
+  "systemDefault": "System",
+  "connectedToSignIn": "Verbunden mit {host}. Melde dich an, um dein Konto zu nutzen.",
+  "defaultPostSorting": "Standard-Sortierung der Beiträge",
+  "defaultCommentSorting": "Standard-Sortierung der Kommentare",
+  "privacy": "Datenschutz",
+  "privacyTokenBody": "Dein Sitzungstoken wird mit flutter_secure_storage gespeichert, gesichert durch den Android-Keystore. Dein Passwort wird einmal zum Anmelden verwendet und nie auf die Festplatte geschrieben. Die App hat keine Analytics-, Telemetrie- oder Werbe-SDKs und lädt in Markdown eingebettete Bilder nie automatisch.",
+  "privacyNetworkBody": "Netzwerkanfragen gehen nur an die von dir gewählte HTTPS-Instanz.",
+  "builtWithBody": "Gebaut mit Flutter und der Lemmy-v3-API. Unterstützt Stöbern, Suchen, Abstimmen, Kommentieren, Posten, Community-Folgen, gespeicherte Beiträge, private Nachrichten und einen Posteingang für Antworten und Erwähnungen.",
+  "sensitiveDefaultBody": "Sensible Inhalte sind standardmäßig versteckt; du kannst sie in den Einstellungen verwischen oder anzeigen. Kein Tracking oder Telemetrie.",
+  "cardRoundness": "Karten-Eckenradius",
+  "cardSpacing": "Kartenabstand",
+  "communityAvatarsInFeed": "Community-Avatars im Feed",
+  "showCommunityIconsOnCards": "Community-Symbole auf Beitragskarten anzeigen",
+  "textPreviewsInFeed": "Textvorschauen im Feed",
+  "showBodyExcerpts": "Textauszüge unter Beitragstiteln anzeigen",
+  "shareButtonOnCards": "Teilen-Schaltfläche auf Karten",
+  "showQuickCopyButton": "Schnelle Link-Kopieren-Schaltfläche in der Fußzeile anzeigen",
+  "navBarLabels": "Beschriftungen der Navigationsleiste",
+  "showNavBarLabels": "Textbeschriftungen unter den Symbolen der unteren Leiste anzeigen",
+  "instantBackgroundNotifications": "Sofortige Benachrichtigungen im Hintergrund",
+  "instantBackgroundNotificationsSubtitle": "Weiter prüfen, wenn die App geschlossen ist (zeigt ein dezentes Symbol in der Statusleiste)",
+  "instantCheckInterval": "Prüfintervall (sofort)",
+  "instantCheckIntervalSubtitle": "Wie oft auf neue Antworten und Nachrichten geprüft wird",
+  "everyInterval": "Alle {interval}",
+  "fastestUpdates": "Schnellste Aktualisierung, etwas mehr Akkuverbrauch",
+  "balancedBattery": "Ausgeglichen zwischen Akku und Geschwindigkeit",
+  "notificationPermissionDenied": "Benachrichtigungserlaubnis verweigert. Aktiviere Benachrichtigungen in den Systemeinstellungen.",
+  "testNotificationBody": "Testbenachrichtigung — alles funktioniert.",
+  "notificationsChannelName": "remmy-Benachrichtigungen",
+  "pollRepliesTitle": "Neue Antworten",
+  "pollRepliesBodyOne": "Jemand hat auf deinen Kommentar geantwortet",
+  "pollRepliesBodyMany": "Du hast {count} neue Antworten",
+  "pollMentionsTitle": "Neue Erwähnungen",
+  "pollMentionsBodyOne": "Du wurdest in einem Kommentar erwähnt",
+  "pollMentionsBodyMany": "Du hast {count} neue Erwähnungen",
+  "pollMessagesTitle": "Neue private Nachrichten",
+  "pollMessagesBodyOne": "Du hast eine neue private Nachricht",
+  "pollMessagesBodyMany": "Du hast {count} neue private Nachrichten",
+  "copyAction": "Kopieren",
+  "undoAction": "Rückgängig",
+  "reportAction": "Melden",
+  "reportPost": "Beitrag melden",
+  "reportComment": "Kommentar melden",
+  "reportReasonHint": "Grund für die Meldung beschreiben…",
+  "hidePostAction": "Beitrag ausblenden",
+  "unhidePostAction": "Beitrag wieder einblenden",
+  "postReported": "Beitrag gemeldet.",
+  "commentReported": "Kommentar gemeldet.",
+  "postHiddenMsg": "Beitrag ausgeblendet.",
+  "postUnhiddenMsg": "Beitrag wieder eingeblendet.",
+  "nextThread": "Nächster Thread",
+  "alsoPostedIn": "Auch gepostet in",
+  "blockUser": "Benutzer blockieren",
+  "blockUserQuestion": "u/{name} blockieren?",
+  "blockUserBody": "Beiträge und Kommentare dieses Benutzers werden aus deinen Feeds ausgeblendet.",
+  "blockedUser": "u/{name} blockiert",
+  "blockCommunity": "Community blockieren",
+  "unblockCommunity": "Community freigeben",
+  "blockedCommunity": "c/{name} blockiert",
+  "unblockedCommunity": "c/{name} freigegeben",
+  "postsWithCount": "Beiträge ({count})",
+  "commentsWithCount": "Kommentare ({count})",
+  "onPost": "Bei: {name}",
+  "peopleSection": "Personen",
+  "inCommunity": "in c/{name}",
+  "privateMessagesOn": "Private Nachrichten auf {host}",
+  "inboxOn": "Dein Posteingang auf {host}",
+  "writePrivateMessage": "Private Nachricht schreiben…",
+  "deletePrivateMessageQuestion": "Diese private Nachricht löschen?",
+  "inboxDeleteNote": "Lemmy bietet keine serverseitige Löschung von Benachrichtigungen. Ausgewählte Einträge werden von diesem Gerät entfernt und als gelesen markiert.",
+  "markSensitive": "Diesen Beitrag als sensibel / 18+ markieren",
+  "nsfwLabel": "NSFW",
+  "postMarkedSafeNote": "Hier erstellte Beiträge werden immer als sicher markiert. Du kannst die Anzeige sensibler Inhalte in den Einstellungen anpassen.",
+  "shareSomethingWith": "Etwas mit {host} teilen",
+  "postLiveIn": "Dein Beitrag ist jetzt in c/{name} live.",
+  "tryAnotherSearch": "Versuche einen anderen Suchbegriff.",
+  "voteCommentFollowOn": "Auf {host} abstimmen, kommentieren und folgen",
+  "adminBadge": "ADMIN",
+  "botBadge": "BOT",
+  "pendingBadge": "AUSSTEHEND",
+  "videoBadge": "VIDEO",
+  "membersWithCount": "{count} Mitglieder",
+  "noCommunitiesMatch": "Keine Community entspricht „{query}“.",
+  "usersCount": "{count} Benutzer",
+  "communitiesCount": "{count} Communities",
+  "savedDiscussionsNote": "Gespeicherte Diskussionen sind mit deinem Konto auf {host} verknüpft.",
+  "avatarOf": "Avatar von {name}",
+  "communityOf": "Community {name}",
+  "imageOn": "Bild auf {host}",
+  "sortScaled": "Skaliert",
+  "instanceDescLemmyWorld": "Allgemein, groß und gut föderiert",
+  "instanceDescLemmyZip": "Allgemeine Community",
+  "instanceDescProgrammingDev": "Softwareentwicklung und Technik",
+  "instanceDescShItJustWorks": "Allgemeine Instanz",
+  "errConnectFirst": "Verbinde dich zuerst mit einer Instanz.",
+  "errSessionNotAccepted": "Die Instanz hat die neue Sitzung nicht akzeptiert. Melde dich erneut an.",
+  "@signInWithAccountOn": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "@signedInAs": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@connectedToSignIn": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "@everyInterval": {
+    "placeholders": {
+      "interval": {
+        "type": "String"
+      }
+    }
+  },
+  "@pollRepliesBodyMany": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@pollMentionsBodyMany": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@pollMessagesBodyMany": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@blockUserQuestion": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@blockedUser": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@blockedCommunity": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@unblockedCommunity": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@postsWithCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@commentsWithCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@onPost": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@inCommunity": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@privateMessagesOn": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "@inboxOn": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "@shareSomethingWith": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "@postLiveIn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@voteCommentFollowOn": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "@membersWithCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@noCommunitiesMatch": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "@usersCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@communitiesCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@savedDiscussionsNote": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "@avatarOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@communityOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@imageOn": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutBodyIntro": "remmy ist ein nativer Android-Client für Lemmy, den föderierten Link-Aggregator und Diskussionsplattform.",
+  "minutesShort": "{count} Min.",
+  "minutesLong": "{count} Minuten",
+  "percentText": "{pct}% Text",
+  "@minutesShort": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@minutesLong": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@percentText": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "sixDigitCode": "6-stelliger Code",
+  "viewProfile": "Profil ansehen",
+  "downloadFailedCode": "Download fehlgeschlagen ({code})",
+  "@downloadFailedCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteNotificationsCount": "{count} Benachrichtigungen löschen?",
+  "sendFirstMessage": "Sende @{name} die erste Nachricht.",
+  "youLabel": "Du",
+  "@deleteNotificationsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@sendFirstMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "usersLabel": "Benutzer",
+  "communitiesLabel": "Communities",
+  "postedByLine": "gepostet von u/{name} · {when}",
+  "@postedByLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "activeUsersLabel": "aktiv"
 }

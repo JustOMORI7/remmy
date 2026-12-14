@@ -507,6 +507,7 @@ class _CommentResultTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     return InkWell(
       onTap: onTap,
       child: Padding(
@@ -537,7 +538,7 @@ class _CommentResultTile extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  'in c/${view.community.name}',
+                  l.inCommunity(view.community.name),
                   style: TextStyle(
                     color: context.colors.textFaint,
                     fontSize: 10.5,

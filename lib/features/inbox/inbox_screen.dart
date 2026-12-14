@@ -154,7 +154,7 @@ class _InboxScreenState extends State<InboxScreen>
               : '${entries.length} notifications deleted',
         ),
         action: SnackBarAction(
-          label: 'Undo',
+          label: l.undoAction,
           onPressed: () => _controller.restoreItems(entries),
         ),
       ),
@@ -178,11 +178,10 @@ class _InboxScreenState extends State<InboxScreen>
         title: Text(
           items.length == 1
               ? l.inboxDeleteQuestionOne
-              : 'Delete ${items.length} notifications?',
+              : l.deleteNotificationsCount('${items.length}'),
         ),
         content: Text(
-          'They will be removed from this device and marked as read. '
-          'Lemmy does not offer server-side notification deletion.',
+          l.inboxDeleteNote,
         ),
         actions: [
           TextButton(
@@ -746,7 +745,7 @@ class _SignedOutView extends StatelessWidget {
             ),
             SizedBox(height: 18),
             Text(
-              'Your inbox on $host',
+              l.inboxOn(host),
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.titleMedium,
             ),

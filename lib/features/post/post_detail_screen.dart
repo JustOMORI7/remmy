@@ -537,8 +537,8 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
           maxLines: 3,
           minLines: 2,
           textCapitalization: TextCapitalization.sentences,
-          decoration: const InputDecoration(
-            hintText: 'Describe the reason for reporting…',
+          decoration: InputDecoration(
+            hintText: AppLocalizations.of(context).reportReasonHint,
           ),
         ),
         actions: [
@@ -548,7 +548,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, controller.text.trim()),
-            child: const Text('Report'),
+            child: Text(AppLocalizations.of(context).reportAction),
           ),
         ],
       ),
@@ -559,9 +559,10 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
   }
 
   Future<void> _reportPost() async {
+    final l = AppLocalizations.of(context);
     final post = _post;
     if (post == null) return;
-    final reason = await _promptReportReason('Report post');
+    final reason = await _promptReportReason(l.reportPost);
     if (reason == null || !mounted) return;
     try {
       await context.read<LemmyRepository>().createPostReport(
@@ -570,7 +571,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
           );
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Post reported.')),
+        SnackBar(content: Text(l.postReported)),
       );
     } on Object catch (error) {
       if (!mounted) return;
@@ -583,6 +584,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
   }
 
   Future<void> _hidePost() async {
+    final l = AppLocalizations.of(context);
     final post = _post;
     if (post == null) return;
     try {
@@ -593,7 +595,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
       _applyPost(post.copyWith(hidden: !post.hidden));
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-            content: Text(post.hidden ? 'Post unhidden.' : 'Post hidden.')),
+            content: Text(post.hidden ? l.postUnhiddenMsg : l.postHiddenMsg)),
       );
     } on Object catch (error) {
       if (!mounted) return;
@@ -606,7 +608,8 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
   }
 
   Future<void> _reportComment(CommentView comment) async {
-    final reason = await _promptReportReason('Report comment');
+    final l = AppLocalizations.of(context);
+    final reason = await _promptReportReason(l.reportComment);
     if (reason == null || !mounted) return;
     try {
       await context.read<LemmyRepository>().createCommentReport(
@@ -615,7 +618,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
           );
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Comment reported.')),
+        SnackBar(content: Text(l.commentReported)),
       );
     } on Object catch (error) {
       if (!mounted) return;
@@ -804,13 +807,14 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                     if (session.isAuthenticated) ...[
                       PopupMenuItem(
                         value: 'hide',
-                        child:
-                            Text(_post!.hidden ? 'Unhide post' : 'Hide post'),
+                        child: Text(_post!.hidden
+                            ? l.unhidePostAction
+                            : l.hidePostAction),
                       ),
                       if (!isOwn)
-                        const PopupMenuItem(
+                        PopupMenuItem(
                           value: 'report',
-                          child: Text('Report post'),
+                          child: Text(l.reportPost),
                         ),
                     ],
                     if (_post!.link.isNotEmpty)
@@ -868,8 +872,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
       return EmptyView(
         icon: Icons.visibility_off_outlined,
         title: l.postHiddenTitle,
-        message: 'This is sensitive content. You can change how it is shown in '
-            'Settings → Content.',
+        message: l.postHiddenSensitive,
       );
     }
 
@@ -1042,7 +1045,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
           right: 16,
           bottom: 16,
           child: Tooltip(
-            message: 'Next thread',
+            message: l.nextThread,
             child: Material(
               color: context.colors.surfaceRaised,
               elevation: 3,
@@ -1314,7 +1317,12 @@ class _PostHeader extends StatelessWidget {
                       GestureDetector(
                         onTap: onUser,
                         child: Text(
-                          'posted by u/${post.creator.name} · ${RelativeTime.longLocalized(l, post.counts.published ?? post.post.published)}',
+                          l.postedByLine(
+                              post.creator.name,
+                              RelativeTime.longLocalized(
+                                  l,
+                                  post.counts.published ??
+                                      post.post.published)),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
@@ -1868,9 +1876,9 @@ class _CommentTile extends StatelessWidget {
                               collapsed ? l.expandComment : l.collapseComment,
                             ),
                           ),
-                          const PopupMenuItem(
+                          PopupMenuItem(
                             value: 'copy',
-                            child: Text('Copy'),
+                            child: Text(l.copyAction),
                           ),
                           if (isOwn && onEdit != null)
                             PopupMenuItem(
@@ -1883,9 +1891,9 @@ class _CommentTile extends StatelessWidget {
                               child: Text(l.deleteAction),
                             ),
                           if (!isOwn && onReport != null)
-                            const PopupMenuItem(
+                            PopupMenuItem(
                               value: 'report',
-                              child: Text('Report'),
+                              child: Text(l.reportAction),
                             ),
                           if (onViewThread != null)
                             PopupMenuItem(
@@ -2120,6 +2128,7 @@ class _CrossPostsBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     return Container(
       margin: const EdgeInsets.fromLTRB(16, 0, 16, 10),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
@@ -2140,7 +2149,7 @@ class _CrossPostsBar extends StatelessWidget {
               ),
               const SizedBox(width: 6),
               Text(
-                'Also posted in',
+                l.alsoPostedIn,
                 style: TextStyle(
                   color: context.colors.textSecondary,
                   fontSize: 11.5,

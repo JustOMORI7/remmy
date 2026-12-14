@@ -143,7 +143,7 @@ class AppDrawer extends StatelessWidget {
                         Text(
                           user == null
                               ? session.instanceHost
-                              : 'u/${user.person.name} · View profile',
+                              : 'u/${user.person.name} · ${l.viewProfile}',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
@@ -566,7 +566,8 @@ class _DrawerCommunity extends StatelessWidget {
         ),
         subtitle: community.subscribers > 0
             ? Text(
-                '${RelativeTime.compactCount(community.subscribers)} members',
+                l.membersWithCount(
+                    RelativeTime.compactCount(community.subscribers)),
               )
             : null,
         trailing: onStarTap == null
@@ -614,7 +615,8 @@ class _DrawerCommunity extends StatelessWidget {
                     ),
                     if (community.subscribers > 0)
                       Text(
-                        '${RelativeTime.compactCount(community.subscribers)} members',
+                        l.membersWithCount(
+                            RelativeTime.compactCount(community.subscribers)),
                         style: TextStyle(
                           color: context.colors.textFaint,
                           fontSize: 9.5,
@@ -761,7 +763,7 @@ class _DrawerCommunitiesState extends State<_DrawerCommunities> {
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 2, 20, 8),
             child: Text(
-              'No communities match "$_query".',
+              l.noCommunitiesMatch(_query),
               style: TextStyle(
                 color: context.colors.textFaint,
                 fontSize: 10.5,

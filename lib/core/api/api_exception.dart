@@ -71,6 +71,13 @@ String friendlyLocalized(AppLocalizations l, Object error) {
     if (error.message.startsWith('Sign in to ')) {
       return l.errSignInRequired;
     }
+    if (error.message == 'Connect to an instance first.') {
+      return l.errConnectFirst;
+    }
+    if (error.message.startsWith('The instance did not accept')) {
+      return l.errSessionNotAccepted;
+    }
+    if (error.message.isEmpty) return l.errGeneric;
     if (error.message == 'The instance did not return a session token.') {
       return l.errNoToken;
     }

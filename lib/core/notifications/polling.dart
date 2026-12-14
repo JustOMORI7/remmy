@@ -9,6 +9,7 @@ import 'package:workmanager/workmanager.dart';
 import '../../data/models/account.dart';
 import 'notification_keys.dart';
 import 'notification_service.dart';
+import 'notification_strings.dart';
 
 /// Background entry point registered with WorkManager. Must be top-level and
 /// annotated so it survives tree-shaking in release builds.
@@ -39,6 +40,8 @@ Future<bool> pollUnreadNow() async {
     // Some test/in-memory stores do not require reload.
   }
   if (prefs.getBool(kNotificationsEnabledKey) != true) return true;
+  final strings =
+      NotificationStrings.forLocale(prefs.getString('settings.localeCode'));
 
   // Resolve the active account (multi-account); fall back to the legacy
   // single-account keys when no account list is stored yet.
@@ -141,10 +144,8 @@ Future<bool> pollUnreadNow() async {
     if (replies > 0 && (prefs.getBool(kNotifyRepliesKey) ?? true)) {
       await service.show(
         id: 1001,
-        title: 'New replies',
-        body: replies == 1
-            ? 'Someone replied to your comment'
-            : 'You have $replies new replies',
+        title: strings.newRepliesTitle,
+        body: strings.repliesBody(replies),
         payload: 'inbox',
       );
     }
@@ -152,10 +153,8 @@ Future<bool> pollUnreadNow() async {
     if (mentions > 0 && (prefs.getBool(kNotifyMentionsKey) ?? true)) {
       await service.show(
         id: 1002,
-        title: 'New mentions',
-        body: mentions == 1
-            ? 'You were mentioned in a comment'
-            : 'You have $mentions new mentions',
+        title: strings.newMentionsTitle,
+        body: strings.mentionsBody(mentions),
         payload: 'inbox',
       );
     }
@@ -163,10 +162,8 @@ Future<bool> pollUnreadNow() async {
     if (messages > 0 && (prefs.getBool(kNotifyMessagesKey) ?? true)) {
       await service.show(
         id: 1003,
-        title: 'New private messages',
-        body: messages == 1
-            ? 'You have a new private message'
-            : 'You have $messages new private messages',
+        title: strings.newMessagesTitle,
+        body: strings.messagesBody(messages),
         payload: 'chat',
       );
     }

@@ -11,11 +11,13 @@ import '../core/theme/app_colors.dart';
 /// Used for NSFW posts in "blur" mode and for media blurring. The content is
 /// still laid out (so the feed does not jump) but is not readable until the
 /// user explicitly reveals it.
+const String _defaultLabel = '\u0000default';
+
 class SensitiveReveal extends StatefulWidget {
   const SensitiveReveal({
     super.key,
     required this.child,
-    this.label = 'Sensitive content',
+    this.label = _defaultLabel,
     this.borderRadius = 16,
     this.blurSigma = 16,
   });
@@ -39,6 +41,8 @@ class _SensitiveRevealState extends State<SensitiveReveal> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    final effectiveLabel =
+        widget.label == _defaultLabel ? l.sensitiveContentLabel : widget.label;
     if (_revealed) return widget.child;
     final colors = context.colors;
     return ClipRRect(
@@ -65,13 +69,13 @@ class _SensitiveRevealState extends State<SensitiveReveal> {
                       children: [
                         Icon(
                           Icons.visibility_off_outlined,
-                          size: widget.label == null ? 22 : 28,
+                          size: effectiveLabel == null ? 22 : 28,
                           color: colors.textPrimary,
                         ),
-                        if (widget.label != null) ...[
+                        if (effectiveLabel != null) ...[
                           SizedBox(height: 8),
                           Text(
-                            widget.label!,
+                            effectiveLabel,
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               color: colors.textPrimary,
