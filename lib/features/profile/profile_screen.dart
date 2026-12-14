@@ -11,6 +11,7 @@ import '../../widgets/expandable_markdown.dart';
 import '../../widgets/post_media.dart';
 import '../auth/login_screen.dart';
 import '../saved/saved_posts_screen.dart';
+import 'edit_profile_screen.dart';
 import 'user_profile_screen.dart';
 import '../settings/settings_screen.dart';
 import '../shell/remmy_app_bar.dart';
@@ -151,6 +152,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
               SizedBox(height: 22),
               _MenuSection(
                 children: [
+                  if (user != null)
+                    _MenuItem(
+                      icon: Icons.edit_outlined,
+                      title: l.editProfile,
+                      subtitle: 'u/${user.person.name}',
+                      onTap: () => Navigator.of(context).push<void>(
+                        MaterialPageRoute(
+                          builder: (_) => const EditProfileScreen(),
+                        ),
+                      ),
+                    ),
                   if (user != null)
                     _MenuItem(
                       icon: Icons.account_circle_outlined,

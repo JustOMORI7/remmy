@@ -26,6 +26,7 @@ import '../auth/auth_gate.dart';
 import '../chat/conversation_screen.dart';
 import '../post/post_detail_screen.dart';
 import '../profile/profile_screen.dart';
+import 'edit_profile_screen.dart';
 import '../shell/remmy_app_bar.dart';
 import '../shell/session_controller.dart';
 
@@ -369,6 +370,13 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                   isAdmin: _personView?.isAdmin ?? false,
                   host: session.instanceHost,
                   onMessage: isSelf ? null : _message,
+                  onEditProfile: isSelf
+                      ? () => Navigator.of(context).push<void>(
+                            MaterialPageRoute(
+                              builder: (_) => const EditProfileScreen(),
+                            ),
+                          )
+                      : null,
                 ),
               ),
               SliverToBoxAdapter(
@@ -607,6 +615,7 @@ class _UserHeader extends StatelessWidget {
     required this.isAdmin,
     required this.host,
     this.onMessage,
+    this.onEditProfile,
   });
 
   final Person person;
@@ -614,6 +623,7 @@ class _UserHeader extends StatelessWidget {
   final bool isAdmin;
   final String host;
   final VoidCallback? onMessage;
+  final VoidCallback? onEditProfile;
 
   @override
   Widget build(BuildContext context) {
@@ -742,6 +752,21 @@ class _UserHeader extends StatelessWidget {
                     label: Text(l.userMessageAction),
                   ),
                 ),
+              if (onEditProfile != null) ...[
+                if (onMessage != null) SizedBox(width: 10),
+                SizedBox(
+                  height: 36,
+                  child: OutlinedButton.icon(
+                    onPressed: onEditProfile,
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: Size(48, 36),
+                      padding: const EdgeInsets.symmetric(horizontal: 13),
+                    ),
+                    icon: Icon(Icons.edit_outlined, size: 16),
+                    label: Text(l.editProfile),
+                  ),
+                ),
+              ],
             ],
           ),
           const SizedBox(height: 14),

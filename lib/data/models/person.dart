@@ -7,6 +7,8 @@ class Person {
     this.displayName,
     this.avatar,
     this.bio,
+    this.banner,
+    this.matrixUserId,
     this.actorId = '',
     this.isBot = false,
     this.isLocal = false,
@@ -18,6 +20,8 @@ class Person {
   final String? displayName;
   final String? avatar;
   final String? bio;
+  final String? banner;
+  final String? matrixUserId;
   final String actorId;
   final bool isBot;
   final bool isLocal;
@@ -42,6 +46,8 @@ class Person {
       displayName: jsonString(json['display_name']),
       avatar: _nonEmpty(jsonString(json['avatar'])),
       bio: _nonEmpty(jsonString(json['bio'])),
+      banner: _nonEmpty(jsonString(json['banner'])),
+      matrixUserId: _nonEmpty(jsonString(json['matrix_user_id'])),
       actorId: jsonStringOr(json['actor_id'], ''),
       isBot: jsonBool(json['bot_account']),
       isLocal: jsonBool(json['local']),

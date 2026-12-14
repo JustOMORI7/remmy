@@ -8,6 +8,7 @@ import '../models/community.dart';
 import '../models/enums.dart';
 import '../models/messaging.dart';
 import '../models/notifications.dart';
+import '../models/person.dart';
 import '../models/post.dart';
 import '../models/responses.dart';
 import '../models/site.dart';
@@ -589,6 +590,33 @@ class LemmyRepository {
         'read': read,
       },
     );
+  }
+
+  /// Saves editable profile fields via `PUT /user/save_user_settings`
+  /// (POST 404s on newer instances). Only non-null fields are sent; an
+  /// empty string clears avatar/banner. Returns the updated person when
+  /// the instance replies with one.
+  Future<Person?> saveUserSettings({
+    String? displayName,
+    String? bio,
+    String? avatar,
+    String? banner,
+    String? matrixUserId,
+  }) async {
+    final body = <String, Object?>{
+      if (displayName != null) 'display_name': displayName,
+      if (bio != null) 'bio': bio,
+      if (avatar != null) 'avatar': avatar,
+      if (banner != null) 'banner': banner,
+      if (matrixUserId != null) 'matrix_user_id': matrixUserId,
+    };
+    final json = await _api.put('/api/v3/user/save_user_settings', body: body);
+    final personView = json['person_view'];
+    if (personView is Map<String, dynamic>) {
+      final person = personView['person'];
+      if (person is Map<String, dynamic>) return Person.fromJson(person);
+    }
+    return null;
   }
 
   Future<UnreadCount> getUnreadCount() async {
