@@ -1,7 +1,7 @@
 name: remmy
 description: A native, privacy-respecting Lemmy client for Android.
 publish_to: 'none'
-version: 1.2.5+4
+version: 1.3.0+5
 
 environment:
   sdk: ^3.6.0
