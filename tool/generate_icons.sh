@@ -41,5 +41,4 @@ gen_fg xxhdpi 324
 gen_fg xxxhdpi 432
 
 # In-app wordmark asset.
-magick "$MASTER" -resize 512x512! assets/remmy_icon.png
 echo "Icons regenerated from remmy.svg"

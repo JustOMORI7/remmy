@@ -13,32 +13,15 @@ class RemmyWordmark extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(fontSize * 0.22),
-          child: Image.asset(
-            'assets/remmy_icon.png',
-            width: fontSize * 1.05,
-            height: fontSize * 1.05,
-            fit: BoxFit.cover,
-            errorBuilder: (context, error, stackTrace) =>
-                const SizedBox.shrink(),
-          ),
-        ),
-        const SizedBox(width: 8),
-        Text(
-          'remmy',
-          style: TextStyle(
-            color: context.colors.textPrimary,
-            fontSize: fontSize,
-            fontWeight: FontWeight.w800,
-            letterSpacing: -0.6,
-            height: 1,
-          ),
-        ),
-      ],
+    return Text(
+      'remmy',
+      style: TextStyle(
+        color: context.colors.textPrimary,
+        fontSize: fontSize,
+        fontWeight: FontWeight.w800,
+        letterSpacing: -0.6,
+        height: 1,
+      ),
     );
   }
 }

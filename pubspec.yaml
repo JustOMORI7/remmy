@@ -40,4 +40,3 @@ flutter:
   uses-material-design: true
   generate: true
   assets:
-    - assets/remmy_icon.png
