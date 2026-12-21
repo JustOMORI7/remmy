@@ -1053,7 +1053,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String searchCommunityHint(String name) {
-    return 'c/$name içinde ara…';
+    return 'Topluluk ara…';
   }
 
   @override
@@ -2153,4 +2153,83 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get couldNotBlockCommunity =>
       'Topluluk kara listeye eklenemedi. Tekrar dene.';
+
+  @override
+  String get filters => 'Filtreler';
+
+  @override
+  String get filtersSubtitle =>
+      'Akışlardan gizlenen topluluklar, kişiler, anahtar kelimeler ve desenler';
+
+  @override
+  String get addFilter => 'Filtre ekle';
+
+  @override
+  String get filterTypeCommunity => 'Topluluk';
+
+  @override
+  String get filterTypePerson => 'Kişi';
+
+  @override
+  String get filterTypeKeyword => 'Anahtar kelime';
+
+  @override
+  String get filterTypeRegex => 'Düzenli ifade';
+
+  @override
+  String get filterTargetPosts => 'Gönderiler';
+
+  @override
+  String get filterTargetComments => 'Yorumlar';
+
+  @override
+  String get filterTargetBoth => 'Gönderiler ve yorumlar';
+
+  @override
+  String get filterAppliesTo => 'Uygulama alanı';
+
+  @override
+  String get filterKeywordHint => 'örn. kripto hediyesi';
+
+  @override
+  String get filterRegexHint => 'örn. ^\\[removed\\].*spam\$';
+
+  @override
+  String get filterRegexInvalid => 'Geçersiz düzenli ifade.';
+
+  @override
+  String get filterPatternTooLong => 'Desen çok uzun (en fazla 500 karakter).';
+
+  @override
+  String get filterPatternEmpty => 'Bir anahtar kelime veya desen gir.';
+
+  @override
+  String get filtersEmptyCommunities => 'Filtrelenen topluluk yok.';
+
+  @override
+  String get filtersEmptyPeople => 'Filtrelenen kişi yok.';
+
+  @override
+  String get filtersEmptyPosts => 'Gönderi filtresi yok.';
+
+  @override
+  String get filtersEmptyComments => 'Yorum filtresi yok.';
+
+  @override
+  String get filterAdded => 'Filtre eklendi';
+
+  @override
+  String get filterRemoved => 'Filtre kaldırıldı';
+
+  @override
+  String get searchPersonHint => 'Kişi ara…';
+
+  @override
+  String get hidePostsByUser =>
+      'Bu kullanıcının gönderilerini ve yorumlarını gizle';
+
+  @override
+  String hidePostsByUserSubtitle(String name) {
+    return 'u/$name kullanıcısının her şeyi akışlardan gizlenecek';
+  }
 }

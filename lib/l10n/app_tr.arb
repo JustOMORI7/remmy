@@ -340,7 +340,7 @@
   "noPostsYet": "Henüz gönderi yok",
   "noVisiblePostsCommunity": "Bu toplulukta şu an görünür gönderi yok.",
   "searchInCommunity": "Bu toplulukta ara",
-  "searchCommunityHint": "c/{name} içinde ara…",
+  "searchCommunityHint": "Topluluk ara…",
   "searchThisCommunity": "Bu topluluğu ara",
   "resultsCommunityOnly": "Sonuçlar yalnızca bu toplulukla sınırlıdır.",
   "noMatches": "Eşleşme yok",
@@ -1082,5 +1082,37 @@
       }
     }
   },
-  "couldNotBlockCommunity": "Topluluk kara listeye eklenemedi. Tekrar dene."
+  "couldNotBlockCommunity": "Topluluk kara listeye eklenemedi. Tekrar dene.",
+  "filters": "Filtreler",
+  "filtersSubtitle": "Akışlardan gizlenen topluluklar, kişiler, anahtar kelimeler ve desenler",
+  "addFilter": "Filtre ekle",
+  "filterTypeCommunity": "Topluluk",
+  "filterTypePerson": "Kişi",
+  "filterTypeKeyword": "Anahtar kelime",
+  "filterTypeRegex": "Düzenli ifade",
+  "filterTargetPosts": "Gönderiler",
+  "filterTargetComments": "Yorumlar",
+  "filterTargetBoth": "Gönderiler ve yorumlar",
+  "filterAppliesTo": "Uygulama alanı",
+  "filterKeywordHint": "örn. kripto hediyesi",
+  "filterRegexHint": "örn. ^\\[removed\\].*spam$",
+  "filterRegexInvalid": "Geçersiz düzenli ifade.",
+  "filterPatternTooLong": "Desen çok uzun (en fazla 500 karakter).",
+  "filterPatternEmpty": "Bir anahtar kelime veya desen gir.",
+  "filtersEmptyCommunities": "Filtrelenen topluluk yok.",
+  "filtersEmptyPeople": "Filtrelenen kişi yok.",
+  "filtersEmptyPosts": "Gönderi filtresi yok.",
+  "filtersEmptyComments": "Yorum filtresi yok.",
+  "filterAdded": "Filtre eklendi",
+  "filterRemoved": "Filtre kaldırıldı",
+  "searchPersonHint": "Kişi ara…",
+  "hidePostsByUser": "Bu kullanıcının gönderilerini ve yorumlarını gizle",
+  "hidePostsByUserSubtitle": "u/{name} kullanıcısının her şeyi akışlardan gizlenecek",
+  "@hidePostsByUserSubtitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

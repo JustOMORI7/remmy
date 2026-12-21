@@ -1062,7 +1062,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String searchCommunityHint(String name) {
-    return 'In c/$name suchen…';
+    return 'Communities suchen…';
   }
 
   @override
@@ -2176,4 +2176,83 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get couldNotBlockCommunity =>
       'Community konnte nicht gesperrt werden. Versuche es erneut.';
+
+  @override
+  String get filters => 'Filter';
+
+  @override
+  String get filtersSubtitle =>
+      'Communities, Personen, Schlüsselwörter und Muster aus Feeds ausgeblendet';
+
+  @override
+  String get addFilter => 'Filter hinzufügen';
+
+  @override
+  String get filterTypeCommunity => 'Community';
+
+  @override
+  String get filterTypePerson => 'Person';
+
+  @override
+  String get filterTypeKeyword => 'Schlüsselwort';
+
+  @override
+  String get filterTypeRegex => 'Regulärer Ausdruck';
+
+  @override
+  String get filterTargetPosts => 'Beiträge';
+
+  @override
+  String get filterTargetComments => 'Kommentare';
+
+  @override
+  String get filterTargetBoth => 'Beiträge & Kommentare';
+
+  @override
+  String get filterAppliesTo => 'Gilt für';
+
+  @override
+  String get filterKeywordHint => 'z. B. Krypto-Gewinnspiel';
+
+  @override
+  String get filterRegexHint => 'z. B. ^\\[removed\\].*spam\$';
+
+  @override
+  String get filterRegexInvalid => 'Ungültiger regulärer Ausdruck.';
+
+  @override
+  String get filterPatternTooLong => 'Muster ist zu lang (max. 500 Zeichen).';
+
+  @override
+  String get filterPatternEmpty => 'Gib ein Schlüsselwort oder Muster ein.';
+
+  @override
+  String get filtersEmptyCommunities => 'Keine gefilterten Communities.';
+
+  @override
+  String get filtersEmptyPeople => 'Keine gefilterten Personen.';
+
+  @override
+  String get filtersEmptyPosts => 'Keine Beitragsfilter.';
+
+  @override
+  String get filtersEmptyComments => 'Keine Kommentarfilter.';
+
+  @override
+  String get filterAdded => 'Filter hinzugefügt';
+
+  @override
+  String get filterRemoved => 'Filter entfernt';
+
+  @override
+  String get searchPersonHint => 'Personen suchen…';
+
+  @override
+  String get hidePostsByUser =>
+      'Beiträge und Kommentare dieses Benutzers ausblenden';
+
+  @override
+  String hidePostsByUserSubtitle(String name) {
+    return 'Alles von u/$name wird aus Feeds ausgeblendet';
+  }
 }

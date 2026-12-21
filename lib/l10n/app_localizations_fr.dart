@@ -1062,7 +1062,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String searchCommunityHint(String name) {
-    return 'Rechercher dans c/$name…';
+    return 'Rechercher des communautés…';
   }
 
   @override
@@ -2176,4 +2176,83 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get couldNotBlockCommunity =>
       'Impossible de mettre la communauté sur liste noire. Réessayez.';
+
+  @override
+  String get filters => 'Filtres';
+
+  @override
+  String get filtersSubtitle =>
+      'Communautés, personnes, mots-clés et motifs masqués des fils';
+
+  @override
+  String get addFilter => 'Ajouter un filtre';
+
+  @override
+  String get filterTypeCommunity => 'Communauté';
+
+  @override
+  String get filterTypePerson => 'Personne';
+
+  @override
+  String get filterTypeKeyword => 'Mot-clé';
+
+  @override
+  String get filterTypeRegex => 'Expression régulière';
+
+  @override
+  String get filterTargetPosts => 'Publications';
+
+  @override
+  String get filterTargetComments => 'Commentaires';
+
+  @override
+  String get filterTargetBoth => 'Publications et commentaires';
+
+  @override
+  String get filterAppliesTo => 'S\'applique à';
+
+  @override
+  String get filterKeywordHint => 'ex. cadeau crypto';
+
+  @override
+  String get filterRegexHint => 'ex. ^\\[removed\\].*spam\$';
+
+  @override
+  String get filterRegexInvalid => 'Expression régulière invalide.';
+
+  @override
+  String get filterPatternTooLong => 'Motif trop long (500 caractères max).';
+
+  @override
+  String get filterPatternEmpty => 'Saisissez un mot-clé ou un motif.';
+
+  @override
+  String get filtersEmptyCommunities => 'Aucune communauté filtrée.';
+
+  @override
+  String get filtersEmptyPeople => 'Aucune personne filtrée.';
+
+  @override
+  String get filtersEmptyPosts => 'Aucun filtre de publications.';
+
+  @override
+  String get filtersEmptyComments => 'Aucun filtre de commentaires.';
+
+  @override
+  String get filterAdded => 'Filtre ajouté';
+
+  @override
+  String get filterRemoved => 'Filtre retiré';
+
+  @override
+  String get searchPersonHint => 'Rechercher des personnes…';
+
+  @override
+  String get hidePostsByUser =>
+      'Masquer les publications et commentaires de cet utilisateur';
+
+  @override
+  String hidePostsByUserSubtitle(String name) {
+    return 'Tout de u/$name sera masqué des fils';
+  }
 }

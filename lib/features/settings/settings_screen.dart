@@ -20,7 +20,7 @@ import '../../data/models/enums.dart';
 import '../../data/repositories/lemmy_repository.dart';
 import '../../core/utils/relative_time.dart';
 import '../../widgets/avatars.dart';
-import 'blacklisted_communities_screen.dart';
+import 'filters_screen.dart';
 import '../communities/communities_controller.dart';
 import '../auth/login_screen.dart';
 import '../profile/profile_screen.dart';
@@ -1644,16 +1644,16 @@ class _FeedSettingsPage extends StatelessWidget {
                     ),
                     Divider(height: 1),
                     _SettingRow(
-                      icon: Icons.block_rounded,
-                      title: l.blacklistedCommunities,
-                      subtitle: l.blacklistedCommunitiesSubtitle,
+                      icon: Icons.filter_alt_off_outlined,
+                      title: l.filters,
+                      subtitle: l.filtersSubtitle,
                       trailing: _StaticBadge(
                         label:
-                            '${context.watch<CommunitiesController>().blacklistedCommunities.length}',
+                            '${context.watch<CommunitiesController>().filterRules.length}',
                       ),
                       onTap: () => Navigator.of(context).push<void>(
                         MaterialPageRoute(
-                          builder: (_) => const BlacklistedCommunitiesScreen(),
+                          builder: (_) => const FiltersScreen(),
                         ),
                       ),
                     ),

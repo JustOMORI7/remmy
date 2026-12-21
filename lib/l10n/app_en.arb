@@ -340,7 +340,7 @@
   "noPostsYet": "No posts yet",
   "noVisiblePostsCommunity": "This community has no visible posts right now.",
   "searchInCommunity": "Search in this community",
-  "searchCommunityHint": "Search in c/{name}…",
+  "searchCommunityHint": "Search communities…",
   "searchThisCommunity": "Search this community",
   "resultsCommunityOnly": "Results are limited to this community only.",
   "noMatches": "No matches",
@@ -1082,5 +1082,37 @@
       }
     }
   },
-  "couldNotBlockCommunity": "Couldn't blacklist the community. Try again."
+  "couldNotBlockCommunity": "Couldn't blacklist the community. Try again.",
+  "filters": "Filters",
+  "filtersSubtitle": "Communities, people, keywords and patterns hidden from feeds",
+  "addFilter": "Add filter",
+  "filterTypeCommunity": "Community",
+  "filterTypePerson": "Person",
+  "filterTypeKeyword": "Keyword",
+  "filterTypeRegex": "Regular expression",
+  "filterTargetPosts": "Posts",
+  "filterTargetComments": "Comments",
+  "filterTargetBoth": "Posts & comments",
+  "filterAppliesTo": "Applies to",
+  "filterKeywordHint": "e.g. crypto giveaway",
+  "filterRegexHint": "e.g. ^\\[removed\\].*spam$",
+  "filterRegexInvalid": "Invalid regular expression.",
+  "filterPatternTooLong": "Pattern is too long (max 500 characters).",
+  "filterPatternEmpty": "Enter a keyword or pattern.",
+  "filtersEmptyCommunities": "No communities filtered.",
+  "filtersEmptyPeople": "No people filtered.",
+  "filtersEmptyPosts": "No post filters.",
+  "filtersEmptyComments": "No comment filters.",
+  "filterAdded": "Filter added",
+  "filterRemoved": "Filter removed",
+  "searchPersonHint": "Search people…",
+  "hidePostsByUser": "Hide posts and comments by this user",
+  "hidePostsByUserSubtitle": "Everything by u/{name} will be hidden from feeds",
+  "@hidePostsByUserSubtitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

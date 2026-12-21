@@ -340,7 +340,7 @@
   "noPostsYet": "投稿はまだありません",
   "noVisiblePostsCommunity": "このコミュニティには現在表示できる投稿がありません。",
   "searchInCommunity": "このコミュニティ内を検索",
-  "searchCommunityHint": "c/{name} 内を検索…",
+  "searchCommunityHint": "コミュニティを検索…",
   "searchThisCommunity": "このコミュニティを検索",
   "resultsCommunityOnly": "結果はこのコミュニティのみに限定されます。",
   "noMatches": "一致なし",
@@ -1082,5 +1082,37 @@
       }
     }
   },
-  "couldNotBlockCommunity": "コミュニティをブラックリストに追加できませんでした。もう一度お試しください。"
+  "couldNotBlockCommunity": "コミュニティをブラックリストに追加できませんでした。もう一度お試しください。",
+  "filters": "フィルター",
+  "filtersSubtitle": "フィードに表示されないコミュニティ、ユーザー、キーワード、パターン",
+  "addFilter": "フィルターを追加",
+  "filterTypeCommunity": "コミュニティ",
+  "filterTypePerson": "ユーザー",
+  "filterTypeKeyword": "キーワード",
+  "filterTypeRegex": "正規表現",
+  "filterTargetPosts": "投稿",
+  "filterTargetComments": "コメント",
+  "filterTargetBoth": "投稿とコメント",
+  "filterAppliesTo": "対象",
+  "filterKeywordHint": "例: 仮想通貨プレゼント",
+  "filterRegexHint": "例: ^\\[removed\\].*spam$",
+  "filterRegexInvalid": "正規表現が無効です。",
+  "filterPatternTooLong": "パターンが長すぎます（最大500文字）。",
+  "filterPatternEmpty": "キーワードまたはパターンを入力してください。",
+  "filtersEmptyCommunities": "フィルターされたコミュニティはありません。",
+  "filtersEmptyPeople": "フィルターされたユーザーはいません。",
+  "filtersEmptyPosts": "投稿フィルターはありません。",
+  "filtersEmptyComments": "コメントフィルターはありません。",
+  "filterAdded": "フィルターを追加しました",
+  "filterRemoved": "フィルターを削除しました",
+  "searchPersonHint": "ユーザーを検索…",
+  "hidePostsByUser": "このユーザーの投稿とコメントを非表示",
+  "hidePostsByUserSubtitle": "u/{name} のすべての投稿がフィードに表示されません",
+  "@hidePostsByUserSubtitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

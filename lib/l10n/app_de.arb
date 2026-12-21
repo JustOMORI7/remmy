@@ -340,7 +340,7 @@
   "noPostsYet": "Noch keine Beiträge",
   "noVisiblePostsCommunity": "Diese Community hat gerade keine sichtbaren Beiträge.",
   "searchInCommunity": "In dieser Community suchen",
-  "searchCommunityHint": "In c/{name} suchen…",
+  "searchCommunityHint": "Communities suchen…",
   "searchThisCommunity": "Diese Community durchsuchen",
   "resultsCommunityOnly": "Ergebnisse sind auf diese Community beschränkt.",
   "noMatches": "Keine Treffer",
@@ -1082,5 +1082,37 @@
       }
     }
   },
-  "couldNotBlockCommunity": "Community konnte nicht gesperrt werden. Versuche es erneut."
+  "couldNotBlockCommunity": "Community konnte nicht gesperrt werden. Versuche es erneut.",
+  "filters": "Filter",
+  "filtersSubtitle": "Communities, Personen, Schlüsselwörter und Muster aus Feeds ausgeblendet",
+  "addFilter": "Filter hinzufügen",
+  "filterTypeCommunity": "Community",
+  "filterTypePerson": "Person",
+  "filterTypeKeyword": "Schlüsselwort",
+  "filterTypeRegex": "Regulärer Ausdruck",
+  "filterTargetPosts": "Beiträge",
+  "filterTargetComments": "Kommentare",
+  "filterTargetBoth": "Beiträge & Kommentare",
+  "filterAppliesTo": "Gilt für",
+  "filterKeywordHint": "z. B. Krypto-Gewinnspiel",
+  "filterRegexHint": "z. B. ^\\[removed\\].*spam$",
+  "filterRegexInvalid": "Ungültiger regulärer Ausdruck.",
+  "filterPatternTooLong": "Muster ist zu lang (max. 500 Zeichen).",
+  "filterPatternEmpty": "Gib ein Schlüsselwort oder Muster ein.",
+  "filtersEmptyCommunities": "Keine gefilterten Communities.",
+  "filtersEmptyPeople": "Keine gefilterten Personen.",
+  "filtersEmptyPosts": "Keine Beitragsfilter.",
+  "filtersEmptyComments": "Keine Kommentarfilter.",
+  "filterAdded": "Filter hinzugefügt",
+  "filterRemoved": "Filter entfernt",
+  "searchPersonHint": "Personen suchen…",
+  "hidePostsByUser": "Beiträge und Kommentare dieses Benutzers ausblenden",
+  "hidePostsByUserSubtitle": "Alles von u/{name} wird aus Feeds ausgeblendet",
+  "@hidePostsByUserSubtitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

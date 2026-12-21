@@ -12,6 +12,8 @@ import '../../core/theme/app_colors.dart';
 import '../../core/utils/relative_time.dart';
 import '../../data/models/comment.dart';
 import '../../data/models/enums.dart';
+import '../../data/models/filter_rule.dart';
+import '../communities/communities_controller.dart';
 import '../../data/models/person.dart';
 import '../../data/models/post.dart';
 import '../../data/repositories/lemmy_repository.dart';
@@ -266,8 +268,26 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
 
   Future<void> _toggleBlockUser(Person person) async {
     final l = AppLocalizations.of(context);
-    final session = context.read<SessionController>();
-    if (!session.isAuthenticated) return;
+    final communities = context.read<CommunitiesController>();
+    if (communities.isPersonBlocked(person.id)) {
+      try {
+        final ok = await communities.removeFilterRule('person-${person.id}');
+        if (!mounted || !ok) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(l.filterRemoved)),
+        );
+        Navigator.of(context).maybePop();
+      } on Object catch (error) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content:
+                Text(friendlyLocalized(AppLocalizations.of(context), error)),
+          ),
+        );
+      }
+      return;
+    }
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -289,7 +309,16 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
     );
     if (confirmed != true || !mounted) return;
     try {
-      await context.read<LemmyRepository>().blockPerson(person.id, true);
+      final ok = await communities.addFilterRule(
+        FilterRule(
+          id: 'person-${person.id}',
+          type: FilterRuleType.person,
+          personId: person.id,
+          personName: person.name,
+          personAvatar: person.avatar,
+        ),
+      );
+      if (!ok) throw const ApiException('Could not block this user.');
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(l.blockedUser(person.name))),
@@ -324,7 +353,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
               onPressed: _message,
               icon: const Icon(Icons.mail_outline_rounded, size: 21),
             ),
-          if (!isSelf && session.isAuthenticated)
+          if (!isSelf)
             PopupMenuButton<String>(
               icon: const Icon(Icons.more_horiz_rounded, size: 21),
               onSelected: (value) {
@@ -333,7 +362,13 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
               itemBuilder: (context) => [
                 PopupMenuItem(
                   value: 'block',
-                  child: Text(l.blockUser),
+                  child: Text(
+                    context
+                            .read<CommunitiesController>()
+                            .isPersonBlocked(person.id)
+                        ? l.removeFromBlacklist
+                        : l.blockUser,
+                  ),
                 ),
               ],
             ),

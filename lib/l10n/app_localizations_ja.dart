@@ -1025,7 +1025,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String searchCommunityHint(String name) {
-    return 'c/$name 内を検索…';
+    return 'コミュニティを検索…';
   }
 
   @override
@@ -2094,4 +2094,81 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get couldNotBlockCommunity => 'コミュニティをブラックリストに追加できませんでした。もう一度お試しください。';
+
+  @override
+  String get filters => 'フィルター';
+
+  @override
+  String get filtersSubtitle => 'フィードに表示されないコミュニティ、ユーザー、キーワード、パターン';
+
+  @override
+  String get addFilter => 'フィルターを追加';
+
+  @override
+  String get filterTypeCommunity => 'コミュニティ';
+
+  @override
+  String get filterTypePerson => 'ユーザー';
+
+  @override
+  String get filterTypeKeyword => 'キーワード';
+
+  @override
+  String get filterTypeRegex => '正規表現';
+
+  @override
+  String get filterTargetPosts => '投稿';
+
+  @override
+  String get filterTargetComments => 'コメント';
+
+  @override
+  String get filterTargetBoth => '投稿とコメント';
+
+  @override
+  String get filterAppliesTo => '対象';
+
+  @override
+  String get filterKeywordHint => '例: 仮想通貨プレゼント';
+
+  @override
+  String get filterRegexHint => '例: ^\\[removed\\].*spam\$';
+
+  @override
+  String get filterRegexInvalid => '正規表現が無効です。';
+
+  @override
+  String get filterPatternTooLong => 'パターンが長すぎます（最大500文字）。';
+
+  @override
+  String get filterPatternEmpty => 'キーワードまたはパターンを入力してください。';
+
+  @override
+  String get filtersEmptyCommunities => 'フィルターされたコミュニティはありません。';
+
+  @override
+  String get filtersEmptyPeople => 'フィルターされたユーザーはいません。';
+
+  @override
+  String get filtersEmptyPosts => '投稿フィルターはありません。';
+
+  @override
+  String get filtersEmptyComments => 'コメントフィルターはありません。';
+
+  @override
+  String get filterAdded => 'フィルターを追加しました';
+
+  @override
+  String get filterRemoved => 'フィルターを削除しました';
+
+  @override
+  String get searchPersonHint => 'ユーザーを検索…';
+
+  @override
+  String get hidePostsByUser => 'このユーザーの投稿とコメントを非表示';
+
+  @override
+  String hidePostsByUserSubtitle(String name) {
+    return 'u/$name のすべての投稿がフィードに表示されません';
+  }
 }

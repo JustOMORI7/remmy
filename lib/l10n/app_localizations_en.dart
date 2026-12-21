@@ -1053,7 +1053,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String searchCommunityHint(String name) {
-    return 'Search in c/$name…';
+    return 'Search communities…';
   }
 
   @override
@@ -2148,4 +2148,83 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get couldNotBlockCommunity =>
       'Couldn\'t blacklist the community. Try again.';
+
+  @override
+  String get filters => 'Filters';
+
+  @override
+  String get filtersSubtitle =>
+      'Communities, people, keywords and patterns hidden from feeds';
+
+  @override
+  String get addFilter => 'Add filter';
+
+  @override
+  String get filterTypeCommunity => 'Community';
+
+  @override
+  String get filterTypePerson => 'Person';
+
+  @override
+  String get filterTypeKeyword => 'Keyword';
+
+  @override
+  String get filterTypeRegex => 'Regular expression';
+
+  @override
+  String get filterTargetPosts => 'Posts';
+
+  @override
+  String get filterTargetComments => 'Comments';
+
+  @override
+  String get filterTargetBoth => 'Posts & comments';
+
+  @override
+  String get filterAppliesTo => 'Applies to';
+
+  @override
+  String get filterKeywordHint => 'e.g. crypto giveaway';
+
+  @override
+  String get filterRegexHint => 'e.g. ^\\[removed\\].*spam\$';
+
+  @override
+  String get filterRegexInvalid => 'Invalid regular expression.';
+
+  @override
+  String get filterPatternTooLong =>
+      'Pattern is too long (max 500 characters).';
+
+  @override
+  String get filterPatternEmpty => 'Enter a keyword or pattern.';
+
+  @override
+  String get filtersEmptyCommunities => 'No communities filtered.';
+
+  @override
+  String get filtersEmptyPeople => 'No people filtered.';
+
+  @override
+  String get filtersEmptyPosts => 'No post filters.';
+
+  @override
+  String get filtersEmptyComments => 'No comment filters.';
+
+  @override
+  String get filterAdded => 'Filter added';
+
+  @override
+  String get filterRemoved => 'Filter removed';
+
+  @override
+  String get searchPersonHint => 'Search people…';
+
+  @override
+  String get hidePostsByUser => 'Hide posts and comments by this user';
+
+  @override
+  String hidePostsByUserSubtitle(String name) {
+    return 'Everything by u/$name will be hidden from feeds';
+  }
 }

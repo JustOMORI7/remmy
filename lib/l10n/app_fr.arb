@@ -340,7 +340,7 @@
   "noPostsYet": "Pas encore de posts",
   "noVisiblePostsCommunity": "Cette communauté n'a aucun post visible pour le moment.",
   "searchInCommunity": "Rechercher dans cette communauté",
-  "searchCommunityHint": "Rechercher dans c/{name}…",
+  "searchCommunityHint": "Rechercher des communautés…",
   "searchThisCommunity": "Rechercher dans cette communauté",
   "resultsCommunityOnly": "Les résultats sont limités à cette communauté.",
   "noMatches": "Aucun résultat",
@@ -1082,5 +1082,37 @@
       }
     }
   },
-  "couldNotBlockCommunity": "Impossible de mettre la communauté sur liste noire. Réessayez."
+  "couldNotBlockCommunity": "Impossible de mettre la communauté sur liste noire. Réessayez.",
+  "filters": "Filtres",
+  "filtersSubtitle": "Communautés, personnes, mots-clés et motifs masqués des fils",
+  "addFilter": "Ajouter un filtre",
+  "filterTypeCommunity": "Communauté",
+  "filterTypePerson": "Personne",
+  "filterTypeKeyword": "Mot-clé",
+  "filterTypeRegex": "Expression régulière",
+  "filterTargetPosts": "Publications",
+  "filterTargetComments": "Commentaires",
+  "filterTargetBoth": "Publications et commentaires",
+  "filterAppliesTo": "S'applique à",
+  "filterKeywordHint": "ex. cadeau crypto",
+  "filterRegexHint": "ex. ^\\[removed\\].*spam$",
+  "filterRegexInvalid": "Expression régulière invalide.",
+  "filterPatternTooLong": "Motif trop long (500 caractères max).",
+  "filterPatternEmpty": "Saisissez un mot-clé ou un motif.",
+  "filtersEmptyCommunities": "Aucune communauté filtrée.",
+  "filtersEmptyPeople": "Aucune personne filtrée.",
+  "filtersEmptyPosts": "Aucun filtre de publications.",
+  "filtersEmptyComments": "Aucun filtre de commentaires.",
+  "filterAdded": "Filtre ajouté",
+  "filterRemoved": "Filtre retiré",
+  "searchPersonHint": "Rechercher des personnes…",
+  "hidePostsByUser": "Masquer les publications et commentaires de cet utilisateur",
+  "hidePostsByUserSubtitle": "Tout de u/{name} sera masqué des fils",
+  "@hidePostsByUserSubtitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

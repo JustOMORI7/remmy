@@ -2060,7 +2060,7 @@ abstract class AppLocalizations {
   /// No description provided for @searchCommunityHint.
   ///
   /// In en, this message translates to:
-  /// **'Search in c/{name}…'**
+  /// **'Search communities…'**
   String searchCommunityHint(String name);
 
   /// No description provided for @searchThisCommunity.
@@ -3976,6 +3976,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t blacklist the community. Try again.'**
   String get couldNotBlockCommunity;
+
+  /// No description provided for @filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get filters;
+
+  /// No description provided for @filtersSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Communities, people, keywords and patterns hidden from feeds'**
+  String get filtersSubtitle;
+
+  /// No description provided for @addFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Add filter'**
+  String get addFilter;
+
+  /// No description provided for @filterTypeCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'Community'**
+  String get filterTypeCommunity;
+
+  /// No description provided for @filterTypePerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Person'**
+  String get filterTypePerson;
+
+  /// No description provided for @filterTypeKeyword.
+  ///
+  /// In en, this message translates to:
+  /// **'Keyword'**
+  String get filterTypeKeyword;
+
+  /// No description provided for @filterTypeRegex.
+  ///
+  /// In en, this message translates to:
+  /// **'Regular expression'**
+  String get filterTypeRegex;
+
+  /// No description provided for @filterTargetPosts.
+  ///
+  /// In en, this message translates to:
+  /// **'Posts'**
+  String get filterTargetPosts;
+
+  /// No description provided for @filterTargetComments.
+  ///
+  /// In en, this message translates to:
+  /// **'Comments'**
+  String get filterTargetComments;
+
+  /// No description provided for @filterTargetBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Posts & comments'**
+  String get filterTargetBoth;
+
+  /// No description provided for @filterAppliesTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Applies to'**
+  String get filterAppliesTo;
+
+  /// No description provided for @filterKeywordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. crypto giveaway'**
+  String get filterKeywordHint;
+
+  /// No description provided for @filterRegexHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. ^\\[removed\\].*spam\$'**
+  String get filterRegexHint;
+
+  /// No description provided for @filterRegexInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid regular expression.'**
+  String get filterRegexInvalid;
+
+  /// No description provided for @filterPatternTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Pattern is too long (max 500 characters).'**
+  String get filterPatternTooLong;
+
+  /// No description provided for @filterPatternEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a keyword or pattern.'**
+  String get filterPatternEmpty;
+
+  /// No description provided for @filtersEmptyCommunities.
+  ///
+  /// In en, this message translates to:
+  /// **'No communities filtered.'**
+  String get filtersEmptyCommunities;
+
+  /// No description provided for @filtersEmptyPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'No people filtered.'**
+  String get filtersEmptyPeople;
+
+  /// No description provided for @filtersEmptyPosts.
+  ///
+  /// In en, this message translates to:
+  /// **'No post filters.'**
+  String get filtersEmptyPosts;
+
+  /// No description provided for @filtersEmptyComments.
+  ///
+  /// In en, this message translates to:
+  /// **'No comment filters.'**
+  String get filtersEmptyComments;
+
+  /// No description provided for @filterAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter added'**
+  String get filterAdded;
+
+  /// No description provided for @filterRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter removed'**
+  String get filterRemoved;
+
+  /// No description provided for @searchPersonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search people…'**
+  String get searchPersonHint;
+
+  /// No description provided for @hidePostsByUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide posts and comments by this user'**
+  String get hidePostsByUser;
+
+  /// No description provided for @hidePostsByUserSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything by u/{name} will be hidden from feeds'**
+  String hidePostsByUserSubtitle(String name);
 }
 
 class _AppLocalizationsDelegate
