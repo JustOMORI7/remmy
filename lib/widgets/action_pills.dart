@@ -35,6 +35,7 @@ class VotePill extends StatelessWidget {
           Expanded(
             child: _VoteButton(
               semanticLabel: l.swipeUpvote,
+              activeColor: myVote == 1 ? context.colors.accent : null,
               onTap: enabled ? () => onVote(1) : null,
               child: AnimatedScale(
                 scale: myVote == 1 ? 1.18 : 1,
@@ -77,6 +78,7 @@ class VotePill extends StatelessWidget {
           Expanded(
             child: _VoteButton(
               semanticLabel: l.swipeDownvote,
+              activeColor: myVote == -1 ? context.colors.downvote : null,
               onTap: enabled ? () => onVote(-1) : null,
               child: AnimatedScale(
                 scale: myVote == -1 ? 1.18 : 1,
@@ -236,11 +238,16 @@ class _VoteButton extends StatelessWidget {
     required this.child,
     required this.onTap,
     required this.semanticLabel,
+    this.activeColor,
   });
 
   final Widget child;
   final VoidCallback? onTap;
   final String semanticLabel;
+
+  /// Non-null when this vote direction is active: tints the circular
+  /// backdrop behind the arrow (transparent when inactive).
+  final Color? activeColor;
 
   @override
   Widget build(BuildContext context) {
@@ -251,9 +258,15 @@ class _VoteButton extends StatelessWidget {
         onTap: onTap,
         radius: 20,
         containedInkWell: true,
-        child: SizedBox(
-          height: 38,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 160),
+          curve: Curves.easeOut,
           width: 38,
+          height: 38,
+          decoration: BoxDecoration(
+            color: activeColor?.withValues(alpha: 0.14) ?? Colors.transparent,
+            shape: BoxShape.circle,
+          ),
           child: Center(child: child),
         ),
       ),

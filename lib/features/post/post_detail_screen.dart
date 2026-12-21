@@ -1964,6 +1964,9 @@ class _CommentTile extends StatelessWidget {
                                       color: view.myVote == 1
                                           ? context.colors.accent
                                           : context.colors.textSecondary,
+                                      activeColor: view.myVote == 1
+                                          ? context.colors.accent
+                                          : null,
                                       onTap: () => onVote(1),
                                     ),
                                     Padding(
@@ -1984,6 +1987,9 @@ class _CommentTile extends StatelessWidget {
                                       color: view.myVote == -1
                                           ? context.colors.downvote
                                           : context.colors.textSecondary,
+                                      activeColor: view.myVote == -1
+                                          ? context.colors.downvote
+                                          : null,
                                       onTap: () => onVote(-1),
                                     ),
                                     SizedBox(width: 8),
@@ -2023,19 +2029,31 @@ class _VoteIcon extends StatelessWidget {
     required this.icon,
     required this.color,
     required this.onTap,
+    this.activeColor,
   });
 
   final IconData icon;
   final Color color;
   final VoidCallback onTap;
 
+  /// Non-null when active: tints the circular backdrop behind the arrow.
+  final Color? activeColor;
+
   @override
   Widget build(BuildContext context) {
     return InkResponse(
       onTap: onTap,
       radius: 22,
-      child: Padding(
-        padding: const EdgeInsets.all(7),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 160),
+        curve: Curves.easeOut,
+        width: 36,
+        height: 36,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: activeColor?.withValues(alpha: 0.14) ?? Colors.transparent,
+          shape: BoxShape.circle,
+        ),
         child: Icon(icon, size: 20, color: color),
       ),
     );
