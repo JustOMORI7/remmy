@@ -989,7 +989,6 @@ class _CommentResultTile extends StatelessWidget {
                   data: view.comment.content,
                   instanceBase: instanceBase,
                   compact: true,
-                  selectable: true,
                 ),
                 const SizedBox(height: 7),
                 Text(

@@ -102,9 +102,13 @@ class MarkdownView extends StatelessWidget {
       height: 1.5,
     );
 
-    return MarkdownBody(
+    // NOTE: do not enable flutter_markdown's own `selectable` spans:
+    // they build stock SelectableText whose Android toolbar (via the
+    // material_ui fork) can paint a full-screen veil. SelectionArea
+    // below provides the same long-press semantics safely.
+    final body = MarkdownBody(
       data: data,
-      selectable: selectable,
+      selectable: false,
       shrinkWrap: true,
       fitContent: true,
       onTapLink: (text, href, title) {
@@ -275,6 +279,9 @@ class MarkdownView extends StatelessWidget {
         blockSpacing: compact ? 6 : 8,
       ),
     );
+    if (!selectable) return body;
+    // Default material_ui/Flutter selection handles and context menu.
+    return SelectionArea(child: body);
   }
 }
 

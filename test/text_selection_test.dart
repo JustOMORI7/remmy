@@ -51,13 +51,9 @@ void main() {
 
     expect(find.textContaining('Selectable body'), findsWidgets);
 
-    // flutter_markdown selectable mode builds SelectableText.rich spans
-    // (from flutter/material, not the material_ui fork), so match by
-    // runtime type name rather than byType.
-    final selectable = find.byWidgetPredicate(
-      (w) => w.runtimeType.toString() == 'SelectableText',
-    );
-    expect(selectable, findsWidgets);
+    // Selection is provided by SelectionArea (safe controls), not by
+    // flutter_markdown's own selectable spans.
+    expect(find.byType(SelectionArea), findsWidgets);
   });
 
   testWidgets('non-selectable MarkdownView has no SelectableText',
@@ -89,11 +85,6 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(
-      find.byWidgetPredicate(
-        (w) => w.runtimeType.toString() == 'SelectableText',
-      ),
-      findsNothing,
-    );
+    expect(find.byType(SelectionArea), findsNothing);
   });
 }

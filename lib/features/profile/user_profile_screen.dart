@@ -1037,7 +1037,6 @@ class _UserCommentTile extends StatelessWidget {
                       data: view.comment.content,
                       instanceBase: instanceBase,
                       compact: true,
-                      selectable: true,
                     );
                   },
                 ),

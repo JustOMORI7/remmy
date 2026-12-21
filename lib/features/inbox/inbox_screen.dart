@@ -670,7 +670,6 @@ class _NotificationTile extends StatelessWidget {
                             data: view.comment.content,
                             instanceBase: instanceBase,
                             compact: true,
-                            selectable: true,
                           ),
                   ),
                   const SizedBox(height: 9),
