@@ -2142,4 +2142,38 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get commentCopied => 'Commentaire copié';
+
+  @override
+  String get blacklistCommunity => 'Mettre la communauté sur liste noire';
+
+  @override
+  String get removeFromBlacklist => 'Retirer de la liste noire';
+
+  @override
+  String get blacklistedCommunities => 'Communautés mises sur liste noire';
+
+  @override
+  String get blacklistedCommunitiesSubtitle =>
+      'Communautés masquées de vos fils';
+
+  @override
+  String get blacklistEmpty => 'Aucune communauté sur liste noire.';
+
+  @override
+  String blacklistedMsg(String name) {
+    return 'c/$name mise sur liste noire';
+  }
+
+  @override
+  String removedFromBlacklistMsg(String name) {
+    return 'c/$name retiré de la liste noire';
+  }
+
+  @override
+  String get blacklistNote =>
+      'Les publications de ces communautés n\'apparaîtront pas dans l\'accueil, Tout ou Local.';
+
+  @override
+  String get couldNotBlockCommunity =>
+      'Impossible de mettre la communauté sur liste noire. Réessayez.';
 }

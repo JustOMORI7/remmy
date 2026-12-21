@@ -31,6 +31,7 @@ import '../../widgets/swipe_actions.dart';
 import '../../widgets/state_views.dart';
 import '../auth/auth_gate.dart';
 import '../create/edit_post_screen.dart';
+import '../communities/communities_controller.dart';
 import '../community/community_screen.dart';
 import '../profile/profile_screen.dart';
 import '../profile/user_profile_screen.dart';
@@ -583,6 +584,35 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
     }
   }
 
+  Future<void> _blacklistPostCommunity() async {
+    final post = _post;
+    if (post == null) return;
+    final l = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final navigator = Navigator.of(context);
+    try {
+      final ok = await context.read<CommunitiesController>().blacklistCommunity(
+            CommunitySummary.fromCommunitySummary(post.community),
+          );
+      if (!mounted) return;
+      if (!ok) {
+        messenger.showSnackBar(
+          SnackBar(content: Text(l.couldNotBlockCommunity)),
+        );
+        return;
+      }
+      messenger.showSnackBar(
+        SnackBar(content: Text(l.blacklistedMsg(post.community.name))),
+      );
+      navigator.pop();
+    } on Object catch (error) {
+      if (!mounted) return;
+      messenger.showSnackBar(
+        SnackBar(content: Text(friendlyLocalized(l, error))),
+      );
+    }
+  }
+
   Future<void> _hidePost() async {
     final l = AppLocalizations.of(context);
     final post = _post;
@@ -798,6 +828,8 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                           SnackBar(content: Text(l.titleCopied)),
                         );
                       }
+                    case 'blacklist':
+                      _blacklistPostCommunity();
                     case 'copy_body':
                       if (_post!.post.body.trim().isNotEmpty) {
                         Clipboard.setData(
@@ -850,6 +882,10 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                         value: 'copy_body',
                         child: Text(l.copyBody),
                       ),
+                    PopupMenuItem(
+                      value: 'blacklist',
+                      child: Text(l.blacklistCommunity),
+                    ),
                   ];
                 },
               ),

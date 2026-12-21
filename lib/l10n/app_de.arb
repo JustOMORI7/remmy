@@ -1059,5 +1059,28 @@
   "copyCommentBody": "Kommentar kopieren",
   "titleCopied": "Titel kopiert",
   "bodyCopied": "Text kopiert",
-  "commentCopied": "Kommentar kopiert"
+  "commentCopied": "Kommentar kopiert",
+  "blacklistCommunity": "Community auf die Schwarze Liste setzen",
+  "removeFromBlacklist": "Von der Schwarzen Liste entfernen",
+  "blacklistedCommunities": "Schwarze Liste (Communities)",
+  "blacklistedCommunitiesSubtitle": "Communities, die aus deinen Feeds ausgeblendet werden",
+  "blacklistEmpty": "Keine Communities auf der Schwarzen Liste.",
+  "blacklistedMsg": "{name} auf die Schwarze Liste gesetzt",
+  "removedFromBlacklistMsg": "{name} von der Schwarzen Liste entfernt",
+  "blacklistNote": "Beiträge dieser Communities erscheinen nicht in Start, Alle oder Lokal.",
+  "@blacklistedMsg": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@removedFromBlacklistMsg": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "couldNotBlockCommunity": "Community konnte nicht gesperrt werden. Versuche es erneut."
 }

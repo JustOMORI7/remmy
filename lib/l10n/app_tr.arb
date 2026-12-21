@@ -1059,5 +1059,28 @@
   "copyCommentBody": "Yorumu kopyala",
   "titleCopied": "Başlık kopyalandı",
   "bodyCopied": "Metin kopyalandı",
-  "commentCopied": "Yorum kopyalandı"
+  "commentCopied": "Yorum kopyalandı",
+  "blacklistCommunity": "Topluluğu kara listeye ekle",
+  "removeFromBlacklist": "Kara listeden kaldır",
+  "blacklistedCommunities": "Kara listedeki topluluklar",
+  "blacklistedCommunitiesSubtitle": "Akışlarında gizlenen topluluklar",
+  "blacklistEmpty": "Kara listede topluluk yok.",
+  "blacklistedMsg": "{name} kara listeye eklendi",
+  "removedFromBlacklistMsg": "{name} kara listeden kaldırıldı",
+  "blacklistNote": "Bu toplulukların gönderileri Ana Sayfa, Tümü ve Yerel akışlarında görünmez.",
+  "@blacklistedMsg": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@removedFromBlacklistMsg": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "couldNotBlockCommunity": "Topluluk kara listeye eklenemedi. Tekrar dene."
 }

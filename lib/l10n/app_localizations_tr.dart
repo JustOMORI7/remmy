@@ -2119,4 +2119,38 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get commentCopied => 'Yorum kopyalandı';
+
+  @override
+  String get blacklistCommunity => 'Topluluğu kara listeye ekle';
+
+  @override
+  String get removeFromBlacklist => 'Kara listeden kaldır';
+
+  @override
+  String get blacklistedCommunities => 'Kara listedeki topluluklar';
+
+  @override
+  String get blacklistedCommunitiesSubtitle =>
+      'Akışlarında gizlenen topluluklar';
+
+  @override
+  String get blacklistEmpty => 'Kara listede topluluk yok.';
+
+  @override
+  String blacklistedMsg(String name) {
+    return '$name kara listeye eklendi';
+  }
+
+  @override
+  String removedFromBlacklistMsg(String name) {
+    return '$name kara listeden kaldırıldı';
+  }
+
+  @override
+  String get blacklistNote =>
+      'Bu toplulukların gönderileri Ana Sayfa, Tümü ve Yerel akışlarında görünmez.';
+
+  @override
+  String get couldNotBlockCommunity =>
+      'Topluluk kara listeye eklenemedi. Tekrar dene.';
 }

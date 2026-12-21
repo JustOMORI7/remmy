@@ -2063,4 +2063,35 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get commentCopied => 'コメントをコピーしました';
+
+  @override
+  String get blacklistCommunity => 'コミュニティをブラックリストに追加';
+
+  @override
+  String get removeFromBlacklist => 'ブラックリストから削除';
+
+  @override
+  String get blacklistedCommunities => 'ブラックリストのコミュニティ';
+
+  @override
+  String get blacklistedCommunitiesSubtitle => 'フィードに表示されないコミュニティ';
+
+  @override
+  String get blacklistEmpty => 'ブラックリストのコミュニティはありません。';
+
+  @override
+  String blacklistedMsg(String name) {
+    return 'c/$name をブラックリストに追加しました';
+  }
+
+  @override
+  String removedFromBlacklistMsg(String name) {
+    return 'c/$name をブラックリストから削除しました';
+  }
+
+  @override
+  String get blacklistNote => 'これらのコミュニティの投稿はホーム、すべて、ローカルに表示されません。';
+
+  @override
+  String get couldNotBlockCommunity => 'コミュニティをブラックリストに追加できませんでした。もう一度お試しください。';
 }

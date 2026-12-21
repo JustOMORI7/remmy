@@ -3922,6 +3922,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Comment copied'**
   String get commentCopied;
+
+  /// No description provided for @blacklistCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'Blacklist community'**
+  String get blacklistCommunity;
+
+  /// No description provided for @removeFromBlacklist.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from blacklist'**
+  String get removeFromBlacklist;
+
+  /// No description provided for @blacklistedCommunities.
+  ///
+  /// In en, this message translates to:
+  /// **'Blacklisted communities'**
+  String get blacklistedCommunities;
+
+  /// No description provided for @blacklistedCommunitiesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Communities hidden from your feeds'**
+  String get blacklistedCommunitiesSubtitle;
+
+  /// No description provided for @blacklistEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No blacklisted communities.'**
+  String get blacklistEmpty;
+
+  /// No description provided for @blacklistedMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Blacklisted c/{name}'**
+  String blacklistedMsg(String name);
+
+  /// No description provided for @removedFromBlacklistMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed c/{name} from blacklist'**
+  String removedFromBlacklistMsg(String name);
+
+  /// No description provided for @blacklistNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Posts from these communities won\'t appear in Home, All or Local feeds.'**
+  String get blacklistNote;
+
+  /// No description provided for @couldNotBlockCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t blacklist the community. Try again.'**
+  String get couldNotBlockCommunity;
 }
 
 class _AppLocalizationsDelegate

@@ -1059,5 +1059,28 @@
   "copyCommentBody": "Copier le commentaire",
   "titleCopied": "Titre copié",
   "bodyCopied": "Texte copié",
-  "commentCopied": "Commentaire copié"
+  "commentCopied": "Commentaire copié",
+  "blacklistCommunity": "Mettre la communauté sur liste noire",
+  "removeFromBlacklist": "Retirer de la liste noire",
+  "blacklistedCommunities": "Communautés mises sur liste noire",
+  "blacklistedCommunitiesSubtitle": "Communautés masquées de vos fils",
+  "blacklistEmpty": "Aucune communauté sur liste noire.",
+  "blacklistedMsg": "c/{name} mise sur liste noire",
+  "removedFromBlacklistMsg": "c/{name} retiré de la liste noire",
+  "blacklistNote": "Les publications de ces communautés n'apparaîtront pas dans l'accueil, Tout ou Local.",
+  "@blacklistedMsg": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@removedFromBlacklistMsg": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "couldNotBlockCommunity": "Impossible de mettre la communauté sur liste noire. Réessayez."
 }

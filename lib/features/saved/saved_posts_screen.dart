@@ -20,6 +20,7 @@ import '../profile/profile_screen.dart';
 import '../profile/user_profile_screen.dart';
 import '../shell/remmy_app_bar.dart';
 import '../shell/session_controller.dart';
+import '../communities/communities_controller.dart';
 
 class SavedPostsScreen extends StatefulWidget {
   const SavedPostsScreen({super.key});
@@ -60,6 +61,7 @@ class _SavedPostsScreenState extends State<SavedPostsScreen> {
     final feed = PostFeedController(
       repository: context.read<LemmyRepository>(),
       session: context.read<SessionController>(),
+      communities: context.read<CommunitiesController>(),
       savedOnly: true,
     );
     feed.loadInitial();

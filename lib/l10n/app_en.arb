@@ -1059,5 +1059,28 @@
   "copyCommentBody": "Copy comment",
   "titleCopied": "Title copied",
   "bodyCopied": "Body copied",
-  "commentCopied": "Comment copied"
+  "commentCopied": "Comment copied",
+  "blacklistCommunity": "Blacklist community",
+  "removeFromBlacklist": "Remove from blacklist",
+  "blacklistedCommunities": "Blacklisted communities",
+  "blacklistedCommunitiesSubtitle": "Communities hidden from your feeds",
+  "blacklistEmpty": "No blacklisted communities.",
+  "blacklistedMsg": "Blacklisted c/{name}",
+  "removedFromBlacklistMsg": "Removed c/{name} from blacklist",
+  "blacklistNote": "Posts from these communities won't appear in Home, All or Local feeds.",
+  "@blacklistedMsg": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@removedFromBlacklistMsg": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "couldNotBlockCommunity": "Couldn't blacklist the community. Try again."
 }

@@ -2114,4 +2114,38 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get commentCopied => 'Comment copied';
+
+  @override
+  String get blacklistCommunity => 'Blacklist community';
+
+  @override
+  String get removeFromBlacklist => 'Remove from blacklist';
+
+  @override
+  String get blacklistedCommunities => 'Blacklisted communities';
+
+  @override
+  String get blacklistedCommunitiesSubtitle =>
+      'Communities hidden from your feeds';
+
+  @override
+  String get blacklistEmpty => 'No blacklisted communities.';
+
+  @override
+  String blacklistedMsg(String name) {
+    return 'Blacklisted c/$name';
+  }
+
+  @override
+  String removedFromBlacklistMsg(String name) {
+    return 'Removed c/$name from blacklist';
+  }
+
+  @override
+  String get blacklistNote =>
+      'Posts from these communities won\'t appear in Home, All or Local feeds.';
+
+  @override
+  String get couldNotBlockCommunity =>
+      'Couldn\'t blacklist the community. Try again.';
 }

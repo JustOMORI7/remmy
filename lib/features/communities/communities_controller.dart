@@ -44,6 +44,19 @@ class CommunitySummary {
     );
   }
 
+  /// Builds a summary from a bare [Community] (e.g. a post's community,
+  /// where subscriber counts are unavailable).
+  factory CommunitySummary.fromCommunitySummary(Community community) {
+    return CommunitySummary(
+      id: community.id,
+      name: community.name,
+      title: community.title,
+      icon: community.icon,
+      actorId: community.actorId,
+      isNsfw: community.isNsfw,
+    );
+  }
+
   factory CommunitySummary.fromJson(Map<String, dynamic> json) {
     return CommunitySummary(
       id: (json['id'] as num?)?.toInt() ?? 0,
@@ -90,6 +103,7 @@ class CommunitiesController extends ChangeNotifier {
 
   static const _favoritesPrefix = 'communities.favorites.';
   static const _joinedPrefix = 'communities.joined.';
+  static const _blacklistPrefix = 'communities.blacklist.';
 
   final LemmyRepository _repository;
   final SessionController _session;
@@ -102,6 +116,8 @@ class CommunitiesController extends ChangeNotifier {
   List<CommunitySummary> _joined = <CommunitySummary>[];
   List<CommunitySummary> _favorites = <CommunitySummary>[];
   Set<int> _favoriteIds = <int>{};
+  List<CommunitySummary> _blacklist = <CommunitySummary>[];
+  Set<int> _blacklistIds = <int>{};
   int _generation = 0;
 
   List<CommunitySummary> get joined => List.unmodifiable(_joined);
@@ -115,16 +131,67 @@ class CommunitiesController extends ChangeNotifier {
   List<int> get joinedIds =>
       _joined.map((item) => item.id).toList(growable: false);
 
+  /// Locally blacklisted communities (hidden from feeds). Mirror of the
+  /// server-side blocks for signed-in users; the only store when anonymous.
+  List<CommunitySummary> get blacklistedCommunities =>
+      List.unmodifiable(_blacklist);
+  Set<int> get blacklistedIds => Set.unmodifiable(_blacklistIds);
+  bool isBlacklisted(int communityId) => _blacklistIds.contains(communityId);
+
+  String get _blacklistScope =>
+      '${_session.instanceHost}.${_session.activeAccountId ?? 'anon'}';
+
   Future<void> loadFavorites() async {
     final host = _session.instanceHost;
     if (host != _host) _host = host;
     final prefs = await SharedPreferences.getInstance();
     final raw = prefs.getString('$_favoritesPrefix$host');
     final joinedRaw = prefs.getString('$_joinedPrefix$host');
+    final blacklistRaw = prefs.getString('$_blacklistPrefix$_blacklistScope');
     _favorites = _decodeList(raw);
     _joined = _decodeList(joinedRaw);
+    _blacklist = _decodeList(blacklistRaw);
+    _blacklistIds = _blacklist.map((item) => item.id).toSet();
     _favoriteIds = _favorites.map((item) => item.id).toSet();
     notifyListeners();
+  }
+
+  /// Blacklists a community: server-side via the Lemmy block API when
+  /// signed in, local-only when anonymous. Returns true on success.
+  Future<bool> blacklistCommunity(CommunitySummary community) async {
+    if (isBlacklisted(community.id)) return true;
+    if (_session.isAuthenticated) {
+      final blocked = await _repository.blockCommunity(community.id, true);
+      if (!blocked) return false;
+    }
+    _blacklist = <CommunitySummary>[community, ..._blacklist]
+      ..sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+    _blacklistIds = _blacklist.map((item) => item.id).toSet();
+    notifyListeners();
+    await _persistBlacklist();
+    return true;
+  }
+
+  /// Removes a community from the blacklist (server unblock when signed in).
+  Future<bool> removeFromBlacklist(int communityId) async {
+    if (!isBlacklisted(communityId)) return true;
+    if (_session.isAuthenticated) {
+      final blocked = await _repository.blockCommunity(communityId, false);
+      if (blocked) return false;
+    }
+    _blacklist = _blacklist.where((item) => item.id != communityId).toList();
+    _blacklistIds = _blacklist.map((item) => item.id).toSet();
+    notifyListeners();
+    await _persistBlacklist();
+    return true;
+  }
+
+  Future<void> _persistBlacklist() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(
+      '$_blacklistPrefix$_blacklistScope',
+      jsonEncode(_blacklist.map((item) => item.toJson()).toList()),
+    );
   }
 
   Future<void> refreshJoined({bool bypassCache = false}) async {

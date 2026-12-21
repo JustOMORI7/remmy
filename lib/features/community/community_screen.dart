@@ -221,23 +221,34 @@ class _CommunityScreenState extends State<CommunityScreen> {
 
   Future<void> _toggleBlockCommunity(CommunityView view) async {
     final l = AppLocalizations.of(context);
-    final session = context.read<SessionController>();
-    if (!session.isAuthenticated) return;
-    final nextBlock = !view.blocked;
+    final communities = context.read<CommunitiesController>();
+    final isBlacklisted =
+        view.blocked || communities.isBlacklisted(view.community.id);
     try {
-      final blocked = await context
-          .read<LemmyRepository>()
-          .blockCommunity(view.community.id, nextBlock);
+      final bool ok;
+      if (isBlacklisted) {
+        ok = await communities.removeFromBlacklist(view.community.id);
+      } else {
+        ok = await communities.blacklistCommunity(
+          CommunitySummary.fromView(view),
+        );
+      }
       if (!mounted) return;
+      if (!ok) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(l.couldNotBlockCommunity)),
+        );
+        return;
+      }
       setState(() {
-        _community = view.copyWith(blocked: blocked);
+        _community = view.copyWith(blocked: !isBlacklisted);
       });
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            blocked
-                ? l.blockedCommunity(view.community.name)
-                : l.unblockedCommunity(view.community.name),
+            isBlacklisted
+                ? l.removedFromBlacklistMsg(view.community.name)
+                : l.blacklistedMsg(view.community.name),
           ),
         ),
       );
@@ -301,7 +312,7 @@ class _CommunityScreenState extends State<CommunityScreen> {
                     : context.colors.textSecondary,
               ),
             ),
-          if (community != null && session.isAuthenticated)
+          if (community != null)
             PopupMenuButton<String>(
               icon: const Icon(Icons.more_horiz_rounded, size: 21),
               onSelected: (value) {
@@ -311,7 +322,10 @@ class _CommunityScreenState extends State<CommunityScreen> {
                 PopupMenuItem(
                   value: 'block',
                   child: Text(
-                    community.blocked ? l.unblockCommunity : l.blockCommunity,
+                    community.blocked ||
+                            communities.isBlacklisted(community.community.id)
+                        ? l.removeFromBlacklist
+                        : l.blacklistCommunity,
                   ),
                 ),
               ],

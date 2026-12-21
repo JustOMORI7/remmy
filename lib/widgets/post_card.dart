@@ -11,6 +11,7 @@ import '../core/utils/relative_time.dart';
 import '../core/api/api_exception.dart';
 import '../data/models/post.dart';
 import '../data/repositories/lemmy_repository.dart';
+import '../features/communities/communities_controller.dart';
 import '../features/create/edit_post_screen.dart';
 import '../features/shell/session_controller.dart';
 import 'action_pills.dart';
@@ -619,6 +620,32 @@ class _PostMenu extends StatelessWidget {
     if (updated != null) onPostChanged?.call(updated);
   }
 
+  Future<void> _blacklistCommunity(BuildContext context) async {
+    final l = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      final communities = context.read<CommunitiesController>();
+      final ok = await communities.blacklistCommunity(
+        CommunitySummary.fromCommunitySummary(post.community),
+      );
+      if (!context.mounted) return;
+      if (!ok) {
+        messenger.showSnackBar(
+          SnackBar(content: Text(l.couldNotBlockCommunity)),
+        );
+        return;
+      }
+      messenger.showSnackBar(
+        SnackBar(content: Text(l.blacklistedMsg(post.community.name))),
+      );
+    } on Object catch (error) {
+      if (!context.mounted) return;
+      messenger.showSnackBar(
+        SnackBar(content: Text(friendlyLocalized(l, error))),
+      );
+    }
+  }
+
   Future<void> _delete(BuildContext context) async {
     final l = AppLocalizations.of(context);
     final confirmed = await showDialog<bool>(
@@ -693,6 +720,8 @@ class _PostMenu extends StatelessWidget {
                 SnackBar(content: Text(l.bodyCopied)),
               );
             }
+          case 'blacklist':
+            _blacklistCommunity(context);
           case 'open':
             final url = post.post.url;
             if (url != null) {
@@ -751,6 +780,13 @@ class _PostMenu extends StatelessWidget {
               label: l.copyBody,
             ),
           ),
+        PopupMenuItem(
+          value: 'blacklist',
+          child: _MenuRow(
+            icon: Icons.block_rounded,
+            label: l.blacklistCommunity,
+          ),
+        ),
         if (post.post.url != null)
           PopupMenuItem(
             value: 'open',

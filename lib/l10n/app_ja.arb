@@ -1059,5 +1059,28 @@
   "copyCommentBody": "コメントをコピー",
   "titleCopied": "タイトルをコピーしました",
   "bodyCopied": "本文をコピーしました",
-  "commentCopied": "コメントをコピーしました"
+  "commentCopied": "コメントをコピーしました",
+  "blacklistCommunity": "コミュニティをブラックリストに追加",
+  "removeFromBlacklist": "ブラックリストから削除",
+  "blacklistedCommunities": "ブラックリストのコミュニティ",
+  "blacklistedCommunitiesSubtitle": "フィードに表示されないコミュニティ",
+  "blacklistEmpty": "ブラックリストのコミュニティはありません。",
+  "blacklistedMsg": "c/{name} をブラックリストに追加しました",
+  "removedFromBlacklistMsg": "c/{name} をブラックリストから削除しました",
+  "blacklistNote": "これらのコミュニティの投稿はホーム、すべて、ローカルに表示されません。",
+  "@blacklistedMsg": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@removedFromBlacklistMsg": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "couldNotBlockCommunity": "コミュニティをブラックリストに追加できませんでした。もう一度お試しください。"
 }

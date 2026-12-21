@@ -61,6 +61,7 @@ class HomeScreenState extends State<HomeScreen>
       sort: settings.defaultPostSort,
     );
     _scrollController = ScrollController()..addListener(_onScroll);
+    context.read<CommunitiesController>().addListener(_onBlacklistChanged);
     _controller.loadInitial();
   }
 
@@ -78,6 +79,10 @@ class HomeScreenState extends State<HomeScreen>
     if (_scrollController.position.extentAfter < 700) {
       _controller.loadMore();
     }
+  }
+
+  void _onBlacklistChanged() {
+    _controller.pruneBlacklisted();
   }
 
   Future<void> _refresh() async {

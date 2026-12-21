@@ -8,6 +8,11 @@ import '../communities/communities_controller.dart';
 import '../shell/session_controller.dart';
 
 /// Paginated post feed used by Home, communities and saved posts.
+///
+/// Blacklisted communities (see CommunitiesController) are filtered out
+/// with a bounded fill-up loop: filtered pages keep fetching the next
+/// cursor until a full visible batch arrives or the server ends, so feeds
+/// never render short/empty just because a whole page was blacklisted.
 class PostFeedController extends BaseController {
   PostFeedController({
     required LemmyRepository repository,
@@ -64,6 +69,83 @@ class PostFeedController extends BaseController {
       communityId == null &&
       !savedOnly &&
       _listingType == PostListingType.subscribed;
+
+  Set<int> get _blacklistedIds => _communities?.blacklistedIds ?? const <int>{};
+
+  /// Max server pages fetched per user-triggered load while filling a
+  /// batch past blacklisted posts (bounds network use).
+  static const int _maxFillFetches = 5;
+
+  /// True when this feed should hide blacklisted communities. A dedicated
+  /// community feed always shows its own community's posts.
+  bool get _applyBlacklist => communityId == null;
+
+  List<PostView> _visibleOnly(List<PostView> posts) {
+    if (!_applyBlacklist) return posts;
+    final blocked = _blacklistedIds;
+    if (blocked.isEmpty) return posts;
+    return posts
+        .where((post) => !blocked.contains(post.community.id))
+        .toList(growable: false);
+  }
+
+  /// Fetches pages (starting at [page]/[cursor]) until [target] fresh
+  /// visible posts are collected, the server ends, or [_maxFillFetches]
+  /// requests were made. Returns the fresh posts plus pagination state.
+  /// [firstPage]/[firstCursor] seed a page already fetched by the caller.
+  Future<
+      ({
+        List<PostView> fresh,
+        String? cursor,
+        bool hasMore,
+        int pagesFetched
+      })> _fetchFilledBatch({
+    required int page,
+    required String? cursor,
+    required bool firstPage,
+    PostPage? firstResult,
+  }) async {
+    final fresh = <PostView>[];
+    var currentPage = page;
+    var currentCursor = cursor;
+    var result = firstResult;
+    var fetches = 0;
+    var lastServerHasMore = true;
+    while (fresh.length < pageSize) {
+      result ??= await _repository.getPosts(
+        listingType: _listingType,
+        sort: _sort,
+        page: currentPage,
+        limit: pageSize,
+        communityId: communityId,
+        savedOnly: savedOnly,
+        pageCursor: firstPage && fetches == 0 ? null : currentCursor,
+      );
+      fetches++;
+      final visible = _visibleOnly(result.posts)
+          .where((post) => _seenIds.add(post.post.id))
+          .toList(growable: false);
+      fresh.addAll(visible);
+      currentCursor = result.nextCursor;
+      lastServerHasMore =
+          result.nextCursor != null || result.posts.length >= pageSize;
+      currentPage += 1;
+      result = null;
+      firstPage = false;
+      if (fresh.length >= pageSize) {
+        // Batch full; keep hasMore from the server's last page signal,
+        // but do not fetch further just to fill.
+        break;
+      }
+      if (!lastServerHasMore || fetches >= _maxFillFetches) break;
+    }
+    return (
+      fresh: fresh,
+      cursor: currentCursor,
+      hasMore: lastServerHasMore,
+      pagesFetched: fetches,
+    );
+  }
 
   Future<({List<PostView> posts, String? nextCursor, bool hasMore})>
       _fetchLocalSubscribedPage(int page) async {
@@ -125,6 +207,7 @@ class PostFeedController extends BaseController {
     }
     _error = null;
     _loadMoreError = null;
+    _seenIds = <int>{};
     notifySafely();
 
     try {
@@ -141,21 +224,17 @@ class PostFeedController extends BaseController {
         notifySafely();
         return;
       }
-      final result = await _repository.getPosts(
-        listingType: _listingType,
-        sort: _sort,
+      final batch = await _fetchFilledBatch(
         page: 1,
-        limit: pageSize,
-        communityId: communityId,
-        savedOnly: savedOnly,
+        cursor: null,
+        firstPage: true,
       );
       _posts
         ..clear()
-        ..addAll(_deduplicate(result.posts));
-      _seenIds = _posts.map((post) => post.post.id).toSet();
-      _cursor = result.nextCursor;
-      _nextPage = 2;
-      _hasMore = result.nextCursor != null || result.posts.length >= pageSize;
+        ..addAll(batch.fresh);
+      _cursor = batch.cursor;
+      _nextPage = 1 + batch.pagesFetched;
+      _hasMore = batch.hasMore;
       _initialLoading = false;
       notifySafely();
     } on Object catch (error) {
@@ -185,22 +264,16 @@ class PostFeedController extends BaseController {
         notifySafely();
         return;
       }
-      final result = await _repository.getPosts(
-        listingType: _listingType,
-        sort: _sort,
+      final batch = await _fetchFilledBatch(
         page: _nextPage,
-        limit: pageSize,
-        communityId: communityId,
-        savedOnly: savedOnly,
-        pageCursor: _cursor,
+        cursor: _cursor,
+        firstPage: false,
       );
-      final fresh = result.posts
-          .where((post) => _seenIds.add(post.post.id))
-          .toList(growable: false);
+      final fresh = batch.fresh;
       _posts.addAll(fresh);
-      _cursor = result.nextCursor;
-      _hasMore = result.nextCursor != null || result.posts.length >= pageSize;
-      _nextPage += 1;
+      _cursor = batch.cursor;
+      _hasMore = batch.hasMore;
+      _nextPage += batch.pagesFetched;
       _loadingMore = false;
       notifySafely();
     } on Object catch (error) {
@@ -238,6 +311,23 @@ class PostFeedController extends BaseController {
     _hasMore = true;
     _error = null;
     _loadMoreError = null;
+  }
+
+  /// Drops loaded posts from newly blacklisted communities and refills
+  /// from the current position. Called after a blacklist change.
+  Future<void> pruneBlacklisted() async {
+    if (!_applyBlacklist) return;
+    final blocked = _blacklistedIds;
+    if (blocked.isEmpty) return;
+    final before = _posts.length;
+    _posts.removeWhere((post) => blocked.contains(post.community.id));
+    for (final post in _posts) {
+      _seenIds.add(post.post.id);
+    }
+    notifySafely();
+    if (_posts.length != before) {
+      await loadMore();
+    }
   }
 
   bool removePost(int postId) {

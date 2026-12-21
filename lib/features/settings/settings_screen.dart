@@ -20,6 +20,8 @@ import '../../data/models/enums.dart';
 import '../../data/repositories/lemmy_repository.dart';
 import '../../core/utils/relative_time.dart';
 import '../../widgets/avatars.dart';
+import 'blacklisted_communities_screen.dart';
+import '../communities/communities_controller.dart';
 import '../auth/login_screen.dart';
 import '../profile/profile_screen.dart';
 import '../shell/remmy_app_bar.dart';
@@ -1639,6 +1641,21 @@ class _FeedSettingsPage extends StatelessWidget {
                       trailing: _StaticBadge(
                           label: listingTypeLabel(l, settings.defaultListing)),
                       onTap: () => _pickListing(context, settings),
+                    ),
+                    Divider(height: 1),
+                    _SettingRow(
+                      icon: Icons.block_rounded,
+                      title: l.blacklistedCommunities,
+                      subtitle: l.blacklistedCommunitiesSubtitle,
+                      trailing: _StaticBadge(
+                        label:
+                            '${context.watch<CommunitiesController>().blacklistedCommunities.length}',
+                      ),
+                      onTap: () => Navigator.of(context).push<void>(
+                        MaterialPageRoute(
+                          builder: (_) => const BlacklistedCommunitiesScreen(),
+                        ),
+                      ),
                     ),
                     Divider(height: 1),
                     _SettingRow(
