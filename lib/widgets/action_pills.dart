@@ -29,13 +29,18 @@ class VotePill extends StatelessWidget {
     final downColor =
         myVote == -1 ? context.colors.downvote : context.colors.textSecondary;
 
+    final pillColor = myVote == 1
+        ? context.colors.accent.withValues(alpha: 0.18)
+        : myVote == -1
+            ? context.colors.downvote.withValues(alpha: 0.18)
+            : null;
     return _PillSurface(
+      backgroundColor: pillColor,
       child: Row(
         children: [
           Expanded(
             child: _VoteButton(
               semanticLabel: l.swipeUpvote,
-              activeColor: myVote == 1 ? context.colors.accent : null,
               onTap: enabled ? () => onVote(1) : null,
               child: AnimatedScale(
                 scale: myVote == 1 ? 1.18 : 1,
@@ -78,7 +83,6 @@ class VotePill extends StatelessWidget {
           Expanded(
             child: _VoteButton(
               semanticLabel: l.swipeDownvote,
-              activeColor: myVote == -1 ? context.colors.downvote : null,
               onTap: enabled ? () => onVote(-1) : null,
               child: AnimatedScale(
                 scale: myVote == -1 ? 1.18 : 1,
@@ -202,29 +206,41 @@ class _PillSurface extends StatelessWidget {
     this.child,
     this.onTap,
     this.semanticLabel,
+    this.backgroundColor,
   });
 
   final Widget? child;
   final VoidCallback? onTap;
   final String? semanticLabel;
 
+  /// When non-null, overrides the raised surface colour (animated).
+  /// Used by VotePill to tint the whole pill for the active vote.
+  final Color? backgroundColor;
+
   @override
   Widget build(BuildContext context) {
     return Semantics(
       button: onTap != null,
       label: semanticLabel,
-      child: Material(
-        color: context.colors.surfaceRaised,
-        borderRadius: BorderRadius.circular(19),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 160),
+        curve: Curves.easeOut,
+        decoration: BoxDecoration(
+          color: backgroundColor ?? context.colors.surfaceRaised,
+          borderRadius: BorderRadius.circular(19),
+        ),
         clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: SizedBox(
-            height: 38,
-            width: double.infinity,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 4),
-              child: child,
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            onTap: onTap,
+            child: SizedBox(
+              height: 38,
+              width: double.infinity,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 4),
+                child: child,
+              ),
             ),
           ),
         ),
@@ -238,16 +254,11 @@ class _VoteButton extends StatelessWidget {
     required this.child,
     required this.onTap,
     required this.semanticLabel,
-    this.activeColor,
   });
 
   final Widget child;
   final VoidCallback? onTap;
   final String semanticLabel;
-
-  /// Non-null when this vote direction is active: tints the circular
-  /// backdrop behind the arrow (transparent when inactive).
-  final Color? activeColor;
 
   @override
   Widget build(BuildContext context) {
@@ -258,15 +269,9 @@ class _VoteButton extends StatelessWidget {
         onTap: onTap,
         radius: 20,
         containedInkWell: true,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 160),
-          curve: Curves.easeOut,
-          width: 38,
+        child: SizedBox(
           height: 38,
-          decoration: BoxDecoration(
-            color: activeColor?.withValues(alpha: 0.14) ?? Colors.transparent,
-            shape: BoxShape.circle,
-          ),
+          width: 38,
           child: Center(child: child),
         ),
       ),

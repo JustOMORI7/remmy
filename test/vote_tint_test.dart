@@ -19,12 +19,18 @@ Widget _app(Widget child) {
   );
 }
 
-Color? _backdropColor(WidgetTester tester, int index) {
+Color? _pillColor(WidgetTester tester) {
   final containers = tester
       .widgetList<AnimatedContainer>(find.byType(AnimatedContainer))
       .toList();
-  final deco = containers[index].decoration as BoxDecoration?;
-  return deco?.color;
+  for (final container in containers) {
+    final deco = container.decoration as BoxDecoration?;
+    final color = deco?.color;
+    if (color != null && deco!.borderRadius == BorderRadius.circular(19)) {
+      return color;
+    }
+  }
+  return null;
 }
 
 void main() {
@@ -34,26 +40,26 @@ void main() {
       VotePill(score: 5, myVote: 0, onVote: (v) => vote = v),
     ));
     await tester.pump();
-    expect(_backdropColor(tester, 0), Colors.transparent);
-    expect(_backdropColor(tester, 1), Colors.transparent);
+    final inactive = _pillColor(tester);
+    expect(inactive!.a, 1.0); // opaque surfaceRaised, no tint
 
     await tester.pumpWidget(_app(
       VotePill(score: 6, myVote: 1, onVote: (v) => vote = v),
     ));
     await tester.pump(const Duration(milliseconds: 200));
-    final up = _backdropColor(tester, 0);
+    final up = _pillColor(tester);
     expect(up, isNotNull);
-    expect(up!.a, closeTo(0.14, 0.01));
-    expect(_backdropColor(tester, 1), Colors.transparent);
+    expect(up!.a, closeTo(0.18, 0.01));
 
     await tester.pumpWidget(_app(
       VotePill(score: 4, myVote: -1, onVote: (v) => vote = v),
     ));
     await tester.pump(const Duration(milliseconds: 200));
-    expect(_backdropColor(tester, 0), Colors.transparent);
-    final down = _backdropColor(tester, 1);
+    final down = _pillColor(tester);
     expect(down, isNotNull);
-    expect(down!.a, closeTo(0.14, 0.01));
+    expect(down!.a, closeTo(0.18, 0.01));
+    expect(down.r, isNot(closeTo(up.r, 0.01)),
+        reason: 'downvote tint must differ from upvote tint');
     expect(vote, 0);
   });
 }
