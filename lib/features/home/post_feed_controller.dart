@@ -70,8 +70,6 @@ class PostFeedController extends BaseController {
       !savedOnly &&
       _listingType == PostListingType.subscribed;
 
-  Set<int> get _blacklistedIds => _communities?.blacklistedIds ?? const <int>{};
-
   /// Max server pages fetched per user-triggered load while filling a
   /// batch past blacklisted posts (bounds network use).
   static const int _maxFillFetches = 5;
@@ -82,10 +80,12 @@ class PostFeedController extends BaseController {
 
   List<PostView> _visibleOnly(List<PostView> posts) {
     if (!_applyBlacklist) return posts;
-    final blocked = _blacklistedIds;
-    if (blocked.isEmpty) return posts;
+    final communities = _communities;
+    if (communities == null || communities.filterRules.isEmpty) {
+      return posts;
+    }
     return posts
-        .where((post) => !blocked.contains(post.community.id))
+        .where((post) => !communities.postMatchesFilters(post))
         .toList(growable: false);
   }
 
@@ -317,10 +317,10 @@ class PostFeedController extends BaseController {
   /// from the current position. Called after a blacklist change.
   Future<void> pruneBlacklisted() async {
     if (!_applyBlacklist) return;
-    final blocked = _blacklistedIds;
-    if (blocked.isEmpty) return;
+    final communities = _communities;
+    if (communities == null || communities.filterRules.isEmpty) return;
     final before = _posts.length;
-    _posts.removeWhere((post) => blocked.contains(post.community.id));
+    _posts.removeWhere((post) => communities.postMatchesFilters(post));
     for (final post in _posts) {
       _seenIds.add(post.post.id);
     }

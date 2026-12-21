@@ -181,6 +181,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
     _comments = CommentsController(
       repository: context.read<LemmyRepository>(),
       session: context.read<SessionController>(),
+      communities: context.read<CommunitiesController>(),
       postId: widget.postId,
       sort: context.read<SettingsController>().defaultCommentSort,
       targetCommentId: widget.targetCommentId,

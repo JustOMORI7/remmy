@@ -4,6 +4,7 @@ import '../../data/models/comment.dart';
 import '../../data/models/enums.dart';
 import '../../data/models/responses.dart';
 import '../../data/repositories/lemmy_repository.dart';
+import '../communities/communities_controller.dart';
 import '../shell/session_controller.dart';
 
 /// A comment plus its visible child comments.
@@ -20,15 +21,18 @@ class CommentsController extends BaseController {
   CommentsController({
     required LemmyRepository repository,
     required SessionController session,
+    CommunitiesController? communities,
     required this.postId,
     CommentSortType sort = CommentSortType.hot,
     this.targetCommentId,
   })  : _repository = repository,
         _session = session,
+        _communities = communities,
         _sort = sort;
 
   final LemmyRepository _repository;
   final SessionController _session;
+  final CommunitiesController? _communities;
   final int postId;
   final int? targetCommentId;
 
@@ -326,7 +330,31 @@ class CommentsController extends BaseController {
     }
   }
 
+  /// Drops comments matching filter rules and their whole subtrees.
+  List<CommentView> _applyCommentFilters(List<CommentView> comments) {
+    final communities = _communities;
+    if (communities == null || communities.filterRules.isEmpty) {
+      return comments;
+    }
+    final hiddenIds = <int>{};
+    for (final view in comments) {
+      if (communities.commentMatchesFilters(view)) {
+        hiddenIds.add(view.comment.id);
+      }
+    }
+    if (hiddenIds.isEmpty) return comments;
+    bool isHidden(CommentView view) {
+      for (final id in view.comment.pathIds) {
+        if (hiddenIds.contains(id)) return true;
+      }
+      return false;
+    }
+
+    return comments.where((v) => !isHidden(v)).toList(growable: false);
+  }
+
   List<CommentNode> _buildTree(List<CommentView> comments) {
+    comments = _applyCommentFilters(comments);
     final nodes = <int, CommentNode>{
       for (final view in comments) view.comment.id: CommentNode(view: view),
     };
