@@ -2,10 +2,15 @@ import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../../widgets/markdown_view.dart';
 import 'update_checker.dart';
 
 /// Shows the "new version available" dialog. [onLater] is called when the
 /// user dismisses it, so the same version isn't nagged about again.
+///
+/// Release notes are rendered as Markdown (our safe renderer: images stay
+/// tap-to-load placeholders, links open in the in-app browser), selectable
+/// so users can copy them. Relative links resolve against github.com.
 Future<void> showUpdateDialog(
   BuildContext context,
   UpdateInfo info, {
@@ -30,10 +35,17 @@ class UpdateAvailableDialog extends StatelessWidget {
     return AlertDialog(
       title: Text(l.updateAvailableTitle(info.version)),
       content: SingleChildScrollView(
-        child: Text(
-          notes.isEmpty ? l.updateAvailableBody : notes,
-          style: const TextStyle(fontSize: 13, height: 1.45),
-        ),
+        child: notes.isEmpty
+            ? Text(
+                l.updateAvailableBody,
+                style: const TextStyle(fontSize: 13, height: 1.45),
+              )
+            : MarkdownView(
+                data: notes,
+                instanceBase: 'https://github.com',
+                selectable: true,
+                compact: true,
+              ),
       ),
       actions: [
         TextButton(

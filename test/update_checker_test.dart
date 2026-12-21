@@ -114,7 +114,8 @@ void main() {
           info: const UpdateInfo(
             version: '1.2.6',
             name: 'remmy v1.2.6',
-            notes: 'Release notes here',
+            notes:
+                '**Bold** feature\n\n- first item\n- second item\n\n[Release page](https://github.com/JustOMORI7/remmy/releases)',
             releaseUrl: 'https://example.com/release',
             downloadUrl: 'https://example.com/remmy.apk',
           ),
@@ -127,7 +128,11 @@ void main() {
     await tester.pump();
 
     expect(find.textContaining('1.2.6'), findsWidgets);
-    expect(find.text('Release notes here'), findsOneWidget);
+    expect(find.textContaining('Bold'), findsWidgets);
+    expect(find.textContaining('**'), findsNothing,
+        reason: 'markdown markers must be rendered, not shown raw');
+    expect(find.textContaining('first item'), findsWidgets);
+    expect(find.textContaining('Release page'), findsWidgets);
     expect(find.text('Later'), findsOneWidget);
     expect(find.text('Download'), findsOneWidget);
 

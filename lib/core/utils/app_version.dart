@@ -1,6 +1,6 @@
 import 'package:package_info_plus/package_info_plus.dart';
 
-String _cachedAppVersion = '1.3.0';
+String _cachedAppVersion = '1.4.0';
 
 /// Loads the real package version once; call early from main().
 Future<void> loadAppVersion() async {
@@ -11,5 +11,5 @@ Future<void> loadAppVersion() async {
   }
 }
 
-/// The running app's version (e.g. `1.3.0`), without any `v` prefix.
+/// The running app's version XX, without any `v` prefix.
 String get currentAppVersion => _cachedAppVersion;
