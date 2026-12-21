@@ -489,6 +489,7 @@ Widget _commentBody(
     data: view.comment.content,
     instanceBase: instanceBase,
     compact: true,
+    selectable: true,
   );
 }
 

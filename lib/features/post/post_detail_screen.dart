@@ -1370,7 +1370,7 @@ class _PostHeader extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(
-                child: Text(
+                child: SelectableText(
                   post.post.name,
                   style: TextStyle(
                     color: context.colors.textPrimary,
@@ -1986,6 +1986,7 @@ class _CommentTile extends StatelessWidget {
                                         data: comment.content,
                                         instanceBase: instanceBase,
                                         compact: true,
+                                        selectable: true,
                                       ),
                               ),
                               Padding(
