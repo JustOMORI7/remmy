@@ -1053,5 +1053,11 @@
       }
     }
   },
-  "activeUsersLabel": "active"
+  "activeUsersLabel": "active",
+  "copyTitle": "Copy title",
+  "copyBody": "Copy body",
+  "copyCommentBody": "Copy comment",
+  "titleCopied": "Title copied",
+  "bodyCopied": "Body copied",
+  "commentCopied": "Comment copied"
 }

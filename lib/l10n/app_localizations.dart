@@ -3886,6 +3886,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'active'**
   String get activeUsersLabel;
+
+  /// No description provided for @copyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy title'**
+  String get copyTitle;
+
+  /// No description provided for @copyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy body'**
+  String get copyBody;
+
+  /// No description provided for @copyCommentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy comment'**
+  String get copyCommentBody;
+
+  /// No description provided for @titleCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Title copied'**
+  String get titleCopied;
+
+  /// No description provided for @bodyCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Body copied'**
+  String get bodyCopied;
+
+  /// No description provided for @commentCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Comment copied'**
+  String get commentCopied;
 }
 
 class _AppLocalizationsDelegate

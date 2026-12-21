@@ -1053,5 +1053,11 @@
       }
     }
   },
-  "activeUsersLabel": "aktiv"
+  "activeUsersLabel": "aktiv",
+  "copyTitle": "Titel kopieren",
+  "copyBody": "Text kopieren",
+  "copyCommentBody": "Kommentar kopieren",
+  "titleCopied": "Titel kopiert",
+  "bodyCopied": "Text kopiert",
+  "commentCopied": "Kommentar kopiert"
 }

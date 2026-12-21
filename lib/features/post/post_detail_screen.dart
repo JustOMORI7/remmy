@@ -789,6 +789,24 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                           SnackBar(content: Text(l.linkCopied)),
                         );
                       }
+                    case 'copy_title':
+                      if (_post!.post.name.trim().isNotEmpty) {
+                        Clipboard.setData(
+                          ClipboardData(text: _post!.post.name),
+                        );
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text(l.titleCopied)),
+                        );
+                      }
+                    case 'copy_body':
+                      if (_post!.post.body.trim().isNotEmpty) {
+                        Clipboard.setData(
+                          ClipboardData(text: _post!.post.body),
+                        );
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text(l.bodyCopied)),
+                        );
+                      }
                   }
                 },
                 itemBuilder: (context) {
@@ -821,6 +839,16 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                       PopupMenuItem(
                         value: 'copy_link',
                         child: Text(l.copyLink),
+                      ),
+                    if (_post!.post.name.trim().isNotEmpty)
+                      PopupMenuItem(
+                        value: 'copy_title',
+                        child: Text(l.copyTitle),
+                      ),
+                    if (_post!.post.body.trim().isNotEmpty)
+                      PopupMenuItem(
+                        value: 'copy_body',
+                        child: Text(l.copyBody),
                       ),
                   ];
                 },
@@ -1856,9 +1884,14 @@ class _CommentTile extends StatelessWidget {
                             case 'toggle':
                               onToggle();
                             case 'copy':
-                              Clipboard.setData(
-                                ClipboardData(text: comment.content),
-                              );
+                              if (comment.content.trim().isNotEmpty) {
+                                Clipboard.setData(
+                                  ClipboardData(text: comment.content),
+                                );
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(content: Text(l.commentCopied)),
+                                );
+                              }
                             case 'edit':
                               onEdit?.call();
                             case 'delete':
@@ -1876,10 +1909,11 @@ class _CommentTile extends StatelessWidget {
                               collapsed ? l.expandComment : l.collapseComment,
                             ),
                           ),
-                          PopupMenuItem(
-                            value: 'copy',
-                            child: Text(l.copyAction),
-                          ),
+                          if (comment.content.trim().isNotEmpty)
+                            PopupMenuItem(
+                              value: 'copy',
+                              child: Text(l.copyCommentBody),
+                            ),
                           if (isOwn && onEdit != null)
                             PopupMenuItem(
                               value: 'edit',

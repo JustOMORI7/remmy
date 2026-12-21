@@ -1053,5 +1053,11 @@
       }
     }
   },
-  "activeUsersLabel": "aktif"
+  "activeUsersLabel": "aktif",
+  "copyTitle": "Başlığı kopyala",
+  "copyBody": "Metni kopyala",
+  "copyCommentBody": "Yorumu kopyala",
+  "titleCopied": "Başlık kopyalandı",
+  "bodyCopied": "Metin kopyalandı",
+  "commentCopied": "Yorum kopyalandı"
 }

@@ -2101,4 +2101,22 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get activeUsersLabel => 'aktif';
+
+  @override
+  String get copyTitle => 'Başlığı kopyala';
+
+  @override
+  String get copyBody => 'Metni kopyala';
+
+  @override
+  String get copyCommentBody => 'Yorumu kopyala';
+
+  @override
+  String get titleCopied => 'Başlık kopyalandı';
+
+  @override
+  String get bodyCopied => 'Metin kopyalandı';
+
+  @override
+  String get commentCopied => 'Yorum kopyalandı';
 }

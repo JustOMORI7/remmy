@@ -2124,4 +2124,22 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get activeUsersLabel => 'actifs';
+
+  @override
+  String get copyTitle => 'Copier le titre';
+
+  @override
+  String get copyBody => 'Copier le texte';
+
+  @override
+  String get copyCommentBody => 'Copier le commentaire';
+
+  @override
+  String get titleCopied => 'Titre copié';
+
+  @override
+  String get bodyCopied => 'Texte copié';
+
+  @override
+  String get commentCopied => 'Commentaire copié';
 }

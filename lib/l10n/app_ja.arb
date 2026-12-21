@@ -1053,5 +1053,11 @@
       }
     }
   },
-  "activeUsersLabel": "アクティブ"
+  "activeUsersLabel": "アクティブ",
+  "copyTitle": "タイトルをコピー",
+  "copyBody": "本文をコピー",
+  "copyCommentBody": "コメントをコピー",
+  "titleCopied": "タイトルをコピーしました",
+  "bodyCopied": "本文をコピーしました",
+  "commentCopied": "コメントをコピーしました"
 }

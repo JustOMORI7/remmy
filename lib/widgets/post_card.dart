@@ -679,6 +679,20 @@ class _PostMenu extends StatelessWidget {
                 SnackBar(content: Text(l.linkCopied)),
               );
             }
+          case 'copy_title':
+            if (post.post.name.trim().isNotEmpty) {
+              Clipboard.setData(ClipboardData(text: post.post.name));
+              ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+                SnackBar(content: Text(l.titleCopied)),
+              );
+            }
+          case 'copy_body':
+            if (post.post.body.trim().isNotEmpty) {
+              Clipboard.setData(ClipboardData(text: post.post.body));
+              ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+                SnackBar(content: Text(l.bodyCopied)),
+              );
+            }
           case 'open':
             final url = post.post.url;
             if (url != null) {
@@ -721,6 +735,22 @@ class _PostMenu extends StatelessWidget {
             label: l.copyLink,
           ),
         ),
+        if (post.post.name.trim().isNotEmpty)
+          PopupMenuItem(
+            value: 'copy_title',
+            child: _MenuRow(
+              icon: Icons.title_rounded,
+              label: l.copyTitle,
+            ),
+          ),
+        if (post.post.body.trim().isNotEmpty)
+          PopupMenuItem(
+            value: 'copy_body',
+            child: _MenuRow(
+              icon: Icons.content_copy_rounded,
+              label: l.copyBody,
+            ),
+          ),
         if (post.post.url != null)
           PopupMenuItem(
             value: 'open',

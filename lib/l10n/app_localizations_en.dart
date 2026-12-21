@@ -2096,4 +2096,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get activeUsersLabel => 'active';
+
+  @override
+  String get copyTitle => 'Copy title';
+
+  @override
+  String get copyBody => 'Copy body';
+
+  @override
+  String get copyCommentBody => 'Copy comment';
+
+  @override
+  String get titleCopied => 'Title copied';
+
+  @override
+  String get bodyCopied => 'Body copied';
+
+  @override
+  String get commentCopied => 'Comment copied';
 }

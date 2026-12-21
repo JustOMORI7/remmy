@@ -2045,4 +2045,22 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get activeUsersLabel => 'アクティブ';
+
+  @override
+  String get copyTitle => 'タイトルをコピー';
+
+  @override
+  String get copyBody => '本文をコピー';
+
+  @override
+  String get copyCommentBody => 'コメントをコピー';
+
+  @override
+  String get titleCopied => 'タイトルをコピーしました';
+
+  @override
+  String get bodyCopied => '本文をコピーしました';
+
+  @override
+  String get commentCopied => 'コメントをコピーしました';
 }

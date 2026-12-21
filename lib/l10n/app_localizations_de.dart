@@ -2124,4 +2124,22 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get activeUsersLabel => 'aktiv';
+
+  @override
+  String get copyTitle => 'Titel kopieren';
+
+  @override
+  String get copyBody => 'Text kopieren';
+
+  @override
+  String get copyCommentBody => 'Kommentar kopieren';
+
+  @override
+  String get titleCopied => 'Titel kopiert';
+
+  @override
+  String get bodyCopied => 'Text kopiert';
+
+  @override
+  String get commentCopied => 'Kommentar kopiert';
 }
