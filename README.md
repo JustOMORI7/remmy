@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/remmy_icon.png" alt="remmy" width="120">
+  <img src="android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" alt="remmy" width="120">
 </p>
 
 <h1 align="center">remmy</h1>
@@ -19,8 +19,18 @@
   <img src="https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white" alt="Android">
   <img src="https://img.shields.io/badge/API-Lemmy%20v3-161614" alt="Lemmy v3 API">
   <img src="https://img.shields.io/badge/Languages-EN%20%7C%20TR%20%7C%20DE%20%7C%20FR%20%7C%20JA-d9532f" alt="Languages">
-  <img src="https://img.shields.io/badge/Tests-68%20passing-46B96B" alt="68 tests passing">
+  <img src="https://img.shields.io/badge/Tests-108%20passing-46B96B" alt="68 tests passing">
   <img src="https://img.shields.io/badge/Telemetry-Zero-161614" alt="Zero telemetry">
+</p>
+
+---
+
+## Screenshots
+
+<p float="left">
+  <img src="screenshots/1_home_feed.jpg" alt="Home feed" width="31%">
+  <img src="screenshots/2_drawer_menu.jpg" alt="Drawer menu" width="31%">
+  <img src="screenshots/3_post_comments.jpg" alt="Post comments" width="31%">
 </p>
 
 ---
@@ -46,7 +56,6 @@ Lemmy instances do not send native FCM push messages. `remmy` bridges that gap w
 |---|---|---|
 | **Instant Background Service** | `15s` / `30s` / `1m` / `2m` / `5m` | Android `dataSync` foreground service (`RemmyLiveNotificationService`) polls `/api/v3/user/unread_count` while the app is closed and posts high-priority alerts for replies, mentions, and DMs |
 | **Periodic WorkManager** | `15m` / `30m` / `60m` | Battery-friendly Android background worker (`notificationCallbackDispatcher`) for low-overhead checks |
-| **UnifiedPush + Gateway** | Real-time push | Optional `UnifiedPush` endpoint registration (`ntfy` / custom distributor) paired with a user-configured push gateway URL |
 
 ---
 
@@ -69,7 +78,7 @@ lib/
 ├── core/
 │   ├── api/                         HTTP transport, pictrs uploads & typed API errors
 │   ├── content/                     Sensitive-content policy
-│   ├── notifications/               UnifiedPush, WorkManager & live service bridge
+│   ├── notifications/               WorkManager polling & live service bridge
 │   ├── settings/                    Persisted user preferences (AppSettings / SettingsController)
 │   ├── storage/                     Secure token & SharedPreferences stores
 │   ├── theme/                       Palettes, ThemeExtension & Material 3 schemes
@@ -96,7 +105,7 @@ test/
 # Run static analysis
 flutter analyze --no-pub
 
-# Run unit, widget, and E2E tests (68 tests)
+# Run unit, widget, and E2E tests (108 tests)
 flutter test --no-pub
 
 # Build release APK
